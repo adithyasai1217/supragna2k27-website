@@ -283,7 +283,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
 
     // Realistic processing delay for scroll inscription & pass sealing
     setTimeout(() => {
-      const generatedRef = generatePassReference(selectedSchoolId, fullName || emailAddress);
+      const generatedRef = generatePassReference(selectedSchoolId);
       setConfirmedPassRef(generatedRef);
       setIsSubmitting(false);
       setIsConfirmed(true);

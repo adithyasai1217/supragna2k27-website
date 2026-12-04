@@ -263,7 +263,7 @@ export default function MainHam({
             className={item.classNameDiv}
             onClick={() => {
               if (item.url.startsWith("http")) {
-                window.open(item.url, "_blank");
+                window.open(item.url, "_blank", "noopener,noreferrer");
               } else {
                 goToPage(item.url);
                 // setMainHamOpen(false);

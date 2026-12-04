@@ -23,8 +23,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --legacy-peer-deps
+      - run: npm ci
       - run: npm run test:security
+      - run: npm run test:payments
       - name: Check dragon paths
         run: |
           node scripts/test_dragon_lead_in.mjs

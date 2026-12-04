@@ -9,6 +9,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --legacy-peer-deps
+      - run: npm ci
       - run: npm audit --audit-level=low
       - run: npm run build

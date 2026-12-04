@@ -58,9 +58,9 @@
 .pay-bank div:first-child { border-top: 0; }
 .pay-bank dt { font-family: var(--f-head); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
 .pay-bank dd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--f-head); font-size: 18px; color: var(--cream); overflow-wrap: anywhere; min-width: 0; }
-.rg-qr { display: grid; justify-items: center; gap: 8px; margin-top: 8px; }
-.rg-qr svg { width: min(180px, 60%); height: auto; display: block; }
+.rg-reference { font-family: var(--f-head); font-size: clamp(18px, 2.3vw, 28px); color: var(--gold-hi); overflow-wrap: anywhere; max-width: 100%; }
 .rg-done { display: grid; gap: 18px; padding: 36px; justify-items: start; }
+.rg-done .lede { min-width: 0; overflow-wrap: anywhere; }
 .rg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 @media (max-width: 900px) {

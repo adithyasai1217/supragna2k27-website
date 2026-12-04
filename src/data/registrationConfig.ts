@@ -1,5 +1,6 @@
 import type { CompetitionEvent, DepartmentItem } from './engineeringDepartments';
 import { schoolsConfigMap, type SchoolId } from './schoolsData';
+import { createPaymentReference } from './paymentReference';
 
 export interface RegistrationSelection {
   schoolId: SchoolId;
@@ -144,7 +145,7 @@ export function findScheduleNotice(selectedEvents: CompetitionEvent[]): string |
   return null;
 }
 
-export function generatePassReference(schoolId: SchoolId | 'central', fullName: string): string {
+export function generatePassReference(schoolId: SchoolId | 'central'): string {
   const prefixMap: Record<SchoolId | 'central', string> = {
     central: 'CEN',
     engineering: 'ENG',
@@ -153,12 +154,7 @@ export function generatePassReference(schoolId: SchoolId | 'central', fullName: 
     'arts-commerce': 'ARC',
     law: 'LAW',
   };
-  const cleanName = fullName.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-  let hash = 2027;
-  for (let i = 0; i < cleanName.length; i++) {
-    hash = (hash * 31 + cleanName.charCodeAt(i)) % 9000 + 1000;
-  }
-  return `SUP27-${prefixMap[schoolId]}-${hash}`;
+  return createPaymentReference(prefixMap[schoolId]);
 }
 
 export function resolveInitialRegistrationSelection(

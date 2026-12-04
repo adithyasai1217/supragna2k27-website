@@ -6,7 +6,7 @@ import PageShell from '../../site/PageShell';
 import { FEES } from '../../data/festival';
 import { SPONSOR_PHONE } from '../../data/payment';
 import { generatePassReference, isValidMobileNumber } from '../../data/registrationConfig';
-import { downloadTicket, qrMatrix, qrPath, QR_SIZE } from './ticket';
+import { downloadTicket } from './ticket';
 import { BankDetails, UpiCard } from './PayCard';
 import './register.css';
 
@@ -34,10 +34,10 @@ export default function Registration() {
   const [done, setDone] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [dl, setDl] = useState<'idle' | 'busy' | 'failed'>('idle');
+  const [referenceError, setReferenceError] = useState('');
 
   const fee = FEES.find(x => x.id === pass)!;
   const valid = pass === '1-day' ? day || 'One day' : '19 & 20 February 2027';
-  const qr = useMemo(() => (done ? qrPath(qrMatrix(done)) : ''), [done]);
 
   const download = () => {
     if (!done) return;
@@ -48,6 +48,7 @@ export default function Registration() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    setReferenceError('');
     const next: Partial<Record<Field, string>> = {};
     if (pass === '1-day' && !day) next.day = 'Choose which day your pass is for.';
     if (f.name.trim().length < 2) next.name = 'Enter your full name.';
@@ -61,7 +62,8 @@ export default function Registration() {
       return;
     }
     // ponytail: 'central' only picks the CEN prefix; the pass is not tied to any track.
-    setDone(generatePassReference('central', f.name));
+    try { setDone(generatePassReference('central')); }
+    catch (failure) { setReferenceError(failure instanceof Error ? failure.message : 'Could not securely create the payment reference. Please try again.'); }
   };
 
   const field = (k: keyof typeof EMPTY, label: string, type = 'text', extra: Record<string, string> = {}) => (
@@ -80,13 +82,13 @@ export default function Registration() {
           <div className="frame rg-done" role="status">
             <span className="tag">Pass summary ready</span>
             <p className="fineprint">Payment not verified · organiser confirmation required for entry.</p>
-            <h2 className="h-lg">{done}</h2>
+            <h2 className="rg-reference">{done}</h2>
             <p className="lede">
               Pay Rs. {fee.price} by UPI below and put <strong>{done}</strong> in the payment note. Your details aren’t sent
-              from this site yet, so keep this ticket and your payment screenshot.
+              from this site, so show this summary and the UPI transaction reference to an organiser for bank verification.
             </p>
             <div className="rg-actions no-print">
-              <button className="btn" onClick={download} disabled={dl === 'busy'}>{dl === 'busy' ? 'Preparing…' : 'Download ticket'}</button>
+              <button className="btn" onClick={download} disabled={dl === 'busy'}>{dl === 'busy' ? 'Preparing…' : 'Download summary'}</button>
               <button className="btn ghost" onClick={() => window.print()}>Print</button>
               <button className="btn ghost" onClick={() => navigator.clipboard?.writeText(done).then(() => setCopied(true)).catch(() => {})}>{copied ? 'Copied' : 'Copy reference'}</button>
               <button className="btn ghost" onClick={() => { setDone(null); setCopied(false); setDl('idle'); }}>Edit details</button>
@@ -130,17 +132,15 @@ export default function Registration() {
               </div>
             </fieldset>
             <button className="btn rg-submit" type="submit">Create my pass summary <span className="arrow" aria-hidden="true">→</span></button>
+            {referenceError && <p className="rg-err" role="alert">{referenceError}</p>}
             <p className="fineprint">Nothing is sent from this form yet.</p>
           </form>
         )}
 
-        <UpiCard title={done ? `3 · Pay Rs. ${fee.price}` : '3 · Pay by UPI'}>
-          <p className="pay-note">
-            {done
-              ? <>Enter <strong>Rs. {fee.price}</strong> and add <strong>{done}</strong> in the note.</>
-              : <>Create your pass first, so you have a reference to add in the payment note.</>}
-          </p>
-        </UpiCard>
+        {done ? <UpiCard title={`3 · Pay Rs. ${fee.price}`} payment={{ passId: pass, reference: done }}>
+          <p className="pay-note">This QR and app link request <strong>Rs. {fee.price}</strong> with your reference. Check both in your UPI app before paying.</p>
+          <p className="pay-note">An organiser must confirm the recipient, reference and exact credited amount in the bank record before entry.</p>
+        </UpiCard> : <div className="frame pay-card"><span className="tag">3 · Pay by UPI</span><p>Create your summary first to get a UPI QR with the selected fee and your payment reference.</p></div>}
       </div>
 
       <aside className="rg-ticket" aria-label="Pass preview">
@@ -155,15 +155,7 @@ export default function Registration() {
           <div><dt>Fee</dt><dd className="rg-fee">Rs. {fee.price}/-</dd></div>
           {done && <div><dt>Reference</dt><dd>{done}</dd></div>}
         </dl>
-        {done && (
-          <figure className="rg-qr">
-            <svg viewBox={`-2 -2 ${QR_SIZE + 4} ${QR_SIZE + 4}`} role="img" aria-label={`Sample QR code for ${done}`} shapeRendering="crispEdges">
-              <rect x="-2" y="-2" width={QR_SIZE + 4} height={QR_SIZE + 4} fill="var(--cream)" />
-              <path d={qr} fill="var(--ink)" />
-            </svg>
-            <figcaption className="fineprint">Sample QR · not valid for entry yet</figcaption>
-          </figure>
-        )}
+        <p className="fineprint">Unverified payment summary · not valid for entry. Organiser bank verification is required.</p>
       </aside>
     </div>
   );
