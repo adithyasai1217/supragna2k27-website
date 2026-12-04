@@ -25,6 +25,11 @@ jobs:
           cache: npm
       - run: npm ci --legacy-peer-deps
       - run: npm run test:security
+      - name: Check dragon paths
+        run: |
+          node scripts/test_dragon_lead_in.mjs
+          node scripts/test_school_row_path.mjs
+          node scripts/test_transition_flight.mjs
       - run: npm run lint
       - run: npm run build
         env:

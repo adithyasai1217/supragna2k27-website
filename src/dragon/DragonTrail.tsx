@@ -1,16 +1,16 @@
 import { useEffect, useRef } from 'react';
 import type { Pt } from './draw';
-import { Dragon3D, headReach, loadDragon } from './dragon3d';
+import { Dragon3D, loadDragon } from './dragon3d';
 import { Path, ctrlLength } from './path';
 import { Breath } from './breath';
-import { edgeBlend } from './edgeBlend';
+import { dragonLeadIn } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
 
 /**
  * The home page dragon. One fixed canvas behind the content.
  * Elements marked `data-dragon="<order>"` are waypoints; `data-dragon-coil` adds a loop after one.
- * Scroll moves the head along the path and an idle wave keeps it breathing. A soft right margin keeps the whole
- * dragon, head and mane included, on screen.
+ * Scroll moves the head along the path and an idle wave keeps it breathing.
+ * Turns may extend off-screen so the body never gets squeezed against the viewport edge.
  */
 export default function DragonTrail() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -30,6 +30,8 @@ export default function DragonTrail() {
     const d3 = Dragon3D.for(glRef.current!);
 
     const build = () => {
+      const previousTarget = path ? target() : NaN;
+      const previousLength = L;
       vw = cv.clientWidth; vh = cv.clientHeight;
       dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.5 : 2);
       cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
@@ -52,14 +54,11 @@ export default function DragonTrail() {
         ctrl.push(...row.points);
         anchorIdx.push(...row.anchorIndices);
       } else {
-      // lead-in so the whole body is already on stage at the top of the page
-      ctrl.push({ x: -0.25 * vw, y: 1.15 * vh }, { x: 0.12 * vw, y: 0.92 * vh }, { x: 0.42 * vw, y: 1.02 * vh });
       els.forEach((el, i) => {
         const r = el.getBoundingClientRect();
         const a = { x: r.left + r.width / 2, y: r.top + r.height / 2 + sy };
         if (i === 0) {
-          // Turn back toward the logo, presenting the face in profile rather than nose-first.
-          ctrl.push({ x: vw * 0.98, y: a.y + vh * 0.28 }, { x: vw * 0.98, y: a.y });
+          ctrl.push(...dragonLeadIn(vw, vh, W, a));
         }
         if (i > 0) {
           const p = ctrl[ctrl.length - 1];
@@ -94,6 +93,7 @@ export default function DragonTrail() {
         trig.push(i === 0 ? 0 : Math.max(docY - vh * 0.58, trig[i - 1] + 70));
       });
       if (Number.isNaN(s)) s = target();
+      else if (Number.isFinite(previousTarget)) s = target() + (s - previousTarget) * (L / previousLength);
     };
 
     const target = () => {
@@ -122,9 +122,10 @@ export default function DragonTrail() {
         const step = W * 0.2;
         const spine = path.spine(s - L, s, step).map(p => ({ x: p.x, y: p.y - sy }));
         const n = spine.length;
+        const restSpine = spine.map(p => ({ ...p }));
         for (let i = 0; i < n; i++) {
           const u = i / (n - 1);
-          const a = spine[Math.max(0, i - 1)], b = spine[Math.min(n - 1, i + 1)];
+          const a = restSpine[Math.max(0, i - 1)], b = restSpine[Math.min(n - 1, i + 1)];
           const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
           const env = Math.min(1, u * 5) * (1 - 0.7 * Math.max(0, (u - 0.85) / 0.15));
           const wave = reduce ? 0 : Math.sin(u * 5 - t * 1.4) * W * 0.5 * env;
@@ -138,16 +139,6 @@ export default function DragonTrail() {
             let x = 0, y = 0, c = 0;
             for (let k = -r; k <= r; k++) { const j = Math.min(n - 1, Math.max(0, i + k)); x += src[j].x; y += src[j].y; c++; }
             spine[i] = { x: x / c, y: y / c };
-          }
-        }
-        // soft right margin: anything heading past it eases back, leaving room for the head and mane in front
-        const lim = vw - Math.max(24, vw * 0.04) - headReach(W), soft = W * 3;
-        const blend = edgeBlend(sy, vh);
-        for (let i = 0; i < n; i++) {
-          const x = spine[i].x, e = x - (lim - soft);
-          if (!isSchoolRow && e > 0 && blend > 0) {
-            const correctedX = lim - soft * Math.exp(-e / soft);
-            spine[i] = { x: x + (correctedX - x) * blend, y: spine[i].y };
           }
         }
         const minY = Math.min(...spine.map(p => p.y)), maxY = Math.max(...spine.map(p => p.y));
