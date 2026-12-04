@@ -1,0 +1,159 @@
+import PageMetadata from '../site/PageMetadata';
+import { lazy, Suspense, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import bgMusic from '/sounds/bg-music2.mp3';
+import DragonTrail from '../dragon/DragonTrail';
+import SiteNav from '../site/SiteNav';
+import { useGo } from '../site/nav';
+import SiteFooter from '../site/SiteFooter';
+import { Countdown, SakuraBranch } from '../site/Ornaments';
+import { CentralEventsGrid, Committee, SchoolsPath } from '../site/Sections';
+import { SakuraCanvas } from '../components/SakuraCanvas';
+import { FEES, FEST } from '../data/festival';
+import './home.css';
+
+const Intro = lazy(() => import('../intro/Intro'));
+let introDone = false; // ponytail: once per page load; storage is banned by scripts/check.mjs
+
+export default function Home() {
+  const go = useGo();
+  const inApp = !!(useLocation().state as { startAnimation?: boolean } | null)?.startAnimation;
+  const [intro, setIntro] = useState(!introDone && !inApp);
+  const [playing, setPlaying] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null);
+
+  const toggleMusic = (force?: boolean) => {
+    const a = audio.current;
+    if (!a) return;
+    const on = force ?? a.paused;
+    if (on) a.play().then(() => setPlaying(true)).catch(() => {});
+    else { a.pause(); setPlaying(false); }
+  };
+
+  return (
+    <>
+      <PageMetadata>
+        <title>SUPRAGNA 2K27 | 19 & 20 February 2027 | Siddhartha Academy of Higher Education</title>
+        <meta name="description" content="SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada. 19 & 20 February 2027. Seven central events and competitions across five schools." />
+      </PageMetadata>
+      {intro && (
+        <Suspense fallback={<div className="page-loading" role="status">SUPRAGNA 2K27</div>}>
+          <Intro onEnter={() => { introDone = true; toggleMusic(true); }} onDone={() => setIntro(false)} />
+        </Suspense>
+      )}
+      <audio ref={el => { audio.current = el; if (el) el.volume = 0.2; }} src={bgMusic} preload="none" loop />
+      <div className="sp-ground" aria-hidden="true" />
+      <SakuraCanvas />
+      <DragonTrail />
+      <SiteNav />
+
+      <main className="sp-page home" id="main">
+        {/* HERO */}
+        <section className="h-hero">
+          <div className="sun h-hero-sun" aria-hidden="true" />
+          <SakuraBranch className="h-branch" />
+          <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
+          <div className="wrap h-hero-in" data-enter>
+            <p className="eyebrow">Siddhartha Academy of Higher Education presents</p>
+            <h1 className="h-crest">
+              <img src="/images/japanese-v2/logo.webp" width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority="high" />
+            </h1>
+            <div className="h-date">
+              <span>19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</span>
+              <span className="tag">A Central Level Event</span>
+            </div>
+            <Countdown to={FEST.startsAt} />
+            <div className="h-actions">
+              <a className="btn" href="/register" onClick={go('/register')}>Register now <span className="arrow" aria-hidden="true">→</span></a>
+              <a className="btn ghost" href="/events" onClick={go('/events')}>See all events</a>
+            </div>
+          </div>
+          <span className="h-scroll fineprint" aria-hidden="true">Scroll · follow the dragon</span>
+        </section>
+
+        {/* ABOUT */}
+        <section className="sp-section h-about">
+          <span className="h-anchor h-anchor-l" data-dragon="1" aria-hidden="true" />
+          <div className="wrap h-about-grid">
+            <div className="sec-head">
+              <span className="eyebrow">志 · The festival</span>
+              <h2 className="h-lg">Talent, creativity <span className="gold">&amp; innovation</span></h2>
+            </div>
+            <div>
+              <p className="lede">
+                SUPRAGNA 2K27 is the central-level festival of {FEST.institution} ({FEST.institutionNote}).
+                For two days the whole campus competes: seven central events open to everyone, and a full slate of
+                competitions run by each of the five schools.
+              </p>
+              <dl className="h-stats">
+                <div><dt>Days</dt><dd>2</dd></div>
+                <div><dt>Schools</dt><dd>5</dd></div>
+                <div><dt>Central events</dt><dd>7</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* CENTRAL EVENTS */}
+        <section className="sp-section h-central" aria-labelledby="central-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <span className="eyebrow">祭 · Open to every school</span>
+              <h2 id="central-h" className="h-lg">Central <span className="gold">events</span></h2>
+            </div>
+            <CentralEventsGrid />
+          </div>
+        </section>
+
+        {/* FIVE SCHOOLS */}
+        <section className="sp-section h-schools" aria-labelledby="schools-h">
+          <div className="wrap">
+            <div className="sec-head center">
+              <span className="eyebrow both">学 · Five schools</span>
+              <h2 id="schools-h" className="h-lg">Central level <span className="gold">competitions</span></h2>
+              <p className="lede">Every school runs its own competitions. Pick a medallion to see its departments and events.</p>
+            </div>
+            <SchoolsPath anchorFrom={3} />
+          </div>
+        </section>
+
+        {/* FEES */}
+        <section className="sp-section h-fees" aria-labelledby="fees-h">
+          <span className="h-anchor h-anchor-r" data-dragon="8" data-dragon-coil aria-hidden="true" />
+          <div className="wrap h-fees-grid">
+            <div className="sec-head">
+              <span className="eyebrow">登 · Registration</span>
+              <h2 id="fees-h" className="h-lg">One pass, <span className="gold">every event</span></h2>
+              <p className="lede">The fee is per person. A pass covers the central events and the school competitions on the days it is valid.</p>
+            </div>
+            <div className="fee-cards">
+              {FEES.map(f => (
+                <div key={f.id} className="frame fee">
+                  <span className="fineprint">For {f.label.toLowerCase()}</span>
+                  <p className="fee-price"><small>Rs.</small>{f.price}<small>/-</small></p>
+                  <a className="btn" href={`/register?pass=${f.id}`} onClick={go(`/register?pass=${f.id}`)}>Get the {f.label.toLowerCase()} pass</a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* COMMITTEE */}
+        <section className="sp-section h-committee" aria-labelledby="committee-h">
+          <div className="wrap">
+            <div className="sec-head center">
+              <span className="eyebrow both">縁 · Organising committee</span>
+              <h2 id="committee-h" className="h-lg">Patrons <span className="gold">&amp; committee</span></h2>
+            </div>
+            <Committee anchor={9} />
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+      <button className="h-sound" onClick={() => toggleMusic()} aria-pressed={playing} aria-label={playing ? 'Mute music' : 'Play music'}>
+        <span className="h-sound-bars" aria-hidden="true"><i /><i /><i /></span>
+        <span className="fineprint">{playing ? 'Sound on' : 'Sound off'}</span>
+      </button>
+    </>
+  );
+}

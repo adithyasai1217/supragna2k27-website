@@ -1,0 +1,14 @@
+.ev-anchor { position: absolute; top: 34vh; right: 18vw; width: 1px; height: 1px; }
+.ev-central { padding-top: 24px; }
+.ev-rows { list-style: none; display: grid; gap: clamp(40px, 7vw, 96px); }
+.ev-rows > li { display: flex; align-items: center; gap: clamp(24px, 5vw, 64px); }
+.ev-rows > li.is-right { flex-direction: row-reverse; text-align: right; }
+.ev-rows > li.is-right .ev-row-copy { justify-items: end; }
+.ev-rows .medallion { --size: 200px; flex: none; }
+.ev-row-copy { display: grid; gap: 10px; justify-items: start; max-width: 520px; padding: 24px 28px; background: rgba(13, 5, 6, 0.72); border: 1px solid var(--line); }
+.ev-depts { font-family: var(--f-head); letter-spacing: 0.14em; color: var(--cream); font-size: 15px; }
+@media (max-width: 700px) {
+  .ev-rows > li, .ev-rows > li.is-right { flex-direction: column; text-align: center; }
+  .ev-rows > li .ev-row-copy, .ev-rows > li.is-right .ev-row-copy { justify-items: center; }
+  .ev-rows .medallion { --size: 150px; }
+}

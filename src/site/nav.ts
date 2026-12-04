@@ -1,0 +1,23 @@
+import { useContext, type MouseEvent } from 'react';
+import { navContext } from '../navigationContext';
+
+export const NAV_LINKS = [
+  { href: '/', label: 'Home', kanji: '家' },
+  { href: '/events', label: 'Events', kanji: '祭' },
+  { href: '/aboutus', label: 'About', kanji: '志' },
+  // { href: '/gallery', label: 'Gallery', kanji: '写' }, // parked until photos/videos arrive
+  { href: '/sponsors', label: 'Sponsors', kanji: '援' },
+  { href: '/mediaPartners', label: 'Media Partners', kanji: '報' },
+  { href: '/brochure', label: 'Brochure', kanji: '冊' },
+  { href: '/contact', label: 'Contact', kanji: '便' },
+];
+
+/** Client-side link that runs the ink transition; still a real <a> for new-tab and crawlers. */
+export function useGo() {
+  const { goToPage } = useContext(navContext);
+  return (href: string) => (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    goToPage?.(href);
+  };
+}

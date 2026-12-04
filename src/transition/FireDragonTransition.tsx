@@ -1,0 +1,104 @@
+import { useEffect, useRef, type RefObject } from 'react';
+import { Dragon3D } from '../dragon/dragon3d';
+import { Breath } from '../dragon/breath';
+import { transitionFlight } from './flight';
+import { createFire } from './fire';
+import './transition.css';
+
+type Phase = 'idle' | 'closing' | 'waiting' | 'opening';
+
+const TITLES: Record<string, [string, string]> = {
+  '': ['家', 'Home'], events: ['祭', 'Events'], schools: ['学', 'Schools'], aboutus: ['志', 'About'], contact: ['便', 'Contact'],
+  register: ['登', 'Register'], gallery: ['写', 'Gallery'], sponsors: ['援', 'Sponsors'], mediaPartners: ['報', 'Media Partners'],
+  brochure: ['冊', 'Brochure'], 'school-of-engineering': ['工', 'Engineering'], 'school-of-science': ['理', 'Science'],
+  'school-of-management': ['経', 'Management'], 'school-of-arts-and-commerce': ['芸', 'Arts & Commerce'], 'school-of-law': ['法', 'Law'],
+};
+const CLOSE_MS = 650, OPEN_MS = 1500;
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+
+/**
+ * Page transition: a wall of fire rises and swallows the page; the torii stands in the embers while the next
+ * page loads; then the dragon sweeps across breathing fire, burning the cover away, and we pass through the gate.
+ */
+export default function FireDragonTransition({ phase, onClosed, onOpened, targetPageRef }: {
+  phase: Phase; onClosed?: () => void; onOpened?: () => void; percentageLoaded?: number; targetPageRef: RefObject<string | null>;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const fireCv = useRef<HTMLCanvasElement>(null);
+  const dragonCv = useRef<HTMLCanvasElement>(null);
+  const glCv = useRef<HTMLCanvasElement>(null);
+  const state = useRef({ phase, start: performance.now(), done: false });
+  const cb = useRef({ onClosed, onOpened });
+  cb.current = { onClosed, onOpened };
+  const key = (targetPageRef.current ?? '').split('?')[0].replace(/^\/|\/$/g, '');
+  const [kanji, label] = TITLES[key] ?? ['道', 'SUPRAGNA'];
+
+  useEffect(() => {
+    state.current = { phase, start: performance.now(), done: false };
+    root.current?.setAttribute('data-phase', phase);
+  }, [phase]);
+
+  useEffect(() => {
+    const fc = fireCv.current!, dc = dragonCv.current!;
+    const vw = dc.clientWidth, vh = dc.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.5 : 2);
+    fc.width = Math.round(vw * 0.5); fc.height = Math.round(vh * 0.5); // fire is soft; half resolution keeps it fast
+    dc.width = Math.round(vw * dpr); dc.height = Math.round(vh * dpr);
+    const fire = createFire(fc);
+    if (!fire) root.current?.classList.add('no-gl');
+    const ctx = dc.getContext('2d')!;
+    const d3 = Dragon3D.for(glCv.current!);
+    d3.resize(vw, vh, Math.min(dpr, 1.5));
+    const W = Math.max(44, Math.min(96, vw * 0.06));
+    const body = d3.lengthFor(W);
+    const { path, start, end } = transitionFlight(vw, vh, body, W * 3);
+    const breath = new Breath();
+    const t0 = performance.now();
+    let last = t0, raf = 0;
+
+    const frame = (now: number) => {
+      const st = state.current;
+      const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const x = st.phase === 'closing' ? Math.min(1, (now - st.start) / CLOSE_MS) : st.phase === 'opening' ? Math.min(1, (now - st.start) / OPEN_MS) : 1;
+      const h = st.phase === 'closing' ? -0.3 + ease(x) * 1.8 : 1.5;
+      let wipe = -1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, vw, vh);
+      if (st.phase === 'opening') {
+        // The tail must reach the off-screen exit before the page can change.
+        const head = start + x * (end - start);
+        const spine = path.spine(head - body, head, W * 0.22);
+        const hx = spine[spine.length - 1].x;
+        wipe = hx / vw - 0.04;
+        d3.setSpine(spine.map((p, i) => ({ ...p, z: Math.sin(i / spine.length * 8 - t * 3) * W * 1.6 })));
+        d3.render();
+        const mouth = d3.mouth(W);
+        breath.update(dt, t, mouth, W, 'fire');
+        breath.draw(ctx, mouth, W);
+      }
+      fire?.draw(t, h, wipe);
+      if (!fire && root.current) root.current.style.clipPath = wipe > -0.5 ? `inset(0 0 0 ${Math.max(0, wipe * 100)}%)` : '';
+      if (x >= 1 && !st.done) {
+        st.done = true;
+        if (st.phase === 'closing') cb.current.onClosed?.();
+        if (st.phase === 'opening') { d3.visible = false; d3.render(); cb.current.onOpened?.(); return; }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); fire?.dispose(); d3.release(); };
+  }, []);
+
+  return (
+    <div ref={root} className="tx" data-phase={phase} aria-hidden="true">
+      <canvas ref={fireCv} className="tx-fire" />
+      <div className="tx-gate">
+        <img src="/images/torii.svg" alt="" className="tx-torii" />
+        <p className="tx-label"><span className="kanji">{kanji}</span> {label}</p>
+      </div>
+      <canvas ref={glCv} className="tx-dragon" />
+      <canvas ref={dragonCv} className="tx-dragon" />
+    </div>
+  );
+}

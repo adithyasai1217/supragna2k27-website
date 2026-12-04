@@ -1,0 +1,58 @@
+import PageMetadata from '../../site/PageMetadata';
+import PageShell from '../../site/PageShell';
+import DragonTrail from '../../dragon/DragonTrail';
+import { Committee, SchoolsPath } from '../../site/Sections';
+import { useGo } from '../../site/nav';
+import { FEST } from '../../data/festival';
+import '../inner.css';
+
+export default function AboutUs() {
+  const go = useGo();
+  return (
+    <PageShell kanji="志" eyebrow="About the festival" title={<>Talent, creativity <span className="gold">&amp; innovation</span></>}
+      lede={`SUPRAGNA 2K27 is the central-level festival of ${FEST.institution}, ${FEST.institutionNote}. It runs on ${FEST.dates}.`}>
+      <PageMetadata>
+        <title>About | SUPRAGNA 2K27</title>
+        <meta name="description" content="About SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada, on 19 & 20 February 2027." />
+      </PageMetadata>
+      <DragonTrail />
+      <section className="sp-section">
+        <span className="h-anchor h-anchor-l" data-dragon="0" aria-hidden="true" />
+        <div className="wrap in-split">
+          <div className="sec-head">
+            <span className="eyebrow">How it works</span>
+            <h2 className="h-lg">One campus, <span className="gold">two days</span></h2>
+          </div>
+          <div className="in-prose">
+            <p>Seven central events are open to every student: Robo War, E-Revive, GateQuest, PitchCraft, AI Video Innovation, E-Poster and AI Odyssey.</p>
+            <p>Alongside them, each of the five schools runs its own central-level competitions: Engineering, Science, Management, Arts &amp; Commerce, and Law.</p>
+            <p>Registration is per person: Rs. 300 for one day or Rs. 500 for both days.</p>
+            <div className="h-actions">
+              <a className="btn" href="/register" onClick={go('/register')}>Register now</a>
+              <a className="btn ghost" href="/events" onClick={go('/events')}>See all events</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="sp-section">
+        <div className="wrap">
+          <div className="sec-head center">
+            <span className="eyebrow both">The five schools</span>
+            <h2 className="h-lg">Central level <span className="gold">competitions</span></h2>
+          </div>
+          <SchoolsPath anchorFrom={1} />
+        </div>
+      </section>
+      <section className="sp-section">
+        <span className="h-anchor h-anchor-r" data-dragon="6" aria-hidden="true" />
+        <div className="wrap">
+          <div className="sec-head center">
+            <span className="eyebrow both">Organising committee</span>
+            <h2 className="h-lg">Patrons <span className="gold">&amp; committee</span></h2>
+          </div>
+          <Committee />
+        </div>
+      </section>
+    </PageShell>
+  );
+}

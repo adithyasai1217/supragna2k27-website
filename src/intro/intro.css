@@ -1,0 +1,36 @@
+.in { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: radial-gradient(90vmax 70vmax at 50% 44%, #2a0a0d 0%, #120506 55%, #070203 100%); transition: opacity 500ms var(--ease-out) 1000ms; }
+.in::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.5; mix-blend-mode: overlay; pointer-events: none; }
+.in-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.in-vertical { position: absolute; left: max(24px, 5vw); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: 0.5em; font-size: 18px; color: var(--gold); opacity: 0.8; }
+.in-copy { position: absolute; left: 0; right: 0; bottom: max(28px, 4vh); display: grid; justify-items: center; gap: 10px; text-align: center; z-index: 2; }
+.in-copy > * { animation: sp-rise 1s var(--ease-out) both; }
+.in-copy > :nth-child(1) { animation-delay: 0.9s; }
+.in-copy > :nth-child(2) { animation-delay: 1.05s; }
+.in-copy > :nth-child(3) { animation-delay: 1.2s; }
+.in-copy > :nth-child(4) { animation-delay: 1.4s; }
+.in-title { font-family: var(--f-head); font-weight: 700; font-size: clamp(36px, 5.2vw, 76px); line-height: 0.95; letter-spacing: 0.05em; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.8); }
+.in-date { font-family: var(--f-head); font-size: clamp(14px, 1.4vw, 17px); letter-spacing: 0.26em; text-transform: uppercase; color: var(--cream); }
+.in-seal {
+  margin-top: 10px; width: 92px; height: 92px; border-radius: 18px; display: grid; place-content: center; gap: 2px; cursor: pointer;
+  background: var(--crimson); border: 2px solid #f3d27a; color: var(--cream);
+  box-shadow: inset 0 0 0 4px var(--crimson), inset 0 0 0 5px rgba(243, 210, 122, 0.6), 0 14px 40px -8px rgba(216, 50, 42, 0.8);
+  font-family: var(--f-head); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+  transition: transform var(--t-2) var(--ease-out), background-color var(--t-2);
+}
+.in-seal .kanji { font-size: 34px; line-height: 1; letter-spacing: 0; }
+.in-seal:hover { transform: rotate(-4deg) scale(1.05); background: var(--vermilion); }
+.in-seal:active { transform: scale(0.94); }
+@media (pointer: fine) { .in-seal { animation: in-pulse 2.4s ease-in-out 2.6s infinite !important; } }
+@keyframes in-pulse { 50% { box-shadow: inset 0 0 0 4px var(--crimson), inset 0 0 0 5px rgba(243, 210, 122, 0.6), 0 0 0 12px rgba(216, 50, 42, 0.15), 0 14px 40px -8px rgba(216, 50, 42, 0.8); } }
+
+/* pass through the gate */
+.in.is-leaving { opacity: 0; pointer-events: none; }
+.in.is-leaving .in-copy { transition: opacity 0.3s, transform 0.5s var(--ease-out); opacity: 0; transform: translateY(20px); }
+.in.is-leaving .in-vertical { opacity: 0; transition: opacity 0.3s; }
+
+@media (max-width: 640px) {
+  .in-vertical { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in, .in.is-leaving { transition: opacity 250ms; }
+  }
