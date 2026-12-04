@@ -16,8 +16,8 @@ const EMPTY = { name: '', email: '', college: '', roll: '', mobile: '' };
 type Field = keyof typeof EMPTY | 'day';
 
 /**
- * Student summaries stay on the device. Only an authorised organiser records a registration
- * in Firebase after checking the credited bank payment, using the separate organiser screen.
+ * Registration and sponsorship (?for=sponsorship). There is no backend (scripts/check.mjs forbids one), so the pass
+ * is built on the device and payment goes straight to the institution's UPI / bank account.
  * A pass covers every event on its day(s), so there is no event picker.
  */
 export default function Registration() {
@@ -82,8 +82,8 @@ export default function Registration() {
             <p className="fineprint">Payment not verified · organiser confirmation required for entry.</p>
             <h2 className="h-lg">{done}</h2>
             <p className="lede">
-              Pay Rs. {fee.price} by UPI below and put <strong>{done}</strong> in the payment note. Show this summary and
-              your UPI transaction reference to the registration team. They will record your registration after checking the bank payment.
+              Pay Rs. {fee.price} by UPI below and put <strong>{done}</strong> in the payment note. Your details aren’t sent
+              from this site yet, so keep this ticket and your payment screenshot.
             </p>
             <div className="rg-actions no-print">
               <button className="btn" onClick={download} disabled={dl === 'busy'}>{dl === 'busy' ? 'Preparing…' : 'Download ticket'}</button>
@@ -130,7 +130,7 @@ export default function Registration() {
               </div>
             </fieldset>
             <button className="btn rg-submit" type="submit">Create my pass summary <span className="arrow" aria-hidden="true">→</span></button>
-            <p className="fineprint">This form keeps your details on this device. Only the registration team records them after verifying your payment.</p>
+            <p className="fineprint">Nothing is sent from this form yet.</p>
           </form>
         )}
 
