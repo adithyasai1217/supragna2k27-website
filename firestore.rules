@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function organiser() {
+      return request.auth != null && request.auth.token.registrationAdmin == true;
+    }
+    function validPaidRegistration(utr) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['name','email','college','roll','mobile','passId','day','reference','utr','amountRupees','currency','method','status','verifiedBy','verifiedAt'])
+        && d.keys().hasOnly(['name','email','college','roll','mobile','passId','day','reference','utr','amountRupees','currency','method','status','verifiedBy','verifiedAt'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 120
+        && d.email is string && d.email.size() <= 254 && d.email.matches('^[^ @]+@[^ @]+[.][^ @]+$')
+        && d.college is string && d.college.size() >= 1 && d.college.size() <= 200
+        && d.roll is string && d.roll.size() >= 1 && d.roll.size() <= 80
+        && d.mobile is string && d.mobile.matches('^[6-9][0-9]{9}$')
+        && d.reference is string && d.reference.matches('^SUP27-CEN-[A-Z0-9-]{4,40}$')
+        && d.utr is string && d.utr == utr && utr.matches('^[0-9]{12}$')
+        && d.status == 'paid' && d.method == 'upi' && d.currency == 'INR'
+        && d.amountRupees is int
+        && ((d.passId == '1-day' && d.day in ['day-1','day-2'] && d.amountRupees == 300)
+          || (d.passId == '2-days' && d.day == 'both' && d.amountRupees == 500))
+        && d.verifiedBy == request.auth.uid && d.verifiedAt == request.time;
+    }
+    match /paidRegistrations/{utr} {
+      allow read: if organiser();
+      allow create: if organiser() && validPaidRegistration(utr);
+      // Immutable records and one document per bank reference prevent duplicate payment reuse.
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

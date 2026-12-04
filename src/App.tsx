@@ -10,6 +10,7 @@ function RouteReady({ route, onReady }: { route: string; onReady: (route: string
 
 const Homepage = lazy(() => import("./home/Home"));
 const Registration = lazy(() => import("./pages/registration/Registration"));
+const RegistrationAdmin = lazy(() => import("./pages/registration/RegistrationAdmin"));
 const PageTransition = lazy(() => import("./transition/FireDragonTransition"));
 const AboutUs = lazy(() => import("./pages/aboutus/AboutUs"));
 const Contact = lazy(() => import("./pages/contact/ContactPage"));
@@ -31,6 +32,7 @@ const routeImports = {
   comingSoon: () => import("./pages/comingSoon/ComingSoon"),
   events: () => import("./events/EventsHub"),
   register: () => import("./pages/registration/Registration"),
+  'registration-admin': () => import("./pages/registration/RegistrationAdmin"),
   brochure: () => import("./pages/brochure/Brochure"),
   sponsors: () => import("./pages/sponsers/Sponers"),
   mediaPartners: () => import("./pages/mediaPartners/MediaPartners"),
@@ -62,6 +64,7 @@ const Gallery = lazy(() => import("./pages/gallery/Gallery"));
 const pageList = [
   "home",
   "register",
+  "registration-admin",
   "events",
   "aboutus",
   "contact",
@@ -172,6 +175,7 @@ export default function App() {
       )}
 
       {!isPreloading && currentPage === "register" && <Registration />}
+      {!isPreloading && currentPage === "registration-admin" && <RegistrationAdmin />}
 
       {!isPreloading && currentPage === "events" && <Events />}
 

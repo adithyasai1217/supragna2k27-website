@@ -9,5 +9,6 @@ const headers=await readFile('dist/_headers','utf8');assert(!headers.includes('u
 assert(headers.includes('Content-Security-Policy:'), 'Missing deployment CSP');
 const headerPaths=headers.split('\n').filter(l=>l&&!/^\s|#/.test(l));assert.equal(new Set(headerPaths).size,headerPaths.length,'Duplicate Pages header path overrides earlier security headers');
 for(const font of ['japanRamen','ShipporiMincho-Regular','AbhayaLibre-ExtraBold','IbarraRealNova-Regular','NoyagiDemo','TheLastShuriken'])assert(files.includes(`dist/fonts/${font}.woff2`));
-const src=(await Promise.all((await walk('src')).filter(p=>/\.tsx?$/.test(p)).map(p=>readFile(p,'utf8')))).join('\n');assert(!/fetch\(|axios|localStorage|sessionStorage|useGoogleLogin|useCookies|redirectWithPost/.test(src),'Live backend/auth/storage remains');
-console.log('Pages asset limits, CSP, canonical, local original fonts and absence of backend/auth/storage verified.');
+const src=(await Promise.all((await walk('src')).filter(p=>/\.tsx?$/.test(p)).map(p=>readFile(p,'utf8')))).join('\n');
+assert(!/localStorage|sessionStorage|redirectWithPost/.test(src),'Do not put registration details or credentials in browser storage');
+console.log('Pages asset limits, CSP, canonical, local original fonts and frontend storage checks verified.');

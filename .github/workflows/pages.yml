@@ -25,6 +25,12 @@ jobs:
           cache: npm
       - run: npm ci --legacy-peer-deps
       - run: npm run test:security
+      - run: npm run test:registration
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm run test:firestore
       - name: Check dragon paths
         run: |
           node scripts/test_dragon_lead_in.mjs

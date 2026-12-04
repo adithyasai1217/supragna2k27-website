@@ -42,3 +42,10 @@ PROJECT_NOTES.md
 tmp/
 evidence/
 .enola/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+.firebase/
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
