@@ -1,9 +1,25 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+const pages = process.env.GITHUB_PAGES === 'true';
+const base = pages ? '/supragna2k27-website/' : '/';
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  base,
+  plugins: [react(), {
+    name: 'github-pages-public-assets',
+    apply: 'build',
+    renderChunk(code) {
+      if (!pages) return null;
+      // Public asset strings in Three.js and JSX are not rewritten by Vite's HTML/CSS handling.
+      return {
+        code: code.replace(/(["'`])\/(images|models|fonts|sounds|videos|svgs|assets)\//g, `$1${base}$2/`)
+          .replace(/(["'`])\/(logo2?\.png)/g, `$1${base}$2`),
+        map: null,
+      };
+    },
+  }],
   server: {
     host: "127.0.0.1",
     fs: {
