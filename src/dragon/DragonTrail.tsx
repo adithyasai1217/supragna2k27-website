@@ -3,7 +3,7 @@ import type { Pt } from './draw';
 import { Dragon3D, loadDragon } from './dragon3d';
 import { Path, ctrlLength } from './path';
 import { Breath } from './breath';
-import { dragonLeadIn } from './leadIn';
+import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
 
 /**
@@ -62,7 +62,9 @@ export default function DragonTrail() {
         }
         if (i > 0) {
           const p = ctrl[ctrl.length - 1];
-          if (Math.abs(a.y - p.y) > 220) {
+          if (i === 1 && els[0].classList.contains('h-dragon-rest')) {
+            ctrl.push(...heroDeparture(vh, W, p, a));
+          } else if (Math.abs(a.y - p.y) > 220) {
             const swing = (i % 2 ? 1 : -1) * vw * 0.32;
             ctrl.push({ x: clampX((p.x + a.x) / 2 + swing), y: (p.y + a.y) / 2 });
           } else {
