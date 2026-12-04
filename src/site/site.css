@@ -6,7 +6,6 @@
 .sn.is-solid { background: rgba(13, 5, 6, 0.82); backdrop-filter: blur(10px) saturate(1.2); border-color: rgba(217, 164, 65, 0.18); }
 .sn-in { width: var(--wrap); margin-inline: auto; height: 100%; display: flex; align-items: center; gap: 28px; }
 .sn-crest { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
-.sn-sun { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #e2392f, #b3121f 50%, #6d0b12); box-shadow: 0 0 18px rgba(194, 22, 31, 0.6); }
 .sn-word { font-family: var(--f-head); font-weight: 700; font-size: 20px; letter-spacing: 0.14em; }
 .sn-year { font-family: var(--f-head); font-weight: 500; font-size: 14px; letter-spacing: 0.2em; color: var(--gold-hi); }
 .sn-links { display: flex; gap: 4px; margin-left: auto; }

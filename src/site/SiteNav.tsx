@@ -41,7 +41,6 @@ export default function SiteNav() {
       <header className={`sn ${solid ? 'is-solid' : ''}`}>
         <div className="sn-in">
           <a href="/" className="sn-crest" onClick={link('/')} aria-label="SUPRAGNA 2K27 home">
-            <span className="sn-sun" aria-hidden="true" />
             <span className="sn-word">SUPRAGNA</span>
             <span className="sn-year">2K27</span>
           </a>
