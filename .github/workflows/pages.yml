@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run test:security
       - run: npm run test:payments
+      - run: npm run test:static-security
       - name: Check dragon paths
         run: |
           node scripts/test_dragon_lead_in.mjs

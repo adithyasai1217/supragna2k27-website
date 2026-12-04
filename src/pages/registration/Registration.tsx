@@ -80,7 +80,7 @@ export default function Registration() {
       <div className="rg-main">
         {done ? (
           <div className="frame rg-done" role="status">
-            <span className="tag">Pass summary ready</span>
+            <span className="tag">Payment summary ready</span>
             <p className="fineprint">Payment not verified · organiser confirmation required for entry.</p>
             <h2 className="rg-reference">{done}</h2>
             <p className="lede">
@@ -93,7 +93,7 @@ export default function Registration() {
               <button className="btn ghost" onClick={() => navigator.clipboard?.writeText(done).then(() => setCopied(true)).catch(() => {})}>{copied ? 'Copied' : 'Copy reference'}</button>
               <button className="btn ghost" onClick={() => { setDone(null); setCopied(false); setDl('idle'); }}>Edit details</button>
             </div>
-            {dl === 'failed' && <p className="rg-err" role="alert">The ticket could not be downloaded. Use Print instead.</p>}
+            {dl === 'failed' && <p className="rg-err" role="alert">The summary could not be downloaded. Use Print instead.</p>}
           </div>
         ) : (
           <form className="rg-form no-print" onSubmit={submit} noValidate>
@@ -131,7 +131,7 @@ export default function Registration() {
                 {field('mobile', 'Mobile number', 'tel', { autoComplete: 'tel', inputMode: 'tel' })}
               </div>
             </fieldset>
-            <button className="btn rg-submit" type="submit">Create my pass summary <span className="arrow" aria-hidden="true">→</span></button>
+            <button className="btn rg-submit" type="submit">Create payment summary <span className="arrow" aria-hidden="true">→</span></button>
             {referenceError && <p className="rg-err" role="alert">{referenceError}</p>}
             <p className="fineprint">Nothing is sent from this form yet.</p>
           </form>
@@ -143,7 +143,7 @@ export default function Registration() {
         </UpiCard> : <div className="frame pay-card"><span className="tag">3 · Pay by UPI</span><p>Create your summary first to get a UPI QR with the selected fee and your payment reference.</p></div>}
       </div>
 
-      <aside className="rg-ticket" aria-label="Pass preview">
+      <aside className="rg-ticket" aria-label="Unverified payment summary preview">
         <div className="rg-ticket-sun" aria-hidden="true"><span className="kanji">登</span></div>
         <p className="fineprint">SUPRAGNA 2K27 · {valid}</p>
         <p className="rg-ticket-name">{f.name.trim() || 'Your name'}</p>
