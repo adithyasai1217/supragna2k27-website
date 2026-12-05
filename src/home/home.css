@@ -2,7 +2,7 @@
 .h-hero { position: relative; min-height: max(800px, 100svh); display: grid; align-items: center; padding: calc(var(--nav-h) + 40px) 0 150px; overflow: clip; }
 .h-hero-sun { width: min(62vw, 760px); aspect-ratio: 1; right: max(-8vw, -120px); top: 50%; transform: translateY(-52%); opacity: 0.92; }
 .h-branch { position: absolute; left: -2vw; top: calc(var(--nav-h) - 10px); width: min(46vw, 560px); pointer-events: none; opacity: 0.95; }
-.h-dragon-rest { position: absolute; right: min(16vw, 230px); top: 48%; width: 1px; height: 1px; }
+.h-dragon-rest { position: absolute; right: min(16vw, 230px); top: 41%; width: 1px; height: 1px; }
 .h-hero-in { position: relative; display: grid; gap: 22px; justify-items: start; }
 .h-crest { position: relative; z-index: 1; width: min(620px, 49vw); line-height: 0; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)); }
 .h-hero-in > .eyebrow { max-width: min(620px, 49vw); }

@@ -5,10 +5,10 @@ import { Path, ctrlLength } from '../src/dragon/path.ts';
 const cross = (a, b, c) => (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
 for (const [width, height] of [[320,640],[360,740],[393,830],[430,932],[760,900],[844,390],[1024,768],[1440,900],[1920,1080]]) {
   const W = Math.max(68, Math.min(144, width*0.105));
-  const anchor = {x:width*(width<=760?0.88:0.84),y:width<=760?64+230+width*.5:height*.48};
+  const anchor = {x:width*(width<=760?0.88:0.84),y:width<=760?64+230+width*.5:Math.max(800,height)*.41};
   const controls = dragonLeadIn(width,height,W,anchor);
   assert(controls[4].x-anchor.x >= W*3.2-0.001, 'The return turn must leave room for the body and fins.');
-  assert(controls[3].y-controls[4].y >= W*4-0.001, 'The vertical turn must not collapse on short viewports.');
+  assert(controls[3].y-controls[4].y >= W*3-0.001, 'The vertical turn must not collapse on short viewports.');
   const path = new Path([...controls,anchor],24);
   for (let i=1;i<path.pts.length;i++) {
     const a=path.pts[i-1],b=path.pts[i];

@@ -11,9 +11,6 @@ export class RyuPose {
   private head?: THREE.Bone;
   private jawRotation = new THREE.Quaternion();
   private actor: THREE.Object3D;
-  private roll = 0;
-  private rollTarget = 0;
-  private initialized = false;
   private curve = new THREE.CatmullRomCurve3();
   private scale = 1;
   private time = 0;
@@ -78,14 +75,6 @@ export class RyuPose {
       this.curve.points = animated;
     }
     this.curve.updateArcLengths();
-    const direction = this.curve.getTangent(1);
-    // Hysteresis prevents tiny idle waves near vertical from repeatedly flipping the bank.
-    if (!this.initialized) this.rollTarget = direction.x < 0 ? Math.PI : 0;
-    else if (direction.x < -0.22) this.rollTarget = Math.PI;
-    else if (direction.x > 0.22) this.rollTarget = 0;
-    if (!this.initialized || reduced) this.roll = this.rollTarget;
-    else this.roll += (this.rollTarget - this.roll) * (1 - Math.exp(-dt * 4));
-    this.initialized = true;
     this.actor.updateMatrixWorld(true);
     for (const item of this.spine) {
       const u = THREE.MathUtils.clamp((item.z - RYU.tail) / (RYU.neck - RYU.tail), 0, 1);
@@ -114,7 +103,11 @@ export class RyuPose {
   private basis(u: number) {
     this.curve.getPointAt(u, this.position);
     this.curve.getTangentAt(u, this.tangent).normalize();
-    this.normal.set(-this.tangent.y, this.tangent.x, 0).normalize().applyAxisAngle(this.tangent, this.roll);
+    // Upright local frames keep the back above the belly on both sides of a
+    // curve. A small camera tilt makes vertical sections nonsingular, without
+    // rolling the entire dragon 180 degrees whenever the head changes direction.
+    this.normal.set(0, 1, 0.22).addScaledVector(this.tangent, -(this.tangent.y + this.tangent.z * 0.22)).normalize();
+    if (this.normal.lengthSq() < 0.000001) this.normal.set(0, 0, 1).addScaledVector(this.tangent, -this.tangent.z).normalize();
     this.side.crossVectors(this.tangent, this.normal).normalize().negate();
   }
 

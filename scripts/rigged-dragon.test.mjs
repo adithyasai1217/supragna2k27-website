@@ -19,10 +19,11 @@ const textureHashes = ({ json, bin }) => json.images.map(image => {
   return createHash('sha256').update(bin.subarray(view.byteOffset, view.byteOffset + view.byteLength)).digest('hex');
 }).sort();
 
-test('rigged derivative retains all triangles and original embedded texture bytes', () => {
+test('repaired derivative preserves original textures and the detailed surface', () => {
   assert.deepEqual(textureHashes(asset), textureHashes(original));
-  assert.equal(asset.json.skins[0].joints.length, 51);
-  assert.equal(asset.json.accessors[asset.json.meshes[0].primitives[0].indices].count / 3, 572232);
+  assert.equal(asset.json.skins[0].joints.length, 55);
+  const surfaceTriangles = asset.json.accessors[asset.json.meshes[0].primitives[0].indices].count / 3;
+  assert(surfaceTriangles > 570000 && surfaceTriangles < 573000, 'Keep the source surface detail while repairing the joined feet');
   assert(asset.json.animations.some(clip => clip.name === 'Ryu_Living_Flight'));
   assert.deepEqual(asset.json.nodes.filter(node => /^Eye_[LR]$/.test(node.name ?? '')).map(node => node.name).sort(), ['Eye_L', 'Eye_R']);
   assert.equal(asset.json.materials.filter(material => material.name === 'Ryu_Amber_Eye').length, 1);
@@ -50,6 +51,59 @@ const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync
 let mesh;
 gltf.scene.traverse(node => { if (node.isSkinnedMesh && (!mesh || node.geometry.attributes.position.count > mesh.geometry.attributes.position.count)) mesh = node; });
 assert(mesh);
+const restFrames = mesh.skeleton.bones.filter(bone => bone.name.startsWith('Spine_')).map(bone => {
+  const inverse = bone.matrixWorld.clone().invert();
+  return { bone, up: new THREE.Vector3(0, 1, 0).transformDirection(inverse), forward: new THREE.Vector3(0, 0, 1).transformDirection(inverse) };
+});
+const restPositions = new Float64Array(mesh.geometry.attributes.position.count * 3);
+const footTriangles = [];
+const footVertices = new Set();
+const tailTriangles = [];
+const tailVertices = new Set();
+const restVector = new THREE.Vector3();
+for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
+  restVector.fromBufferAttribute(mesh.geometry.attributes.position, i).applyMatrix4(mesh.matrixWorld);
+  restVector.toArray(restPositions, i * 3);
+}
+
+test('distal feet have solid claw weights and no triangles joining opposite legs', () => {
+  const { skinIndex, skinWeight } = mesh.geometry.attributes;
+  for (let i = 0; i < skinIndex.count; i++) {
+    if (restPositions[i * 3 + 1] >= -0.208) continue;
+    let clawWeight = 0;
+    for (let k = 0; k < 4; k++) {
+      const weight = skinWeight.getComponent(i, k);
+      if (weight > 0.001) {
+        assert(mesh.skeleton.bones[skinIndex.getComponent(i, k)].name.endsWith('_Claw'), `Foot vertex ${i} must not follow the spine or an opposite limb`);
+        clawWeight += weight;
+      }
+    }
+    assert(clawWeight > 0.99);
+  }
+  const index = mesh.geometry.index;
+  for (let i = 0; i < index.count; i += 3) {
+    const ids = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
+    if (ids.every(id => restPositions[id * 3 + 1] < -0.13)) {
+      const xs = ids.map(id => restPositions[id * 3]);
+      assert(!(Math.min(...xs) < -0.0005 && Math.max(...xs) > 0.0005), 'A lower-foot face still spans both sides of the body');
+      const sides = new Set();
+      for (const id of ids) for (let k = 0; k < 4; k++) {
+        if (skinWeight.getComponent(id, k) < 0.01) continue;
+        const name = mesh.skeleton.bones[skinIndex.getComponent(id, k)].name;
+        const match = /^(Fore|Hind)_([LR])_/.exec(name);
+        if (match) sides.add(match[2]);
+      }
+      assert(sides.size < 2, 'A foot triangle would stretch between independently animated left/right joints');
+    }
+    if (ids.every(id => restPositions[id * 3 + 1] < -0.208)) {
+      footTriangles.push(ids); ids.forEach(id => footVertices.add(id));
+    }
+    if (ids.every(id => restPositions[id * 3 + 2] < -0.4)) {
+      tailTriangles.push(ids); ids.forEach(id => tailVertices.add(id));
+    }
+  }
+  assert(footTriangles.length > 1000, 'Inspect the actual detailed foot surface');
+});
 
 test('skin weights are normalized and the middle belly cannot follow a leg', () => {
   const { position, skinIndex, skinWeight } = mesh.geometry.attributes;
@@ -101,5 +155,34 @@ test('flight cycle articulates limbs; straight and curved skeleton poses stay bo
   assert(closed < 0.15, 'The eye should close during the authored blink');
   pose.update(straight, 100, 0.2, false);
   assert(eye.scale.y > 0.9, 'The eye should reopen after the blink');
+  const deformed = new Float64Array(restPositions.length);
+  const vertex = new THREE.Vector3();
+  const distance = (array, a, b) => Math.hypot(array[a * 3] - array[b * 3], array[a * 3 + 1] - array[b * 3 + 1], array[a * 3 + 2] - array[b * 3 + 2]);
+  let maximumStretch = 0;
+  let maximumTailStretch = 0;
+  const inspectedVertices = new Set([...footVertices, ...tailVertices]);
+  for (let sample = 0; sample < 12; sample++) {
+    pose.update(curve, 100, 7.5 / 12, false);
+    mesh.skeleton.update();
+    for (const id of inspectedVertices) mesh.getVertexPosition(id, vertex).applyMatrix4(mesh.matrixWorld).toArray(deformed, id * 3);
+    for (const ids of footTriangles) for (let k = 0; k < 3; k++) {
+      const a = ids[k], b = ids[(k + 1) % 3], restLength = distance(restPositions, a, b);
+      if (restLength < 0.00008) continue;
+      maximumStretch = Math.max(maximumStretch, distance(deformed, a, b) / (restLength * 100 / RYU.width));
+    }
+    for (const ids of tailTriangles) for (let k = 0; k < 3; k++) {
+      const a = ids[k], b = ids[(k + 1) % 3], restLength = distance(restPositions, a, b);
+      if (restLength < 0.00008) continue;
+      maximumTailStretch = Math.max(maximumTailStretch, distance(deformed, a, b) / (restLength * 100 / RYU.width));
+    }
+  }
+  assert(maximumStretch < 1.12, `Claw triangles stretch during flight: ${maximumStretch.toFixed(3)}x`);
+  assert(maximumTailStretch < 4, `A tail lock stretches into a spike: ${maximumTailStretch.toFixed(3)}x`);
+  const returnTurn = [{ x: 0, y: 650, z: 0 }, { x: 800, y: 650, z: 0 }, { x: 850, y: 250, z: 0 }, { x: 450, y: 250, z: 0 }];
+  pose.update(returnTurn, 100, 0.05, false);
+  for (const { bone, up, forward } of restFrames) {
+    const tangent = forward.clone().transformDirection(bone.matrixWorld);
+    if (Math.abs(tangent.x) > 0.7) assert(up.clone().transformDirection(bone.matrixWorld).y > 0.3, 'The returning torso must not roll its belly above its back');
+  }
   pose.dispose();
 });

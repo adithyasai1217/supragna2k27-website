@@ -1,4 +1,4 @@
-import bpy,math,os,json,numpy as np
+import bpy,bmesh,math,os,json,numpy as np
 from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=os.path.abspath('public/models/ryu-original.glb'))
@@ -6,6 +6,21 @@ mesh=next(o for o in bpy.context.scene.objects if o.type=='MESH')
 bpy.context.view_layer.objects.active=mesh;mesh.select_set(True)
 bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
 mesh.name='Ryu_Source_Mesh'
+# Split and close the source's fused inner feet before assigning independent limbs.
+bm=bmesh.new();bm.from_mesh(mesh.data);before=len(bm.faces)
+bmesh.ops.remove_doubles(bm,verts=[v for v in bm.verts if v.co.z<-.115],dist=.0000005)
+for x in [-.002,.002]:
+ geom=[v for v in bm.verts if v.co.z<-.115]+[e for e in bm.edges if all(v.co.z<-.115 for v in e.verts)]+[f for f in bm.faces if all(v.co.z<-.115 for v in f.verts)]
+ bmesh.ops.bisect_plane(bm,geom=geom,dist=.0000001,plane_co=Vector((x,0,0)),plane_no=Vector((1,0,0)),clear_outer=False,clear_inner=False)
+faces=[f for f in bm.faces if f.calc_center_median().z<-.13 and abs(f.calc_center_median().x)<.001999]
+print('DELETE MIDLINE FACES',len(faces),flush=True);bmesh.ops.delete(bm,geom=faces,context='FACES')
+edges=[e for e in bm.edges if e.is_boundary and all(v.co.z<-.13 and abs(abs(v.co.x)-.002)<.000002 for v in e.verts)]
+print('CUT BOUNDARIES',len(edges),flush=True)
+cap=bpy.data.materials.new('Ryu_Inner_Foot_Skin');cap.diffuse_color=(.25,.008,.012,1);cap.use_nodes=True;cap.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.25,.008,.012,1);cap.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.52;mesh.data.materials.append(cap)
+filled=bmesh.ops.holes_fill(bm,edges=edges,sides=0)['faces']
+for f in filled:f.material_index=len(mesh.data.materials)-1
+bmesh.ops.triangulate(bm,faces=list(bm.faces));bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh.data);bm.free();print('AFTER',len(mesh.data.polygons),'CAPS',len(filled),flush=True)
+
 # Repair the source's duplicated painted irises using a separate colour UV layer.
 # Normals and roughness retain the original UVs; the original image bytes are unchanged.
 raw=np.empty(len(mesh.data.vertices)*3,dtype=np.float32);mesh.data.vertices.foreach_get('co',raw);raw=raw.reshape((-1,3))
@@ -48,6 +63,9 @@ bone('Head',(0,0,.64),(0,.09,.94),'Spine_32',role='head')
 for side,x in [('L',-.0365),('R',.0365)]:bone('Eye_'+side,(x,.123,.885),(x,.133,.885),'Head',role='eye')
 bone('Jaw',(0,.065,.72),(0,.015,.93),'Head',role='jaw')
 bone('Tail_Fan',(0,0,-.76),(0,.015,-.94),parent_at(-.76),role='tail')
+for side,sign in [('L',-1),('R',1)]:
+ bone('Mane_'+side,(sign*.045,.10,.72),(sign*.065,.12,.59),'Head',role='mane',side=side)
+ bone('Tail_Plume_'+side,(sign*.018,.02,-.83),(sign*.06,.06,-.94),'Tail_Fan',role='plume',side=side)
 for kind,z in [('Fore',.54),('Hind',-.015)]:
  for side,x in [('L',-.085),('R',.085)]:
   upper=f'{kind}_{side}_Upper';lower=f'{kind}_{side}_Lower';claw=f'{kind}_{side}_Claw'
@@ -69,11 +87,21 @@ def smooth(a,b,x):
  t=max(0,min(1,(x-a)/(b-a)));return t*t*(3-2*t)
 for i,(x,y,z) in enumerate(gltf):
  weights={}
- if z<-.76:weights['Tail_Fan']=1
- elif z>=.64 or (z>.55 and y>.10):weights['Head']=1
- else:
-  u=max(0,min(32,(z-zs[0])/(zs[-1]-zs[0])*32));a=min(31,int(u));f=u-a
-  weights['Spine_%02d'%a]=1-f;weights['Spine_%02d'%(a+1)]=f
+ # Continuous anatomical blends: hard region switches stretched thin source locks.
+ u=max(0,min(32,(z-zs[0])/(zs[-1]-zs[0])*32));a=min(31,int(u));f=u-a
+ weights['Spine_%02d'%a]=1-f;weights['Spine_%02d'%(a+1)]=f
+ skull=max(smooth(.58,.64,z),smooth(.53,.60,z)*smooth(.085,.13,y))
+ if skull>0:
+  weights={n:w*(1-skull) for n,w in weights.items()};weights['Head']=skull
+ tail=max(smooth(-.70,-.80,z),smooth(-.52,-.62,z)*smooth(.03,.055,y))
+ if tail>0:
+  weights={n:w*(1-tail) for n,w in weights.items()};weights['Tail_Fan']=tail
+ loose=smooth(.53,.58,z)*smooth(.76,.60,z)*smooth(.035,.085,y)*(1-smooth(.15,.19,y))*smooth(.035,.06,abs(x))
+ if loose>0:
+  weights={n:w*(1-loose) for n,w in weights.items()};weights['Mane_'+('L' if x<0 else 'R')]=loose
+ plume=tail*smooth(.02,.085,math.hypot(x,y))*smooth(.008,.035,abs(x))
+ if plume>0:
+  weights={n:w*(1-plume) for n,w in weights.items()};weights['Tail_Plume_'+('L' if x<0 else 'R')]=plume
  # Rigid lower-jaw teeth and tip, blended back to the hinge.
  if z>.74 and y<.066 and z<.953:
   jaw=smooth(.74,.82,z)*(1-smooth(.05,.066,y))
@@ -83,9 +111,10 @@ for i,(x,y,z) in enumerate(gltf):
   anchor=.54 if kind=='Fore' else -.015
   window=1-smooth(.08,.15,abs(z-anchor))
   side_mask=max(smooth(.03,.07,abs(x)),smooth(-.09,-.13,y))
-  limb=smooth(-.045,-.09,y)*window*side_mask
+  base=smooth(-.045,-.09,y)*window*side_mask
+  limb=base+(1-base)*smooth(-.085,-.115,y)
   if y>-.12:a,b,f=f'{kind}_{side}_Upper',f'{kind}_{side}_Lower',smooth(-.08,-.14,y)
-  else:a,b,f=f'{kind}_{side}_Lower',f'{kind}_{side}_Claw',smooth(-.17,-.22,y)
+  else:a,b,f=f'{kind}_{side}_Lower',f'{kind}_{side}_Claw',smooth(-.17,-.205,y)
   weights={n:w*(1-limb) for n,w in weights.items()};weights[a]=weights.get(a,0)+limb*(1-f);weights[b]=weights.get(b,0)+limb*f
  # Keep the four strongest weights, normalize after pruning.
  weights=sorted(weights.items(),key=lambda q:q[1],reverse=True)[:4];total=sum(w for _,w in weights)
@@ -124,10 +153,17 @@ for frame in range(1,227,3):
    roar=smooth(1.2,1.8,t)*(1-smooth(3,3.6,t));p.rotation_euler.x=.14*roar+.025*math.sin(phase*2)
   elif role=='tail':p.rotation_euler.x=.12*math.sin(phase*2);p.rotation_euler.z=.16*math.sin(phase*2+.8)
   elif role in ('limb','claw'):
-   offset=(0 if meta[name]['pair']=='Fore' else math.pi)+(0 if meta[name]['side']=='L' else math.pi*.65)
-   wave=math.sin(phase*2+offset)
-   p.rotation_euler.x=(.34 if name.endswith('Upper') else .46 if name.endswith('Lower') else .22)*wave
-   p.rotation_euler.z=.07*math.cos(phase*2+offset)
+   fore=meta[name]['pair']=='Fore';right=meta[name]['side']=='R'
+   theta=phase*2+(0 if fore else 2.3)+(1.1 if right else 0)
+   if name.endswith('Upper'):p.rotation_euler.x=(.22 if fore else .16)*math.sin(theta)+.025*math.sin(theta*2+.4)
+   elif name.endswith('Lower'):p.rotation_euler.x=-(.32 if fore else .24)*math.sin(theta-.8)-.07
+   else:p.rotation_euler.x=(.16 if fore else .13)*math.sin(theta-1.35)+.05
+   p.rotation_euler.z=(1 if right else -1)*.035*math.sin(theta-.6)
+  elif role=='mane':
+   lag=0 if meta[name]['side']=='L' else .8;p.rotation_euler.x=.045*math.sin(phase*2-lag-.6);p.rotation_euler.z=.035*math.sin(phase*3-lag)
+  elif role=='plume':
+   lag=0 if meta[name]['side']=='L' else .7;p.rotation_euler.x=.06*math.sin(phase*2-lag-1.1);p.rotation_euler.z=.045*math.sin(phase*3-lag)
+
   elif role=='eye':
    blink=math.exp(-((t-2.6)/.07)**2)+math.exp(-((t-6.15)/.07)**2);p.scale=(1,max(.06,1-.94*blink),1);p.keyframe_insert(data_path='scale',frame=frame,group=name)
   elif role=='spine':p.rotation_euler.x=.018*math.sin(phase*2+meta[name]['restZ']*4)
