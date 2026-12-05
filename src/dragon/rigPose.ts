@@ -11,6 +11,7 @@ export class RyuPose {
   private jaw?: THREE.Bone;
   private head?: THREE.Bone;
   private jawRotation = new THREE.Quaternion();
+  private jawAxis = new THREE.Vector3(1, 0, 0);
   private actor: THREE.Object3D;
   private curve = new THREE.CatmullRomCurve3();
   private scale = 1;
@@ -61,6 +62,7 @@ export class RyuPose {
       }
     }
     const inverseHead = this.head.matrixWorld.clone().invert();
+    if (this.native && this.jaw) this.jawAxis.set(0, 0, -1).transformDirection(this.jaw.matrixWorld.clone().invert());
     this.mouthLocal.copy(this.native ? new THREE.Vector3(-0.31, 0.165, 0) : new THREE.Vector3(0, 0.065, 0.94)).applyMatrix4(inverseHead);
     this.forwardLocal.copy(this.native ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1)).transformDirection(inverseHead);
     this.mixer = new THREE.AnimationMixer(actor);
@@ -72,10 +74,11 @@ export class RyuPose {
     this.scale = width * displaySize / (this.native ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
     this.mixer.setTime(this.time);
-    // The exported lower jaw is already open. Add only a small articulation.
+    // Hold the jaw open on its authored hinge during the transition's fire jet.
     if (flight && this.jaw) {
-      this.jawRotation.setFromAxisAngle(new THREE.Vector3(1, 0, 0), this.native ? 0.015 : 0.065);
-      this.jaw.quaternion.multiply(this.jawRotation);
+      this.jawRotation.setFromAxisAngle(this.jawAxis, this.native ? 0.24 : 0.065);
+      if (this.native) this.jaw.quaternion.copy(this.jawRotation);
+      else this.jaw.quaternion.multiply(this.jawRotation);
     }
     this.curve.points = points.map(p => new THREE.Vector3(p.x, -p.y, p.z));
     this.curve.curveType = 'centripetal';

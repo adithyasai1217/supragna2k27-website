@@ -151,7 +151,7 @@ for index,p in enumerate(v):
   for name in list(weights):weights[name]*=1-factor
   for name,value in values.items():weights[name]=weights.get(name,0)+factor*value
  if head_surface[index]:blend({'Head':1},smooth(-.60,-.54,x)*smooth(.025,.045,z))
- jaw=smooth(.174,.145,z)*smooth(-.57,-.53,x)*smooth(-.27,-.31,x)*smooth(.015,.035,z)
+ jaw=smooth(.174,.145,z)*smooth(-.57,-.53,x)*smooth(-.23,-.275,x)*smooth(.015,.035,z)
  jaw*=weights.get('Head',0)
  if jaw:blend({'Jaw':1},jaw)
  mane=smooth(-.52,-.70,x)*smooth(.11,.18,z)*(1-smooth(.32,.37,z))
@@ -253,25 +253,11 @@ for whisker in whiskers:
   coordinate=max(0,min(3,value.value*4-.5));index=min(2,int(coordinate));part=coordinate-index
   groups[index].add([vertex.index],1-part,'REPLACE');groups[index+1].add([vertex.index],part,'REPLACE')
  whisker.parent=rig;mod=whisker.modifiers.new('Skull anchored whisker follow-through','ARMATURE');mod.object=rig
-for p in rig.pose.bones:p.rotation_mode='QUATERNION'
-s=bpy.context.scene;s.render.fps=30;s.frame_start=1;s.frame_end=226
-for frame in range(1,227,3):
- t=(frame-1)/30;phase=t/7.5*math.pi*2
- for name,p in rig.pose.bones.items():
-  info=roles[name];role=info['role'];angle=0
-  if role=='body':angle=.0025*math.sin(phase*2-info['index']*.22)
-  elif role=='head':angle=.025*math.sin(phase*2-.6)
-  elif role=='jaw':angle=.012*(.5+.5*math.sin(phase*2-1))
-  elif role=='mane':angle=.015*math.sin(phase*2-info['lag'])
-  elif role=='tail':angle=.055*math.sin(phase*2-info['lag'])
-  elif role=='whisker':angle=(.008 if info['joint']==0 else .035)*math.sin(phase*2-info['lag'])
-  elif role=='limb':angle=[.07,-.10,.045][info['joint']]*math.sin(phase*2-info['lag']-info['joint']*.6)
-  elif role=='eye':
-   blink=math.exp(-((t-2.6)/.075)**2)+math.exp(-((t-6.1)/.075)**2);p.scale=(1,max(.08,1-.92*blink),1);p.keyframe_insert(data_path='scale',frame=frame,group=name);continue
-  elif role=='root':
-   p.location=(0,0,.004*math.sin(phase*2));p.scale=(1,1+.006*math.sin(phase*2),1);p.keyframe_insert(data_path='location',frame=frame,group=name);p.keyframe_insert(data_path='scale',frame=frame,group=name);continue
-  axis=p.bone.matrix_local.to_3x3().inverted()@Vector((0,1,0));p.rotation_quaternion=Quaternion(axis.normalized(),angle);p.keyframe_insert(data_path='rotation_quaternion',frame=frame,group=name)
-rig.animation_data.action.name='Crimson_Living_Pose'
+import sys
+sys.path.insert(0,os.path.abspath('scripts'))
+from animate_crimson import animate_rig
+animate_rig(rig)
+s=bpy.context.scene
 for frame in range(1,227,3):
  phase=(frame-1)/30/7.5*math.pi*2
  for i,key in enumerate(breeze):key.value=math.sin(phase*2-i*.9);key.keyframe_insert(data_path='value',frame=frame)

@@ -12,5 +12,6 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=low
       - run: node --test scripts/crimson-dragon.test.mjs
+      - run: node --test scripts/crimson-motion.test.mjs
       - run: node --experimental-strip-types --test scripts/crimson-flight.test.mjs
       - run: npm run build

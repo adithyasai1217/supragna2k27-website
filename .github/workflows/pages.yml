@@ -30,6 +30,7 @@ jobs:
       - name: Check dragon paths
         run: |
           node --test scripts/crimson-dragon.test.mjs
+          node --test scripts/crimson-motion.test.mjs
           node --experimental-strip-types --test scripts/crimson-flight.test.mjs
           node --test scripts/supplied-dragon.test.mjs
           node --experimental-strip-types --test scripts/rigged-dragon.test.mjs

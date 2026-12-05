@@ -29,7 +29,11 @@ bones. Two mane morph targets provide a small breeze without pulling the neck.
 
 `Crimson_Living_Pose` and `Crimson_Mane_Breeze` run over 7.5 seconds. The existing
 website route drives the spine through source-to-route frames, while the authored
-cycle moves the limbs, head, tail and eyelids. Runtime body waves and breathing
+cycle alternates the four legs through shoulder reach, elbow tuck and wrist
+flexion, with opposite-side phase offsets. The jaw opens during the same 1.2-3.6
+second envelope that drives fire breath and relaxes between exhales. Head nods,
+tail follow-through, whiskers and eyelids provide secondary motion. Transition
+fire holds the jaw open around its actual hinge axis. Runtime body waves and breathing
 remain active. The crimson model is displayed at 78% of its initial size in both
 length and girth, with the head anchored to the same route; flame size follows
 the smaller muzzle. The archived straight rig is also supported by the adapter.
@@ -43,7 +47,8 @@ Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
 The editable masters are `art/crimson-refined.blend` and
 `art/crimson-refined-rigged.blend`, generated locally and excluded from git.
 Regression checks cover normalized skin weights, animation deformation, finite
-flight poses, the route's neck anchor and mouth direction. They do not establish
+flight poses, the route's neck anchor and mouth direction. A separate motion check verifies that
+the actual skinned paws and jaw articulate, rather than only unused controls. They do not establish
 that every possible camera angle or route is free of self-intersection.
 
 ## Archived earlier dragon
