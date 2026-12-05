@@ -127,15 +127,6 @@ export default function DragonTrail() {
         const step = W * 0.2;
         const spine = path.spine(s - L, s, step).map(p => ({ x: p.x, y: p.y - sy }));
         const n = spine.length;
-        const restSpine = spine.map(p => ({ ...p }));
-        for (let i = 0; i < n; i++) {
-          const u = i / (n - 1);
-          const a = restSpine[Math.max(0, i - 1)], b = restSpine[Math.min(n - 1, i + 1)];
-          const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-          const env = Math.min(1, u * 5) * (1 - 0.7 * Math.max(0, (u - 0.85) / 0.15));
-          const wave = reduce ? 0 : Math.sin(u * 5 - t * 1.4) * W * 0.5 * env;
-          spine[i] = { x: spine[i].x - (dy / len) * wave, y: spine[i].y + (dx / len) * wave };
-        }
         // smooth out kinks from the path's control points so the long 3D body reads as one fluid curve
         for (let pass = 0; pass < 5; pass++) {
           const r = Math.max(2, Math.round(n / 16));
@@ -149,7 +140,7 @@ export default function DragonTrail() {
         const minY = Math.min(...spine.map(p => p.y)), maxY = Math.max(...spine.map(p => p.y));
         const onStage = maxY > -W * 4 && minY < vh + W * 4;
         L = d3.lengthFor(W);
-        if (onStage && d3.ready) d3.setSpine(spine.map((p, i) => ({ ...p, z: reduce ? 0 : Math.sin((i / (n - 1)) * 4 - t * 1.1) * W * 0.35 })), W);
+        if (onStage && d3.ready) d3.setSpine(spine.map(p => ({ ...p, z: 0 })), W);
         else d3.visible = false;
         d3.render();
         const mouth = d3.mouth(W);

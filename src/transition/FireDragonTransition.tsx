@@ -71,7 +71,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
         const spine = path.spine(head - body, head, W * 0.22);
         const hx = spine[spine.length - 1].x;
         wipe = hx / vw - 0.04;
-        d3.setSpine(spine.map((p, i) => ({ ...p, z: Math.sin(i / spine.length * 8 - t * 3) * W * 1.6 })));
+        d3.setSpine(spine.map(p => ({ ...p, z: 0 })));
         d3.render();
         const mouth = d3.mouth(W);
         breath.update(dt, t, mouth, W, 'fire');

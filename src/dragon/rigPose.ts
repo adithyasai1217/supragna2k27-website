@@ -62,6 +62,22 @@ export class RyuPose {
     this.curve.points = points.map(p => new THREE.Vector3(p.x, -p.y, p.z));
     this.curve.curveType = 'centripetal';
     this.curve.updateArcLengths();
+    if (!reduced) {
+      // Apply locomotion after the scroll route is built. The route previously
+      // replaced the authored spine keys, leaving only tiny limb movements.
+      const animated = Array.from({ length: 65 }, (_, i) => {
+        const u = i / 64;
+        const point = this.curve.getPointAt(u);
+        const tangent = this.curve.getTangentAt(u).normalize();
+        const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
+        const envelope = Math.sin(Math.PI * u) ** 1.4;
+        const phase = u * Math.PI * 2.5 - this.time * Math.PI * 2 / 3.2;
+        return point.clone().addScaledVector(lateral, Math.sin(phase) * width * 0.72 * envelope)
+          .add(new THREE.Vector3(0, 0, Math.cos(phase) * width * 0.12 * envelope));
+      });
+      this.curve.points = animated;
+    }
+    this.curve.updateArcLengths();
     const direction = this.curve.getTangent(1);
     // Hysteresis prevents tiny idle waves near vertical from repeatedly flipping the bank.
     if (!this.initialized) this.rollTarget = direction.x < 0 ? Math.PI : 0;

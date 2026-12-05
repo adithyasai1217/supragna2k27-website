@@ -12,7 +12,7 @@ let model: Promise<GLTF> | undefined;
 /** Blender-rigged derivative. Original source and texture payloads are preserved. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/ryu-rigged.glb`)
+    .loadAsync(`${import.meta.env.BASE_URL}models/ryu-rigged.glb?v=eyes-motion-2`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }
@@ -97,7 +97,7 @@ export class Dragon3D {
     return { x, y, dir: Math.atan2((1 - ahead.y) * this.vh / 2 - y, (ahead.x + 1) * this.vw / 2 - x), k: this.width / 40 };
   }
   render() {
-    const now = performance.now(), dt = Math.min(0.05, (now - this.lastFrame) / 1000);
+    const now = performance.now(), dt = Math.min(0.1, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
     if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight);

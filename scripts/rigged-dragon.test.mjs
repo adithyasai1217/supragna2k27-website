@@ -21,9 +21,14 @@ const textureHashes = ({ json, bin }) => json.images.map(image => {
 
 test('rigged derivative retains all triangles and original embedded texture bytes', () => {
   assert.deepEqual(textureHashes(asset), textureHashes(original));
-  assert.equal(asset.json.skins[0].joints.length, 49);
+  assert.equal(asset.json.skins[0].joints.length, 51);
   assert.equal(asset.json.accessors[asset.json.meshes[0].primitives[0].indices].count / 3, 572232);
   assert(asset.json.animations.some(clip => clip.name === 'Ryu_Living_Flight'));
+  assert.deepEqual(asset.json.nodes.filter(node => /^Eye_[LR]$/.test(node.name ?? '')).map(node => node.name).sort(), ['Eye_L', 'Eye_R']);
+  assert.equal(asset.json.materials.filter(material => material.name === 'Ryu_Amber_Eye').length, 1);
+  assert.equal(asset.json.materials.filter(material => material.name === 'Ryu_Slit_Pupil').length, 1);
+  assert.equal(asset.json.materials[0].pbrMetallicRoughness.baseColorTexture.texCoord, 1, 'The duplicated markings must use the corrected colour UV');
+  assert.equal(asset.json.materials[0].normalTexture.texCoord ?? 0, 0, 'Keep original facial normal detail');
   assert(bytes.length < 25 * 1024 * 1024);
 });
 
@@ -43,7 +48,7 @@ header.writeUInt32LE(bytes.length - oldLength + text.length, 8);
 const data = Buffer.concat([header, text, bytes.subarray(20 + oldLength)]);
 const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '');
 let mesh;
-gltf.scene.traverse(node => { if (node.isSkinnedMesh) mesh = node; });
+gltf.scene.traverse(node => { if (node.isSkinnedMesh && (!mesh || node.geometry.attributes.position.count > mesh.geometry.attributes.position.count)) mesh = node; });
 assert(mesh);
 
 test('skin weights are normalized and the middle belly cannot follow a leg', () => {
@@ -72,8 +77,14 @@ test('flight cycle articulates limbs; straight and curved skeleton poses stay bo
   pose.update(straight, 100, 0, false);
   const leg = mesh.skeleton.bones.find(bone => bone.name === 'Fore_L_Lower');
   const before = leg.quaternion.clone();
+  const middle = mesh.skeleton.bones.find(bone => bone.name === 'Spine_16');
+  const neck = mesh.skeleton.bones.find(bone => bone.name === 'Spine_32');
+  const middleBefore = new THREE.Vector3().setFromMatrixPosition(middle.matrixWorld);
+  const neckBefore = new THREE.Vector3().setFromMatrixPosition(neck.matrixWorld);
   pose.update(straight, 100, 0.65, false);
-  assert(before.angleTo(leg.quaternion) > 0.02, 'Limb animation must actually move');
+  assert(before.angleTo(leg.quaternion) > 0.2, 'Limb articulation must be visible, not a barely moving pose');
+  assert(middleBefore.distanceTo(new THREE.Vector3().setFromMatrixPosition(middle.matrixWorld)) > 15, 'The torso must visibly undulate even without scrolling');
+  assert(neckBefore.distanceTo(new THREE.Vector3().setFromMatrixPosition(neck.matrixWorld)) < 1, 'Body motion must articulate around the neck, not translate the whole figure');
   mesh.skeleton.update(); mesh.computeBoundingBox();
   const bounds = mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
   assert(bounds.max.x < 2100 && bounds.min.x > -100);
@@ -83,5 +94,12 @@ test('flight cycle articulates limbs; straight and curved skeleton poses stay bo
   const curved = mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
   assert([...curved.min.toArray(), ...curved.max.toArray()].every(value => Number.isFinite(value) && Math.abs(value) < 3000));
   assert(pose.mouth().direction.length() > 0.99);
+  const eye = mesh.skeleton.bones.find(bone => bone.name === 'Eye_L');
+  pose.update(straight, 100, 1.7, false);
+  let closed = 1;
+  for (let i = 0; i < 16; i++) { pose.update(straight, 100, 0.025, false); closed = Math.min(closed, eye.scale.y); }
+  assert(closed < 0.15, 'The eye should close during the authored blink');
+  pose.update(straight, 100, 0.2, false);
+  assert(eye.scale.y > 0.9, 'The eye should reopen after the blink');
   pose.dispose();
 });
