@@ -6,8 +6,8 @@ this repository. Its SHA-256 is
 `b5fe1fca59d2d05da2556e1c2573c84e1c824ae8f0a650d9939665fb87af36e3`.
 
 The source is an untextured, unrigged sculpt with 1,686,412 triangles. Blender
-reduces the body to about 497,000 triangles and adds crimson, ivory and warm gold vertex
-paint with separate PBR material properties. The sculpted jaw, teeth, horns,
+reduces the body to about 497,000 triangles and assigns crimson, white and warm gold
+materials to anatomical regions. The sculpted jaw, teeth, horns,
 mane, four limbs and curled tail remain actual source geometry. The central nose
 loop is removed by surface connectivity and its muzzle opening is capped. Two
 matched, tapered gold whiskers are fitted beside the upper lip; their roots follow
@@ -15,7 +15,9 @@ the skull and four joints per side provide gentle follow-through. Exactly two
 almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
 with a dark iris rim and no emission. The visible opening is enlarged to
 0.042 units wide and 0.021 units tall in source coordinates, and lowered slightly below the
-brow. Dorsal spikes use warm gold with copper/crimson transitions at their roots. This is a reference-informed
+brow. Dorsal spikes use warm gold. The mane, beard and plume use neutral white;
+the cheek and forehead remain crimson. Solid face materials replace interpolated
+vertex paint, preventing patchy red/cream mixtures across the hair. This is a reference-informed
 refinement of the supplied sculpt, not an exact reconstruction of the drawings.
 
 A 60-bone armature has 33 spine controls plus head, jaw, limb, tail, eye and

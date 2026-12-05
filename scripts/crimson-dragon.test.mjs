@@ -26,15 +26,18 @@ for(const side of ['L','R']){
 }
 let crestSamples=0,goldSamples=0;
 for(const m of meshes){
- const colours=m.geometry.attributes.color;if(!colours)continue;
- for(let i=0;i<colours.count;i++){
+ const colours=m.geometry.attributes.color,solid=m.material.color;if(!colours&&!solid)continue;
+ for(let i=0;i<m.geometry.attributes.position.count;i++){
   const p=m.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(m.matrixWorld);
   if(p.x>-.12&&p.x<.08&&p.y>.17&&p.y<.25&&Math.abs(p.z)<.06){
-   crestSamples++;if(colours.getY(i)>colours.getX(i)*.25)goldSamples++;
+   crestSamples++;if((colours?colours.getY(i):solid.g)>(colours?colours.getX(i):solid.r)*.25)goldSamples++;
   }
  }
 }
 assert(crestSamples>100&&goldSamples/crestSamples>.90,'Dorsal spike tips must be goldish rather than crimson');
+const white=j.materials.find(material=>material.name?.startsWith('Ivory_Flowing_Mane'))?.pbrMetallicRoughness?.baseColorFactor;
+assert(white&&Math.abs(white[0]-white[1])<.005&&white[2]/white[0]>.9,'The mane must be neutral white rather than yellow cream');
+for(const m of meshes)if(/^(Crimson_Sculpted_Scales|Ivory_Flowing_Mane|Warm_Gold_Detail)/.test(m.material.name))assert(!m.material.vertexColors,'Anatomical colours must not mix through vertex-colour interpolation');
 const track=[];let vertices=0;
 for(const m of meshes){
  const p=m.geometry.attributes.position,w=m.geometry.attributes.skinWeight,id=m.geometry.index;vertices+=p.count;

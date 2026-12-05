@@ -109,6 +109,9 @@ for name,metal,rough in [('Crimson_Sculpted_Scales',.06,.46),('Warm_Gold_Detail'
  mat=bpy.data.materials.new(name);mat.use_nodes=True;nodes=mat.node_tree.nodes;bsdf=nodes.get('Principled BSDF');bsdf.inputs['Metallic'].default_value=metal;bsdf.inputs['Roughness'].default_value=rough
  col=nodes.new('ShaderNodeVertexColor');col.layer_name='AnatomicalPaint';mat.node_tree.links.new(col.outputs['Color'],bsdf.inputs['Base Color']);mesh.data.materials.append(mat)
 for f in mesh.data.polygons:f.material_index=int(np.bincount(label[list(f.vertices)],minlength=3).argmax())
+sys.path.insert(0,os.path.abspath('scripts'))
+from clean_crimson_palette import clean_palette
+clean_palette(mesh)
 # Fit exactly two eyes to the sculpted sockets, preserving brows and eyelids.
 geo=BVHTree.FromObject(mesh,bpy.context.evaluated_depsgraph_get())
 def material(name,c,rough):
