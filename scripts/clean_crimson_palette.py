@@ -20,7 +20,7 @@ def clean_palette(mesh):
  for face,label in zip(mesh.data.polygons,labels):face.material_index=int(label)
  def linear(c):
   a=np.array(c);return np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)
- for index,(colour,metal,rough) in enumerate([((.68,.035,.065),.06,.46),((.87,.62,.28),.45,.36),((.96,.96,.94),.02,.60)]):
+ for index,(colour,metal,rough) in enumerate([((.68,.035,.065),.06,.46),((.87,.62,.28),.45,.36),((.96,.84,.63),.02,.60)]):
   mat=mesh.data.materials[index];shader=mat.node_tree.nodes.get('Principled BSDF')
   for link in list(shader.inputs['Base Color'].links):mat.node_tree.links.remove(link)
   shader.inputs['Base Color'].default_value=(*linear(colour),1);shader.inputs['Metallic'].default_value=metal;shader.inputs['Roughness'].default_value=rough

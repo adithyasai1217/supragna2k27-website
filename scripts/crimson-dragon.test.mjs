@@ -36,7 +36,7 @@ for(const m of meshes){
 }
 assert(crestSamples>100&&goldSamples/crestSamples>.90,'Dorsal spike tips must be goldish rather than crimson');
 const white=j.materials.find(material=>material.name?.startsWith('Ivory_Flowing_Mane'))?.pbrMetallicRoughness?.baseColorFactor;
-assert(white&&Math.abs(white[0]-white[1])<.005&&white[2]/white[0]>.9,'The mane must be neutral white rather than yellow cream');
+assert(white&&white[0]>white[1]&&white[1]>white[2]&&white[1]/white[0]>.6&&white[2]/white[0]>.3,'The mane must retain its previous warm ivory colour');
 for(const m of meshes)if(/^(Crimson_Sculpted_Scales|Ivory_Flowing_Mane|Warm_Gold_Detail)/.test(m.material.name))assert(!m.material.vertexColors,'Anatomical colours must not mix through vertex-colour interpolation');
 const track=[];let vertices=0;
 for(const m of meshes){
