@@ -7,16 +7,21 @@ SHA-256: `0e30b128ff69d4e5c51c673a4e94900fc945d5b0b9b74928295f9b295efadf3e`
 
 The source contains 572,232 triangles, three embedded WebP textures and one material.
 It has no skeleton or animation clips. The website now loads `ryu-rigged.glb`, a
-Blender 5.3 derivative with 55 bones and a 7.5-second `Ryu_Living_Flight` cycle.
+Blender 5.3 derivative with 115 bones and a 7.5-second `Ryu_Living_Flight` cycle.
 The rig has 33 spine joints, head/jaw controls, a tail fan, three joints per limb,
-two blinking eye controls and four secondary mane/tail-plume controls.
+two blinking eye controls, three mane joints per side, twelve four-joint tail locks
+and two five-joint whiskers.
 The runtime follows the scroll/transition route with the spine, while the authored
 cycle animates limbs, claws, head, jaw and tail. A travelling body wave is applied
 after route calculation, so the torso articulates even when the page is stationary.
 The route no longer replaces the visible body motion. Radial expansion adds breathing.
 The display is larger, and spine spacing is extended 20% without stretching the skull.
 
-The derivative preserves the detailed source surface and all three original texture payloads.
+The derivative preserves the detailed source body and all three original texture payloads.
+The stock flat tail plume is replaced with twelve closed, rounded, tapered locks,
+coloured crimson and cream. Each lock has its own delayed four-joint follow-through.
+Two tapered gold whiskers curve from the upper muzzle with five joints each.
+The jaw rests partly closed and opens for the existing breath cycle.
 Meshopt compression reduces the download to approximately 12 MB. No simplification
 or texture re-encoding is applied to the final asset. Tests check texture hashes,
 normalized skin weights, torso/limb separation, actual animation and bounded poses.
@@ -31,7 +36,7 @@ The original inner feet were joined across the centreline. Independent left/righ
 poses stretched that connection into a gold strip. The Blender build now splits
 the lower-foot seam, removes the connecting web and caps the exposed surfaces.
 Each distal foot is weighted entirely to its own claw joint; deep toes never
-inherit the spine or opposite leg. The resulting asset has 575,698 triangles.
+inherit the spine or opposite leg. The derivative retains roughly 500,000 source body triangles and adds the new details.
 Regression checks reject cross-leg foot faces and verify distal triangle lengths
 through a complete flight cycle, in addition to the anatomical weight checks.
 

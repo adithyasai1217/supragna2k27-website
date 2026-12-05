@@ -12,7 +12,7 @@ let model: Promise<GLTF> | undefined;
 /** Blender-rigged derivative. Original source and texture payloads are preserved. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/ryu-rigged.glb?v=feet-flight-3`)
+    .loadAsync(`${import.meta.env.BASE_URL}models/ryu-rigged.glb?v=head-tail-whiskers-4`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }

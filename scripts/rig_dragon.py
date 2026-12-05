@@ -1,4 +1,7 @@
-import bpy,bmesh,math,os,json,numpy as np
+import bpy,bmesh,math,os,json,sys,numpy as np
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from dragon_detail_mesh import specifications,cubic,build_details
+tails,whiskers=specifications()
 from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=os.path.abspath('public/models/ryu-original.glb'))
@@ -20,6 +23,14 @@ cap=bpy.data.materials.new('Ryu_Inner_Foot_Skin');cap.diffuse_color=(.25,.008,.0
 filled=bmesh.ops.holes_fill(bm,edges=edges,sides=0)['faces']
 for f in filled:f.material_index=len(mesh.data.materials)-1
 bmesh.ops.triangulate(bm,faces=list(bm.faces));bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh.data);bm.free();print('AFTER',len(mesh.data.polygons),'CAPS',len(filled),flush=True)
+
+# Replace the stock paper-thin tail fan with closed, individually skinned locks.
+bm=bmesh.new();bm.from_mesh(mesh.data)
+bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.0000001,plane_co=(0,.675,0),plane_no=(0,1,0),clear_outer=True,clear_inner=False)
+bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+for f in bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary and all(v.co.y>.55 for v in e.verts)],sides=0)['faces']:f.material_index=1
+bmesh.ops.triangulate(bm,faces=list(bm.faces));bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh.data);bm.free()
+print('RETAINED SOURCE TRIANGLES',len(mesh.data.polygons),flush=True)
 
 # Repair the source's duplicated painted irises using a separate colour UV layer.
 # Normals and roughness retain the original UVs; the original image bytes are unchanged.
@@ -62,10 +73,13 @@ def parent_at(z):return 'Spine_%02d'%int(np.argmin(abs(zs-z)))
 bone('Head',(0,0,.64),(0,.09,.94),'Spine_32',role='head')
 for side,x in [('L',-.0365),('R',.0365)]:bone('Eye_'+side,(x,.123,.885),(x,.133,.885),'Head',role='eye')
 bone('Jaw',(0,.065,.72),(0,.015,.93),'Head',role='jaw')
-bone('Tail_Fan',(0,0,-.76),(0,.015,-.94),parent_at(-.76),role='tail')
+bone('Tail_Fan',(0,-.024,-.665),(0,-.009,-.845),parent_at(-.665),role='tail')
 for side,sign in [('L',-1),('R',1)]:
- bone('Mane_'+side,(sign*.045,.10,.72),(sign*.065,.12,.59),'Head',role='mane',side=side)
- bone('Tail_Plume_'+side,(sign*.018,.02,-.83),(sign*.06,.06,-.94),'Tail_Fan',role='plume',side=side)
+ points=[(sign*.045,.10,.74),(sign*.065,.13,.66),(sign*.08,.13,.58),(sign*.09,.12,.52)]
+ for j in range(3):bone(f'Mane_{side}_{j}',points[j],points[j+1],'Head' if j==0 else f'Mane_{side}_{j-1}',role='mane',side=side,segment=j)
+for spec in tails+whiskers:
+ for j in range(spec['joints']):
+  bone(spec['name']+f'_{j}',tuple(cubic(spec['points'],j/spec['joints'])),tuple(cubic(spec['points'],(j+1)/spec['joints'])),('Tail_Fan' if spec in tails else 'Head') if j==0 else spec['name']+f'_{j-1}',role='tail_lock' if spec in tails else 'whisker',segment=j,index=spec.get('index',0),side=spec.get('side','L'))
 for kind,z in [('Fore',.54),('Hind',-.015)]:
  for side,x in [('L',-.085),('R',.085)]:
   upper=f'{kind}_{side}_Upper';lower=f'{kind}_{side}_Lower';claw=f'{kind}_{side}_Claw'
@@ -93,15 +107,14 @@ for i,(x,y,z) in enumerate(gltf):
  skull=max(smooth(.58,.64,z),smooth(.53,.60,z)*smooth(.085,.13,y))
  if skull>0:
   weights={n:w*(1-skull) for n,w in weights.items()};weights['Head']=skull
- tail=max(smooth(-.70,-.80,z),smooth(-.52,-.62,z)*smooth(.03,.055,y))
+ tail=smooth(-.59,-.67,z)
  if tail>0:
   weights={n:w*(1-tail) for n,w in weights.items()};weights['Tail_Fan']=tail
  loose=smooth(.53,.58,z)*smooth(.76,.60,z)*smooth(.035,.085,y)*(1-smooth(.15,.19,y))*smooth(.035,.06,abs(x))
  if loose>0:
-  weights={n:w*(1-loose) for n,w in weights.items()};weights['Mane_'+('L' if x<0 else 'R')]=loose
- plume=tail*smooth(.02,.085,math.hypot(x,y))*smooth(.008,.035,abs(x))
- if plume>0:
-  weights={n:w*(1-plume) for n,w in weights.items()};weights['Tail_Plume_'+('L' if x<0 else 'R')]=plume
+  weights={n:w*(1-loose) for n,w in weights.items()}
+  u=max(0,min(2,(.74-z)/.16*2));j=min(1,int(u));f=u-j;side='L' if x<0 else 'R'
+  weights[f'Mane_{side}_{j}']=loose*(1-f);weights[f'Mane_{side}_{j+1}']=loose*f
  # Rigid lower-jaw teeth and tip, blended back to the hinge.
  if z>.74 and y<.066 and z<.953:
   jaw=smooth(.74,.82,z)*(1-smooth(.05,.066,y))
@@ -136,9 +149,15 @@ for side,sign in [('L',-1),('R',1)]:
  spline=curve.splines.new('BEZIER');spline.bezier_points.add(3)
  for point,(z,y) in zip(spline.bezier_points,[(.872,.125),(.880,.129),(.890,.127),(.898,.122)]):point.co=V(sign*.044,y,z);point.handle_left_type='AUTO';point.handle_right_type='AUTO'
  lid=bpy.data.objects.new('Upper_Lid_'+side,curve);bpy.context.collection.objects.link(lid);lid.data.materials.append(lidmat);bpy.ops.object.select_all(action='DESELECT');lid.select_set(True);bpy.context.view_layer.objects.active=lid;bpy.ops.object.convert(target='MESH');lid=bpy.context.object;group=lid.vertex_groups.new(name='Head');group.add(list(range(len(lid.data.vertices))),1,'REPLACE');details.append(lid)
+details+=build_details(tails,whiskers)
+for obj in [mesh]+details:
+ if not obj.data.color_attributes.get('RyuLockColor'):
+  col=obj.data.color_attributes.new(name='RyuLockColor',type='FLOAT_COLOR',domain='POINT');col.data.foreach_set('color',[1.,1.,1.,1.]*len(obj.data.vertices))
 bpy.ops.object.select_all(action='DESELECT');mesh.select_set(True)
 for detail in details:detail.select_set(True)
 bpy.context.view_layer.objects.active=mesh;bpy.ops.object.join()
+mesh.data.validate(verbose=True,clean_customdata=False)
+mesh.data.update()
 
 # Authored idle/flight cycle. Spine transforms are driven by the website's path,
 # while head, jaw, tail and all limb joints retain this animation.
@@ -150,7 +169,7 @@ for frame in range(1,227,3):
   role=meta[name]['role'];p.rotation_euler=(0,0,0)
   if role=='head':p.rotation_euler.x=.075*math.sin(phase*2);p.rotation_euler.y=.045*math.sin(phase)
   elif role=='jaw':
-   roar=smooth(1.2,1.8,t)*(1-smooth(3,3.6,t));p.rotation_euler.x=.14*roar+.025*math.sin(phase*2)
+   roar=smooth(1.2,1.8,t)*(1-smooth(3,3.6,t));p.rotation_euler.x=-.18+.33*roar+.018*math.sin(phase*2)
   elif role=='tail':p.rotation_euler.x=.12*math.sin(phase*2);p.rotation_euler.z=.16*math.sin(phase*2+.8)
   elif role in ('limb','claw'):
    fore=meta[name]['pair']=='Fore';right=meta[name]['side']=='R'
@@ -160,9 +179,12 @@ for frame in range(1,227,3):
    else:p.rotation_euler.x=(.16 if fore else .13)*math.sin(theta-1.35)+.05
    p.rotation_euler.z=(1 if right else -1)*.035*math.sin(theta-.6)
   elif role=='mane':
-   lag=0 if meta[name]['side']=='L' else .8;p.rotation_euler.x=.045*math.sin(phase*2-lag-.6);p.rotation_euler.z=.035*math.sin(phase*3-lag)
-  elif role=='plume':
-   lag=0 if meta[name]['side']=='L' else .7;p.rotation_euler.x=.06*math.sin(phase*2-lag-1.1);p.rotation_euler.z=.045*math.sin(phase*3-lag)
+   j=meta[name]['segment'];lag=j*.55+(0 if meta[name]['side']=='L' else .6);amp=.025+j*.018
+   p.rotation_euler.x=amp*math.sin(phase*2-lag-.6);p.rotation_euler.z=amp*.7*math.sin(phase*3-lag)
+  elif role in ('tail_lock','whisker'):
+   j=meta[name]['segment'];lag=j*.55+meta[name]['index']*.25+(0 if meta[name]['side']=='L' else .7)
+   amp=(.018+j*.018) if role=='tail_lock' else (.008+j*.013)
+   p.rotation_euler.x=amp*math.sin(phase*2-lag);p.rotation_euler.z=amp*.7*math.sin(phase*3-lag-.5)
 
   elif role=='eye':
    blink=math.exp(-((t-2.6)/.07)**2)+math.exp(-((t-6.15)/.07)**2);p.scale=(1,max(.06,1-.94*blink),1);p.keyframe_insert(data_path='scale',frame=frame,group=name)

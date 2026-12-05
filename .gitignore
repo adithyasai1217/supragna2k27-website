@@ -45,3 +45,6 @@ evidence/
 
 # Generated editable Blender master and its backups (regenerate with scripts/rig_dragon.py)
 art/*.blend*
+
+# Blender modelling helper bytecode
+scripts/__pycache__/

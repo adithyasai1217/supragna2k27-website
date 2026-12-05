@@ -21,9 +21,13 @@ const textureHashes = ({ json, bin }) => json.images.map(image => {
 
 test('repaired derivative preserves original textures and the detailed surface', () => {
   assert.deepEqual(textureHashes(asset), textureHashes(original));
-  assert.equal(asset.json.skins[0].joints.length, 55);
+  assert.equal(asset.json.skins[0].joints.length, 115);
   const surfaceTriangles = asset.json.accessors[asset.json.meshes[0].primitives[0].indices].count / 3;
-  assert(surfaceTriangles > 570000 && surfaceTriangles < 573000, 'Keep the source surface detail while repairing the joined feet');
+  assert(surfaceTriangles > 499000 && surfaceTriangles < 501000, 'Preserve the detailed source body after replacing only the tail plume');
+  const names=asset.json.nodes.map(node=>node.name??'');
+  assert.equal(names.filter(name=>/^Whisker_[LR]_[0-4]$/.test(name)).length,10);
+  assert.equal(names.filter(name=>/^TailLock_\d{2}_[0-3]$/.test(name)).length,48);
+  assert.equal(names.filter(name=>/^Mane_[LR]_[0-2]$/.test(name)).length,6);
   assert(asset.json.animations.some(clip => clip.name === 'Ryu_Living_Flight'));
   assert.deepEqual(asset.json.nodes.filter(node => /^Eye_[LR]$/.test(node.name ?? '')).map(node => node.name).sort(), ['Eye_L', 'Eye_R']);
   assert.equal(asset.json.materials.filter(material => material.name === 'Ryu_Amber_Eye').length, 1);
@@ -185,4 +189,39 @@ test('flight cycle articulates limbs; straight and curved skeleton poses stay bo
     if (Math.abs(tangent.x) > 0.7) assert(up.clone().transformDirection(bone.matrixWorld).y > 0.3, 'The returning torso must not roll its belly above its back');
   }
   pose.dispose();
+});
+
+test('new whiskers and tail locks are closed solids with flexible, bounded chains', async () => {
+  const copy=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');
+  const details=[];copy.scene.traverse(node=>{if(node.isSkinnedMesh && ['Ryu_Sculpted_Locks','Ryu_Whisker_Silk'].includes(node.material.name))details.push(node)});
+  assert.equal(details.length,2);
+  const saved=details.map(node=>{
+    const position=node.geometry.attributes.position,ids=node.geometry.index,points=[],edges=new Map();
+    const key=i=>new THREE.Vector3().fromBufferAttribute(position,i).toArray().map(v=>v.toFixed(6)).join(',')+'|'+node.skeleton.bones[node.geometry.attributes.skinIndex.getX(i)].name.replace(/_[0-4]$/,'');
+    for(let i=0;i<position.count;i++)points.push(new THREE.Vector3().fromBufferAttribute(position,i).applyMatrix4(node.matrixWorld));
+    for(let i=0;i<ids.count;i+=3)for(let k=0;k<3;k++){
+      const pair=[key(ids.getX(i+k)),key(ids.getX(i+(k+1)%3))].sort().join('|');edges.set(pair,(edges.get(pair)||0)+1);
+    }
+    // Quantization can merge coincident tip edges; every edge must still be paired.
+    assert([...edges.values()].every(count=>count>=2 && count%2===0),'Rounded detail meshes must have closed caps and no open ribbon edges');
+    return {node,points};
+  });
+  const pose=new RyuPose(copy.scene,copy.animations),path=[{x:0,y:400,z:0},{x:1500,y:400,z:0}];
+  pose.update(path,100,0,false);
+  const bones=saved[0].node.skeleton.bones,tip=bones.find(b=>b.name==='Whisker_L_4'),lock=bones.find(b=>b.name==='TailLock_00_3');
+  const initial=[tip.quaternion.clone(),lock.quaternion.clone()];
+  pose.update(path,100,.65,false);
+  assert(initial[0].angleTo(tip.quaternion)>.01);assert(initial[1].angleTo(lock.quaternion)>.01);
+  let stretch=0;
+  for(let t=0;t<12;t++){
+    pose.update(path,100,7.5/12,false);
+    for(const {node,points} of saved){
+      node.skeleton.update();const id=node.geometry.index,vertex=new THREE.Vector3(),out=points.map((_,i)=>node.getVertexPosition(i,vertex).applyMatrix4(node.matrixWorld).clone());
+      for(let i=0;i<id.count;i+=3)for(let k=0;k<3;k++){
+        const a=id.getX(i+k),b=id.getX(i+(k+1)%3),rest=points[a].distanceTo(points[b]);
+        if(rest>.00008)stretch=Math.max(stretch,out[a].distanceTo(out[b])/(rest*100/RYU.width));
+      }
+    }
+  }
+  assert(stretch<1.4,`New detail stretches into a spike: ${stretch.toFixed(3)}x`);pose.dispose();
 });
