@@ -113,36 +113,42 @@ for f in mesh.data.polygons:f.material_index=int(np.bincount(label[list(f.vertic
 geo=BVHTree.FromObject(mesh,bpy.context.evaluated_depsgraph_get())
 def material(name,c,rough):
  m=bpy.data.materials.new(name);m.use_nodes=True;b=m.node_tree.nodes.get('Principled BSDF');b.inputs['Base Color'].default_value=(*srgb(c),1);b.inputs['Roughness'].default_value=rough;return m
-# Amber lenses sit on the socket normal instead of floating along world Y.
-amber=material('Natural_Amber_Iris',(.46,.25,.07),.34);pupil=material('Natural_Vertical_Pupil',(.012,.008,.005),.31)
-amber.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.03
-for sign in [-1,1]:
- hit,normal,_,_=geo.ray_cast(Vector((-.425,sign*.4,.244)),Vector((0,-sign,0)))
- assert hit is not None,'Eye socket not found'
- horizontal=Vector((1,0,0));horizontal=(horizontal-normal*horizontal.dot(normal)).normalized();vertical=normal.cross(horizontal).normalized()
- if vertical.z<0:vertical=-vertical
- side='L' if sign<0 else 'R';base=hit+Vector((0,sign*.008,-.006))
- for name,rx,rz,depth,offset,mat in [('Iris',.0110,.0060,.0040,0,amber),('Pupil',.0012,.0042,0,0,pupil)]:
-  verts=[];faces=[];rings=8;segments=32
-  for ring in range(rings+1):
-   r=ring/rings
-   for k in range(segments):
-    a=k*2*math.pi/segments;h=math.cos(a)*r;v=math.sin(a)*r*abs(math.sin(a))**.25
-    height=offset+depth*(1-r*r) if name=='Iris' else .0040*(1-(rx*h/.0110)**2-(rz*v/.0060)**2)+.00010
-    point=base+horizontal*(rx*h)+vertical*(rz*v)+normal*height
-    verts.append(tuple(point))
-  for ring in range(rings):
-   for k in range(segments):
-    a=ring*segments+k;b=ring*segments+(k+1)%segments;faces.append((a,b,b+segments,a+segments))
-  data=bpy.data.meshes.new(name+'Lens');data.from_pydata(verts,[],faces);data.update();o=bpy.data.objects.new(name+'_'+side,data);bpy.context.collection.objects.link(o);data.materials.append(mat)
-  if name=='Iris':
-   colour=data.color_attributes.new(name='EyePigment',type='FLOAT_COLOR',domain='POINT');values=[]
+def fit_eyes(mesh):
+ geo=BVHTree.FromPolygons([v.co for v in mesh.data.vertices],[list(f.vertices) for f in mesh.data.polygons])
+ for o in list(bpy.context.scene.objects):
+  if o.name.startswith(('Iris_','Pupil_')):bpy.data.objects.remove(o,do_unlink=True)
+ # Amber lenses sit on the socket normal instead of floating along world Y.
+ amber=material('Natural_Amber_Iris',(.46,.25,.07),.34);pupil=material('Natural_Vertical_Pupil',(.012,.008,.005),.31)
+ amber.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.03
+ for sign in [-1,1]:
+  hit,normal,_,_=geo.ray_cast(Vector((-.425,sign*.4,.244)),Vector((0,-sign,0)))
+  assert hit is not None,'Eye socket not found'
+  horizontal=Vector((1,0,0));horizontal=(horizontal-normal*horizontal.dot(normal)).normalized();vertical=normal.cross(horizontal).normalized()
+  if vertical.z<0:vertical=-vertical
+  side='L' if sign<0 else 'R';base=hit+Vector((0,sign*.010,-.007))
+  for name,rx,rz,depth,offset,mat in [('Iris',.0210,.0105,.0055,0,amber),('Pupil',.0021,.0074,0,0,pupil)]:
+   verts=[];faces=[];rings=8;segments=32
    for ring in range(rings+1):
-    amount=1-(ring/rings)**4;c=srgb((.10,.045,.015))*(1-amount)+srgb((.60,.35,.095))*amount
-    values.extend([(*c,1)]*segments)
-   colour.data.foreach_set('color',np.array(values).ravel());node=mat.node_tree.nodes.get('EyePigment')
-   if node is None:node=mat.node_tree.nodes.new('ShaderNodeVertexColor');node.name='EyePigment';node.layer_name='EyePigment';mat.node_tree.links.new(node.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-  for f in data.polygons:f.use_smooth=True
+    r=ring/rings
+    for k in range(segments):
+     a=k*2*math.pi/segments;h=math.cos(a)*r;v=math.sin(a)*r*abs(math.sin(a))**.25
+     height=offset+depth*(1-r*r) if name=='Iris' else .0055*(1-(rx*h/.0210)**2-(rz*v/.0105)**2)+.00010
+     point=base+horizontal*(rx*h)+vertical*(rz*v)+normal*height
+     verts.append(tuple(point))
+   for ring in range(rings):
+    for k in range(segments):
+     a=ring*segments+k;b=ring*segments+(k+1)%segments;faces.append((a,b,b+segments,a+segments))
+   data=bpy.data.meshes.new(name+'Lens');data.from_pydata(verts,[],faces);data.update();o=bpy.data.objects.new(name+'_'+side,data);bpy.context.collection.objects.link(o);data.materials.append(mat)
+   if name=='Iris':
+    colour=data.color_attributes.new(name='EyePigment',type='FLOAT_COLOR',domain='POINT');values=[]
+    for ring in range(rings+1):
+     amount=1-(ring/rings)**4;c=srgb((.10,.045,.015))*(1-amount)+srgb((.60,.35,.095))*amount
+     values.extend([(*c,1)]*segments)
+    colour.data.foreach_set('color',np.array(values).ravel());node=mat.node_tree.nodes.get('EyePigment')
+    if node is None:node=mat.node_tree.nodes.new('ShaderNodeVertexColor');node.name='EyePigment';node.layer_name='EyePigment';mat.node_tree.links.new(node.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+   for f in data.polygons:f.use_smooth=True
+
+fit_eyes(mesh)
 # Thin paired whiskers leave the upper lip laterally, then sweep behind the face.
 whisker_material=material('Whisker_Warm_Gold',(.72,.48,.18),.40);whisker_material.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.32
 roots=[]

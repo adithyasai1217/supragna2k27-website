@@ -12,7 +12,7 @@ let model: Promise<GLTF> | undefined;
 /** Refined crimson sculpt with Blender skinning and secondary mane animation. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/crimson-flight.glb?v=crimson-3`)
+    .loadAsync(`${import.meta.env.BASE_URL}models/crimson-flight.glb?v=crimson-4`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }

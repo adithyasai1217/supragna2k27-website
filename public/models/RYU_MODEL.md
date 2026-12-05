@@ -14,7 +14,7 @@ matched, tapered gold whiskers are fitted beside the upper lip; their roots foll
 the skull and four joints per side provide gentle follow-through. Exactly two
 almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
 with a dark iris rim and no emission. The visible opening is enlarged to
-0.022 units wide and 0.012 units tall in source coordinates, and lowered slightly below the
+0.042 units wide and 0.021 units tall in source coordinates, and lowered slightly below the
 brow. Dorsal spikes use warm gold with copper/crimson transitions at their roots. This is a reference-informed
 refinement of the supplied sculpt, not an exact reconstruction of the drawings.
 

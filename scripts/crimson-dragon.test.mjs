@@ -22,7 +22,7 @@ gltf.scene.updateMatrixWorld(true);
 for(const side of ['L','R']){
  const eye=gltf.scene.getObjectByName('Iris_'+side);assert(eye);
  const size=new THREE.Box3().setFromObject(eye,true).getSize(new THREE.Vector3());
- assert(size.x>.019&&size.y>.0075,'The larger eye opening must survive export');
+ assert(size.x>.035&&size.y>.014,'The substantially larger eye opening must survive export');
 }
 let crestSamples=0,goldSamples=0;
 for(const m of meshes){
