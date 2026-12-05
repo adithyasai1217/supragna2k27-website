@@ -49,7 +49,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
     const ctx = dc.getContext('2d')!;
     const d3 = Dragon3D.for(glCv.current!);
     d3.resize(vw, vh, Math.min(dpr, 1.5));
-    const W = Math.max(44, Math.min(96, vw * 0.06));
+    const W = Math.max(66, Math.min(144, vw * 0.095));
     const body = d3.lengthFor(W);
     const { path, start, end } = transitionFlight(vw, vh, body, W * 3);
     const breath = new Breath();

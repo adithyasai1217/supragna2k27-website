@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { transitionFlight } from '../src/transition/flight.ts';
 
 for (const width of [320, 390, 760, 1280, 1920, 2560]) {
- for (const ratio of [28, 1.589386 / 0.12]) {
-  const W = Math.max(44, Math.min(96, width * 0.06));
+ for (const ratio of [28, 1.589386 / 0.12 * 1.2]) {
+  const W = Math.max(66, Math.min(144, width * 0.095));
   const body = W * ratio;
   const { path, start, end } = transitionFlight(width, 900, body, W * 3);
   assert(path.at(start).x <= -W * 3 + 0.01, 'The head must begin outside the screen.');

@@ -35,7 +35,7 @@ export default function DragonTrail() {
       vw = cv.clientWidth; vh = cv.clientHeight;
       dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.5 : 2);
       cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
-      W = Math.max(46, Math.min(92, vw * 0.068));
+      W = Math.max(68, Math.min(144, vw * 0.105));
       d3.resize(vw, vh, Math.min(dpr, 1.75));
       L = d3.lengthFor(W);
       const sy = window.scrollY;
@@ -57,6 +57,9 @@ export default function DragonTrail() {
       els.forEach((el, i) => {
         const r = el.getBoundingClientRect();
         const a = { x: r.left + r.width / 2, y: r.top + r.height / 2 + sy };
+        // A single flowing lane on phones leaves room for the rig's head and limbs.
+        // Chasing each alternating medallion folded the larger body into itself.
+        if (vw <= 760 && el.closest('.sch-path')) a.x = vw * 0.82;
         if (i === 0) {
           ctrl.push(...dragonLeadIn(vw, vh, W, a));
         }
@@ -74,7 +77,7 @@ export default function DragonTrail() {
         anchorIdx.push(ctrl.length);
         ctrl.push(a);
         if (el.hasAttribute('data-dragon-coil')) {
-          const R = Math.min(150, vw * 0.13);
+          const R = Math.max(W * 3.5, Math.min(150, vw * 0.13));
           const dir = a.x > vw / 2 ? -1 : 1;
           const c = { x: a.x + dir * R, y: a.y };
           const a0 = dir > 0 ? Math.PI : 0;

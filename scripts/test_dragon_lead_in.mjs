@@ -4,8 +4,8 @@ import { Path, ctrlLength } from '../src/dragon/path.ts';
 
 const cross = (a, b, c) => (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
 for (const [width, height] of [[320,640],[360,740],[393,830],[430,932],[760,900],[844,390],[1024,768],[1440,900],[1920,1080]]) {
-  const W = Math.max(46, Math.min(92, width*0.068));
-  const anchor = {x:width*(width<=760?0.82:0.77),y:height*(width<=760?0.24:0.48)};
+  const W = Math.max(68, Math.min(144, width*0.105));
+  const anchor = {x:width*(width<=760?0.88:0.84),y:width<=760?64+230+width*.5:height*.48};
   const controls = dragonLeadIn(width,height,W,anchor);
   assert(controls[4].x-anchor.x >= W*3.2-0.001, 'The return turn must leave room for the body and fins.');
   assert(controls[3].y-controls[4].y >= W*4-0.001, 'The vertical turn must not collapse on short viewports.');
@@ -30,7 +30,7 @@ for (const [width, height] of [[320,640],[360,740],[393,830],[430,932],[760,900]
     const dx=p.x-q.x,dy=p.y-q.y,len=Math.hypot(dx,dy)||1;
     for (let along=0;along<=W*3.1;along+=W*0.5) {
       const head={x:p.x+dx/len*along,y:p.y+dy/len*along};
-      for (let d=s-W*28;d<s-W*5;d+=W*0.4) {
+      for (let d=s-W*(1.589386/0.12*1.2);d<s-W*5;d+=W*0.4) {
         const body=departure.at(d);
         clearance=Math.min(clearance,Math.hypot(head.x-body.x,head.y-body.y));
       }

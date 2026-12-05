@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-test('the published dragon is the exact supplied GLB, with self-contained textures', async () => {
+test('the original reference GLB remains the exact supplied file, with self-contained textures', async () => {
   const bytes = await readFile('public/models/ryu-original.glb');
   assert.equal(createHash('sha256').update(bytes).digest('hex'), '0e30b128ff69d4e5c51c673a4e94900fc945d5b0b9b74928295f9b295efadf3e');
   assert.equal(bytes.readUInt32LE(0), 0x46546c67);

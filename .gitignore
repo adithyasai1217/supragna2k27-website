@@ -42,3 +42,6 @@ PROJECT_NOTES.md
 tmp/
 evidence/
 .enola/
+
+# Generated editable Blender master and its backups (regenerate with scripts/rig_dragon.py)
+art/*.blend*

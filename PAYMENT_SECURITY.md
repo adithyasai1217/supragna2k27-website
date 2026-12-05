@@ -25,3 +25,5 @@ Before enabling automatic paid passes, implement server-side order creation with
 If a private key has ever reached a public build, repository or log, revoke and rotate it with the provider. Removing it from the latest build does not invalidate copies.
 
 The supplied GLB embeds its textures. Three.js reads these through temporary blob URLs, so connect-src permits self and blob only; no external API or credential endpoint is allowed by this change.
+
+The rigged GLB uses the bundled Meshopt WebAssembly decoder. CSP permits `wasm-unsafe-eval` for WebAssembly compilation; JavaScript `unsafe-eval`, inline scripts and inline handlers remain blocked. The decoder is bundled locally and needs no external CDN or worker permissions.

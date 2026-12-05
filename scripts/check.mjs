@@ -9,7 +9,7 @@ assert(html.includes('http-equiv="Content-Security-Policy"'), 'Production HTML m
 const metaPolicy=(html.match(/<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*>/i)?.[0] ?? '').replace(/&#39;|&#x27;|&apos;/gi,"'");
 assert(metaPolicy.includes("style-src-elem 'self'"), 'Inline stylesheet blocks must be denied in production');
 assert(metaPolicy.includes("script-src-attr 'none'"), 'Inline script handlers must be denied in production');
-const headers=await readFile('dist/_headers','utf8');assert(!headers.includes('unsafe-eval'));assert(headers.split('\n').every(l=>l.length<2000));
+const headers=await readFile('dist/_headers','utf8');assert(!headers.includes("'unsafe-eval'"));assert(headers.split('\n').every(l=>l.length<2000));
 assert(headers.includes('Content-Security-Policy:'), 'Missing deployment CSP');
 const headerPaths=headers.split('\n').filter(l=>l&&!/^\s|#/.test(l));assert.equal(new Set(headerPaths).size,headerPaths.length,'Duplicate Pages header path overrides earlier security headers');
 for(const font of ['japanRamen','ShipporiMincho-Regular','AbhayaLibre-ExtraBold','IbarraRealNova-Regular','NoyagiDemo','TheLastShuriken'])assert(files.includes(`dist/fonts/${font}.woff2`));

@@ -15,6 +15,7 @@ test('CSP blocks executable inline code and inline stylesheet blocks, limiting t
   assert.deepEqual(policy['connect-src'],["'self'", 'blob:'], 'Embedded GLB images need blob reads, without external network destinations');
   assert(!policy['script-src'].includes("'unsafe-inline'"));
   assert(!policy['script-src'].includes("'unsafe-eval'"));
+  assert(policy['script-src'].includes("'wasm-unsafe-eval'"), 'Only the local mesh decoder needs WebAssembly compilation');
   assert(!policy['frame-ancestors'],'Do not put unsupported response-only directives in a meta policy.');
   assert.deepEqual(directives(RESPONSE_CSP)['frame-ancestors'],["'none'"]);
 });
