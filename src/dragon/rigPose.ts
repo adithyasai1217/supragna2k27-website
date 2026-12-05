@@ -6,7 +6,8 @@ export type RigPoint = { x: number; y: number; z: number };
 /** Drives a real Blender armature. Detail bones keep their authored flight cycle. */
 export class RyuPose {
   private mixer: THREE.AnimationMixer;
-  private spine: { bone: THREE.Bone; rest: THREE.Matrix4; z: number }[] = [];
+  private spine: { bone: THREE.Bone; rest: THREE.Matrix4; z: number; sourceInverse?: THREE.Matrix4 }[] = [];
+  private native = false;
   private jaw?: THREE.Bone;
   private head?: THREE.Bone;
   private jawRotation = new THREE.Quaternion();
@@ -31,29 +32,47 @@ export class RyuPose {
     actor.updateMatrixWorld(true);
     actor.traverse(node => {
       if (!(node instanceof THREE.Bone)) return;
-      if (/^Spine_\d+$/.test(node.name)) {
+      if (/^(?:Native)?Spine_\d+$/.test(node.name)) {
         const rest = node.matrixWorld.clone();
-        this.spine.push({ bone: node, rest, z: new THREE.Vector3().setFromMatrixPosition(rest).z });
+        const native = node.name.startsWith('NativeSpine_');
+        this.native ||= native;
+        const z = native ? RYU.tail + Number(node.name.split('_')[1]) / 32 * (RYU.neck - RYU.tail) : new THREE.Vector3().setFromMatrixPosition(rest).z;
+        this.spine.push({ bone: node, rest, z });
         node.matrixAutoUpdate = false;
       } else if (node.name === 'Jaw') this.jaw = node;
       else if (node.name === 'Head') this.head = node;
     });
     this.spine.sort((a, b) => a.z - b.z);
     if (this.spine.length !== 33 || !this.head || !this.jaw) throw new Error('Ryu armature is incomplete');
+    if (this.native) {
+      const positions = this.spine.map(item => new THREE.Vector3().setFromMatrixPosition(item.rest));
+      for (let i = 0; i < this.spine.length; i++) {
+        const u = i / 32;
+        const tangent = i === 32 ? new THREE.Vector3(1, 0, 0) : positions[i + 1].clone().sub(positions[i]).normalize();
+        // Undo the native curled bind pose, including its neck turn, before
+        // applying the existing website route. The dorsal side stays upright.
+        const roll = Math.PI * THREE.MathUtils.smoothstep(u, 0.81, 0.98);
+        const planeNormal = new THREE.Vector3(tangent.y, -tangent.x, 0).normalize();
+        const depthNormal = planeNormal.clone().cross(tangent).normalize();
+        const normal = planeNormal.multiplyScalar(Math.cos(roll)).addScaledVector(depthNormal, Math.sin(roll)).normalize();
+        const side = normal.clone().cross(tangent).normalize();
+        this.spine[i].sourceInverse = new THREE.Matrix4().makeBasis(side, normal, tangent).setPosition(positions[i]).invert();
+      }
+    }
     const inverseHead = this.head.matrixWorld.clone().invert();
-    this.mouthLocal.set(0, 0.065, 0.94).applyMatrix4(inverseHead);
-    this.forwardLocal.set(0, 0, 1).transformDirection(inverseHead);
+    this.mouthLocal.copy(this.native ? new THREE.Vector3(-0.31, 0.165, 0) : new THREE.Vector3(0, 0.065, 0.94)).applyMatrix4(inverseHead);
+    this.forwardLocal.copy(this.native ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1)).transformDirection(inverseHead);
     this.mixer = new THREE.AnimationMixer(actor);
     for (const clip of clips) this.mixer.clipAction(clip).play();
   }
 
   update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false) {
-    this.scale = width / RYU.width;
+    this.scale = width / (this.native ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
     this.mixer.setTime(this.time);
     // The exported lower jaw is already open. Add only a small articulation.
     if (flight && this.jaw) {
-      this.jawRotation.setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.065);
+      this.jawRotation.setFromAxisAngle(new THREE.Vector3(1, 0, 0), this.native ? 0.015 : 0.065);
       this.jaw.quaternion.multiply(this.jawRotation);
     }
     this.curve.points = points.map(p => new THREE.Vector3(p.x, -p.y, p.z));
@@ -85,9 +104,15 @@ export class RyuPose {
       this.normal.multiplyScalar(this.scale * breath);
       this.tangent.multiplyScalar(this.scale);
       this.frame.makeBasis(this.side, this.normal, this.tangent);
-      this.offset.set(0, 0, item.z).applyMatrix4(this.frame);
-      this.frame.setPosition(this.position.clone().sub(this.offset));
-      const world = this.frame.clone().multiply(item.rest);
+      let world: THREE.Matrix4;
+      if (item.sourceInverse) {
+        this.frame.setPosition(this.position);
+        world = this.frame.clone().multiply(item.sourceInverse).multiply(item.rest);
+      } else {
+        this.offset.set(0, 0, item.z).applyMatrix4(this.frame);
+        this.frame.setPosition(this.position.clone().sub(this.offset));
+        world = this.frame.clone().multiply(item.rest);
+      }
       this.inverse.copy(item.bone.parent!.matrixWorld).invert();
       item.bone.matrix.multiplyMatrices(this.inverse, world);
       item.bone.matrixWorldNeedsUpdate = true;

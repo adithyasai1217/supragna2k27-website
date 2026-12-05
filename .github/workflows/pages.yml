@@ -29,6 +29,8 @@ jobs:
       - run: npm run test:static-security
       - name: Check dragon paths
         run: |
+          node --test scripts/crimson-dragon.test.mjs
+          node --experimental-strip-types --test scripts/crimson-flight.test.mjs
           node --test scripts/supplied-dragon.test.mjs
           node --experimental-strip-types --test scripts/rigged-dragon.test.mjs
           node scripts/test_dragon_lead_in.mjs

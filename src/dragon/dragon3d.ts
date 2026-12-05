@@ -9,10 +9,10 @@ import type { Mouth } from './draw';
 export type P3 = RigPoint;
 const instances = new WeakMap<HTMLCanvasElement, Dragon3D>();
 let model: Promise<GLTF> | undefined;
-/** Blender-rigged derivative. Original source and texture payloads are preserved. */
+/** Refined crimson sculpt with Blender skinning and secondary mane animation. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/ryu-rigged.glb?v=jaw-tuft-5`)
+    .loadAsync(`${import.meta.env.BASE_URL}models/crimson-flight.glb?v=crimson-1`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }

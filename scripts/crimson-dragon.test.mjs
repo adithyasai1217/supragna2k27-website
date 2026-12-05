@@ -1,0 +1,28 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+const bytes=await readFile('public/models/crimson-flight.glb'),j=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
+assert.equal(j.skins[0].joints.length,52);assert(j.animations.some(a=>a.name==='Crimson_Living_Pose'));assert(j.animations.some(a=>a.name==='Crimson_Mane_Breeze'));assert(!(j.images?.length));assert(bytes.length<15*1024*1024);
+assert(j.buffers.every(buffer=>!buffer.uri),'The served model must be self-contained');
+assert.equal(j.nodes.filter(node=>/^Iris_[LR]$/.test(node.name??'')).length,2,'One iris per side');
+assert.equal(j.nodes.filter(node=>/^Pupil_[LR]$/.test(node.name??'')).length,2,'One pupil per side');
+const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const meshes=[];gltf.scene.traverse(n=>{if(n.isSkinnedMesh)meshes.push(n)});assert(meshes.length>=5);
+const track=[];let vertices=0;
+for(const m of meshes){
+ const p=m.geometry.attributes.position,w=m.geometry.attributes.skinWeight,id=m.geometry.index;vertices+=p.count;
+ for(let i=0;i<p.count;i++){let sum=0;for(let k=0;k<4;k++)sum+=w.getComponent(i,k);assert(Math.abs(sum-1)<.006);}
+ const triangles=[];for(let i=0;i<id.count;i+=3*23)triangles.push([id.getX(i),id.getX(i+1),id.getX(i+2)]);
+ const ids=[...new Set(triangles.flat())],rest=new Map();for(const i of ids)rest.set(i,m.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(m.matrixWorld));track.push({m,triangles,ids,rest});
+}
+const mix=new THREE.AnimationMixer(gltf.scene);gltf.animations.forEach(c=>mix.clipAction(c).play());let maxStretch=0;let changed=0;
+for(let f=0;f<12;f++){
+ mix.setTime(f*7.5/12);gltf.scene.updateMatrixWorld(true);
+ for(const {m,triangles,ids,rest} of track){m.skeleton.update();const out=new Map();for(const i of ids){const p=m.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(m.matrixWorld);assert(p.toArray().every(v=>Number.isFinite(v)&&Math.abs(v)<3));out.set(i,p);changed=Math.max(changed,p.distanceTo(rest.get(i)));}
+  for(const tri of triangles)for(let k=0;k<3;k++){const a=tri[k],b=tri[(k+1)%3],d=rest.get(a).distanceTo(rest.get(b));if(d>.0005){const ratio=out.get(a).distanceTo(out.get(b))/d;maxStretch=Math.max(maxStretch,ratio);}}
+ }
+}
+console.log(JSON.stringify({bytes:bytes.length,bones:j.skins[0].joints.length,vertices,sampledMaxStretch:maxStretch,motionDistance:changed}));
+assert(changed>.01);assert(maxStretch<2,'Surface seam stretches excessively');

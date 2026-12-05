@@ -1,4 +1,46 @@
-# Supplied dragon
+# Current crimson dragon
+
+The website loads `crimson-flight.glb` (about 3.8 MiB), derived from the supplied
+`Crimson Dragon 3D Model(hair).glb`. The supplied file remains unchanged outside
+this repository. Its SHA-256 is
+`b5fe1fca59d2d05da2556e1c2573c84e1c824ae8f0a650d9939665fb87af36e3`.
+
+The source is an untextured, unrigged sculpt with 1,686,412 triangles. Blender
+reduces the body to 500,000 triangles and adds crimson, ivory and warm gold vertex
+paint with separate PBR material properties. The sculpted jaw, teeth, horns,
+whisker, mane, four limbs and curled tail remain actual source geometry. Exactly
+two fitted amber irises and slit pupils are added. This is a reference-informed
+refinement of the supplied sculpt, not an exact reconstruction of the drawings.
+
+A 52-bone armature has 33 spine controls plus head, jaw, limb, tail and eye
+controls. Surface geodesics separate nearby parts of the curled bind pose.
+Weights are smoothed on a lower resolution proxy and the detailed topology,
+then reduced to adjacent joints without rank-switching between distant bones.
+The head region is separated by connectivity; jaw weights never draw from torso
+bones. Two mane morph targets provide a small breeze without pulling the neck.
+
+`Crimson_Living_Pose` and `Crimson_Mane_Breeze` run over 7.5 seconds. The existing
+website route drives the spine through source-to-route frames, while the authored
+cycle moves the limbs, head, tail and eyelids. Runtime body waves and breathing
+remain active. The archived straight rig is also supported by the adapter.
+
+Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
+
+1. `blender --background --python scripts/refine_crimson_model.py -- --source "PATH/Crimson Dragon 3D Model(hair).glb"`
+2. `blender --background --python scripts/rig_crimson_native.py`
+3. `npx gltfpack -i tmp/crimson-native-rig-raw.glb -o public/models/crimson-flight.glb -c -kn -ke -vp 16 -vt 16 -vn 12 -ar 16`
+
+The editable masters are `art/crimson-refined.blend` and
+`art/crimson-refined-rigged.blend`, generated locally and excluded from git.
+Regression checks cover normalized skin weights, animation deformation, finite
+flight poses, the route's neck anchor and mouth direction. They do not establish
+that every possible camera angle or route is free of self-intersection.
+
+## Archived earlier dragon
+
+The following describes the retained earlier assets, which are no longer loaded
+by the website.
+
 
 `ryu-original.glb` is the user's supplied `dragon 3d.glb`, copied without re-exporting,
 decimation, recolouring or texture replacement.
@@ -6,7 +48,7 @@ decimation, recolouring or texture replacement.
 SHA-256: `0e30b128ff69d4e5c51c673a4e94900fc945d5b0b9b74928295f9b295efadf3e`
 
 The source contains 572,232 triangles, three embedded WebP textures and one material.
-It has no skeleton or animation clips. The website now loads `ryu-rigged.glb`, a
+It has no skeleton or animation clips. The earlier website loaded `ryu-rigged.glb`, a
 Blender 5.3 derivative with 115 bones and a 7.5-second `Ryu_Living_Flight` cycle.
 The rig has 33 spine joints, head/jaw controls, a tail fan, three joints per limb,
 two blinking eye controls, three mane joints per side, twelve four-joint tail locks
