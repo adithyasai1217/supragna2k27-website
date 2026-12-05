@@ -19,9 +19,13 @@ The display is larger, and spine spacing is extended 20% without stretching the 
 
 The derivative preserves the detailed source body and all three original texture payloads.
 The stock flat tail plume is replaced with twelve closed, rounded, tapered locks,
-coloured crimson and cream. Each lock has its own delayed four-joint follow-through.
+coloured mostly crimson with cream accents. The locks form a compact longitudinal
+tuft rather than a radial fin. Each has its own delayed four-joint follow-through.
 Two tapered gold whiskers curve from the upper muzzle with five joints each.
-The jaw rests partly closed and opens for the existing breath cycle.
+The malformed source lower mouth is replaced with a closed, independently hinged
+mandible, a dark palate and separate ivory tooth rows. Upper teeth stay entirely
+with the skull and lower teeth entirely with the jaw. A restrained opening cycle
+prevents the former stretching and folding across the mouth.
 Meshopt compression reduces the download to approximately 12 MB. No simplification
 or texture re-encoding is applied to the final asset. Tests check texture hashes,
 normalized skin weights, torso/limb separation, actual animation and bounded poses.
@@ -36,7 +40,7 @@ The original inner feet were joined across the centreline. Independent left/righ
 poses stretched that connection into a gold strip. The Blender build now splits
 the lower-foot seam, removes the connecting web and caps the exposed surfaces.
 Each distal foot is weighted entirely to its own claw joint; deep toes never
-inherit the spine or opposite leg. The derivative retains roughly 500,000 source body triangles and adds the new details.
+inherit the spine or opposite leg. The derivative retains roughly 468,000 source body and upper-head triangles and adds the new details.
 Regression checks reject cross-leg foot faces and verify distal triangle lengths
 through a complete flight cycle, in addition to the anatomical weight checks.
 

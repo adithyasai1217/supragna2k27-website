@@ -23,7 +23,7 @@ test('repaired derivative preserves original textures and the detailed surface',
   assert.deepEqual(textureHashes(asset), textureHashes(original));
   assert.equal(asset.json.skins[0].joints.length, 115);
   const surfaceTriangles = asset.json.accessors[asset.json.meshes[0].primitives[0].indices].count / 3;
-  assert(surfaceTriangles > 499000 && surfaceTriangles < 501000, 'Preserve the detailed source body after replacing only the tail plume');
+  assert(surfaceTriangles > 459000 && surfaceTriangles < 461000, 'Preserve the detailed source body after replacing the tail plume and malformed lower mouth');
   const names=asset.json.nodes.map(node=>node.name??'');
   assert.equal(names.filter(name=>/^Whisker_[LR]_[0-4]$/.test(name)).length,10);
   assert.equal(names.filter(name=>/^TailLock_\d{2}_[0-3]$/.test(name)).length,48);
@@ -107,6 +107,24 @@ test('distal feet have solid claw weights and no triangles joining opposite legs
     }
   }
   assert(footTriangles.length > 1000, 'Inspect the actual detailed foot surface');
+});
+
+test('the rebuilt mandible and tooth triangles remain rigid on their own joints', () => {
+  const sides=new Set();let mandible=0,teeth=0;
+  gltf.scene.traverse(node=>{
+    if(!node.isSkinnedMesh || !['Ryu_Mandible_Skin','Ryu_Lower_Fangs','Ryu_Upper_Fangs'].includes(node.material.name))return;
+    const {skinIndex,skinWeight}=node.geometry.attributes,owner=[];
+    for(let i=0;i<skinIndex.count;i++){
+      const active=[];
+      for(let k=0;k<4;k++)if(skinWeight.getComponent(i,k)>.001)active.push(node.skeleton.bones[skinIndex.getComponent(i,k)].name);
+      assert.equal(active.length,1,'A tooth must not fold between joints');owner.push(active[0]);
+      if(node.material.name==='Ryu_Mandible_Skin'){mandible++;assert.equal(active[0],'Jaw');}
+      else{teeth++;assert(['Jaw','Head'].includes(active[0]));sides.add(active[0]);}
+    }
+    const ids=node.geometry.index;
+    for(let i=0;i<ids.count;i+=3)assert.equal(new Set([owner[ids.getX(i)],owner[ids.getX(i+1)],owner[ids.getX(i+2)]]).size,1,'A tooth triangle cannot connect skull to moving jaw');
+  });
+  assert(mandible>100 && teeth>100);assert.deepEqual([...sides].sort(),['Head','Jaw']);
 });
 
 test('skin weights are normalized and the middle belly cannot follow a leg', () => {
@@ -197,6 +215,11 @@ test('new whiskers and tail locks are closed solids with flexible, bounded chain
   assert.equal(details.length,2);
   const saved=details.map(node=>{
     const position=node.geometry.attributes.position,ids=node.geometry.index,points=[],edges=new Map();
+    if(node.material.name==='Ryu_Sculpted_Locks'){
+      const bounds=new THREE.Box3(),vertex=new THREE.Vector3();
+      for(let i=0;i<position.count;i++)bounds.expandByPoint(vertex.fromBufferAttribute(position,i).applyMatrix4(node.matrixWorld));
+      assert(bounds.max.x-bounds.min.x<.10,'A dragon tuft must not spread into a wide fin');
+    }
     const key=i=>new THREE.Vector3().fromBufferAttribute(position,i).toArray().map(v=>v.toFixed(6)).join(',')+'|'+node.skeleton.bones[node.geometry.attributes.skinIndex.getX(i)].name.replace(/_[0-4]$/,'');
     for(let i=0;i<position.count;i++)points.push(new THREE.Vector3().fromBufferAttribute(position,i).applyMatrix4(node.matrixWorld));
     for(let i=0;i<ids.count;i+=3)for(let k=0;k<3;k++){

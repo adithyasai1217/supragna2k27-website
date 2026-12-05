@@ -1,6 +1,6 @@
 import bpy,bmesh,math,os,json,sys,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from dragon_detail_mesh import specifications,cubic,build_details
+from dragon_detail_mesh import specifications,cubic,build_details,build_mouth
 tails,whiskers=specifications()
 from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -28,9 +28,29 @@ bmesh.ops.triangulate(bm,faces=list(bm.faces));bmesh.ops.recalc_face_normals(bm,
 bm=bmesh.new();bm.from_mesh(mesh.data)
 bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.0000001,plane_co=(0,.675,0),plane_no=(0,1,0),clear_outer=True,clear_inner=False)
 bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+# Remove cut-off crest fragments that are no longer connected to the tail skin.
+bmesh.ops.remove_doubles(bm,verts=[v for v in bm.verts if v.co.y>.58],dist=.0000005)
+visited=set(v for v in bm.verts if .58<v.co.y<.59);pending=list(visited)
+while pending:
+ v=pending.pop()
+ for edge in v.link_edges:
+  other=edge.other_vert(v)
+  if other.co.y>.58 and other not in visited:visited.add(other);pending.append(other)
+loose=[v for v in bm.verts if v.co.y>.59 and v not in visited]
+print('DETACHED TAIL FRAGMENT VERTICES',len(loose),flush=True)
+bmesh.ops.delete(bm,geom=loose,context='VERTS')
 for f in bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary and all(v.co.y>.55 for v in e.verts)],sides=0)['faces']:f.material_index=1
 bmesh.ops.triangulate(bm,faces=list(bm.faces));bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh.data);bm.free()
 print('RETAINED SOURCE TRIANGLES',len(mesh.data.polygons),flush=True)
+
+# Remove the malformed original open mandible; replace it with a rigid hinged mesh.
+bm=bmesh.new();bm.from_mesh(mesh.data)
+region=[v for v in bm.verts if v.co.y<-.775]+[e for e in bm.edges if all(v.co.y<-.775 for v in e.verts)]+[f for f in bm.faces if all(v.co.y<-.775 for v in f.verts)]
+bmesh.ops.bisect_plane(bm,geom=region,dist=.0000001,plane_co=(0,0,.095),plane_no=(0,0,1),clear_inner=True,clear_outer=False)
+bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+for f in bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary and all(v.co.y<-.77 for v in e.verts)],sides=0)['faces']:f.material_index=1
+bmesh.ops.triangulate(bm,faces=list(bm.faces));bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh.data);bm.free()
+print('CLEAN MOUTH SOURCE TRIANGLES',len(mesh.data.polygons),flush=True)
 
 # Repair the source's duplicated painted irises using a separate colour UV layer.
 # Normals and roughness retain the original UVs; the original image bytes are unchanged.
@@ -72,7 +92,7 @@ for i,z in enumerate(zs):
 def parent_at(z):return 'Spine_%02d'%int(np.argmin(abs(zs-z)))
 bone('Head',(0,0,.64),(0,.09,.94),'Spine_32',role='head')
 for side,x in [('L',-.0365),('R',.0365)]:bone('Eye_'+side,(x,.123,.885),(x,.133,.885),'Head',role='eye')
-bone('Jaw',(0,.065,.72),(0,.015,.93),'Head',role='jaw')
+bone('Jaw',(0,.084,.797),(0,.057,.930),'Head',role='jaw')
 bone('Tail_Fan',(0,-.024,-.665),(0,-.009,-.845),parent_at(-.665),role='tail')
 for side,sign in [('L',-1),('R',1)]:
  points=[(sign*.045,.10,.74),(sign*.065,.13,.66),(sign*.08,.13,.58),(sign*.09,.12,.52)]
@@ -115,10 +135,6 @@ for i,(x,y,z) in enumerate(gltf):
   weights={n:w*(1-loose) for n,w in weights.items()}
   u=max(0,min(2,(.74-z)/.16*2));j=min(1,int(u));f=u-j;side='L' if x<0 else 'R'
   weights[f'Mane_{side}_{j}']=loose*(1-f);weights[f'Mane_{side}_{j+1}']=loose*f
- # Rigid lower-jaw teeth and tip, blended back to the hinge.
- if z>.74 and y<.066 and z<.953:
-  jaw=smooth(.74,.82,z)*(1-smooth(.05,.066,y))
-  weights={n:w*(1-jaw) for n,w in weights.items()};weights['Jaw']=jaw
  if -.18<z<.67 and y<-.045:
   kind='Fore' if z>.25 else 'Hind';side='L' if x<0 else 'R'
   anchor=.54 if kind=='Fore' else -.015
@@ -149,7 +165,7 @@ for side,sign in [('L',-1),('R',1)]:
  spline=curve.splines.new('BEZIER');spline.bezier_points.add(3)
  for point,(z,y) in zip(spline.bezier_points,[(.872,.125),(.880,.129),(.890,.127),(.898,.122)]):point.co=V(sign*.044,y,z);point.handle_left_type='AUTO';point.handle_right_type='AUTO'
  lid=bpy.data.objects.new('Upper_Lid_'+side,curve);bpy.context.collection.objects.link(lid);lid.data.materials.append(lidmat);bpy.ops.object.select_all(action='DESELECT');lid.select_set(True);bpy.context.view_layer.objects.active=lid;bpy.ops.object.convert(target='MESH');lid=bpy.context.object;group=lid.vertex_groups.new(name='Head');group.add(list(range(len(lid.data.vertices))),1,'REPLACE');details.append(lid)
-details+=build_details(tails,whiskers)
+details+=build_details(tails,whiskers)+build_mouth()
 for obj in [mesh]+details:
  if not obj.data.color_attributes.get('RyuLockColor'):
   col=obj.data.color_attributes.new(name='RyuLockColor',type='FLOAT_COLOR',domain='POINT');col.data.foreach_set('color',[1.,1.,1.,1.]*len(obj.data.vertices))
@@ -169,7 +185,7 @@ for frame in range(1,227,3):
   role=meta[name]['role'];p.rotation_euler=(0,0,0)
   if role=='head':p.rotation_euler.x=.075*math.sin(phase*2);p.rotation_euler.y=.045*math.sin(phase)
   elif role=='jaw':
-   roar=smooth(1.2,1.8,t)*(1-smooth(3,3.6,t));p.rotation_euler.x=-.18+.33*roar+.018*math.sin(phase*2)
+   roar=smooth(1.2,1.8,t)*(1-smooth(3,3.6,t));p.rotation_euler.x=.12*roar+.008*math.sin(phase*2)
   elif role=='tail':p.rotation_euler.x=.12*math.sin(phase*2);p.rotation_euler.z=.16*math.sin(phase*2+.8)
   elif role in ('limb','claw'):
    fore=meta[name]['pair']=='Fore';right=meta[name]['side']=='R'

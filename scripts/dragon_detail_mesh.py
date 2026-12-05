@@ -10,12 +10,11 @@ def cubic(points,t):
 def specifications():
  tails=[]
  for k in range(12):
-  angle=-math.pi*.88+k/11*math.pi*1.76
+  angle=k/12*math.pi*2
   x,y=math.sin(angle),math.cos(angle)
-  length=.22+.055*(.5+.5*math.cos(k*1.9));spread=.075+.025*(.5+.5*math.sin(k*1.3))
-  points=[(x*.018,.005+y*.014,-.775),(x*.025,.01+y*.025,-.835),(x*spread*.85,.04+y*spread,-.775-length),(x*spread,.085+y*spread*.6,-.775-length*.65)]
-  points=[(a,b-.03,c+.09) for a,b,c in points]
-  tails.append(dict(name=f'TailLock_{k:02d}',points=points,width=.011+.006*(.5+.5*math.cos(k*1.6)),red=k%3==0,radial=(x,y,0),joints=4,index=k))
+  length=.16+.065*(.5+.5*math.cos(k*1.9));spread=.022+.015*(.5+.5*math.sin(k*1.3))
+  points=[(x*.010,-.024+y*.010,-.670),(x*.019,-.020+y*.020,-.735),(x*spread,-.004+y*spread,-.678-length*.82),(x*.013,.012+y*.017,-.678-length)]
+  tails.append(dict(name=f'TailLock_{k:02d}',points=points,width=.009+.003*(.5+.5*math.cos(k*1.6)),red=k%3!=0,radial=(x,y,0),joints=4,index=k))
  whiskers=[]
  for side,sign in [('L',-1),('R',1)]:
   points=[(sign*.026,.094,.936),(sign*.085,.08,.985),(sign*.15,.15,.92),(sign*.115,.115,.74)]
@@ -41,8 +40,9 @@ def sweep(spec,mat,palette,thickness=.35,steps=48,radial=12,bone_names=None):
   normal=Vector(spec['radial']);normal-=tangent*normal.dot(tangent)
   if normal.length<.0001:normal=Vector((0,1,0))-tangent*tangent.y
   normal.normalize();side=tangent.cross(normal).normalized()
-  if spec['name'].startswith('Whisker'):radius=width*(1-t)**.85+.00016
-  else:radius=width*(.24+.92*math.sin(math.pi*t)**.65)*(1-t)**.65+.00015
+  if '_Fang_' in spec['name']:radius=width*(1-t)**.75+.00004
+  elif spec['name'].startswith('Whisker'):radius=width*(1-t)**.85+.00016
+  else:radius=width*(.65+.50*math.sin(math.pi*t))*(1-t)**.8+.00015
   for j in range(radial):
    angle=j/radial*math.pi*2
    pos=p+normal*(math.cos(angle)*radius)+side*(math.sin(angle)*radius*thickness)
@@ -76,12 +76,54 @@ def build_details(tails,whiskers):
  whisker_mat=material('Ryu_Whisker_Silk',(1,1,1),.35,.16,True)
  cream=((.34,.17,.065),(.98,.83,.59));crimson=((.10,.002,.007),(.64,.035,.025));gold=((.22,.09,.012),(.92,.65,.24))
  objects=[]
- for spec in tails:objects.append(sweep(spec,hair,crimson if spec['red'] else cream,bone_names=[spec['name']+f'_{j}' for j in range(4)]))
+ for spec in tails:objects.append(sweep(spec,hair,crimson if spec['red'] else cream,thickness=.7,bone_names=[spec['name']+f'_{j}' for j in range(4)]))
  for spec in whiskers:objects.append(sweep(spec,whisker_mat,gold,thickness=1,steps=64,bone_names=[spec['name']+f'_{j}' for j in range(5)]))
- skinmat=material('Ryu_Tail_Collar',(.26,.009,.015),.48,.06)
- bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,location=V((0,-.024,-.674)))
- collar=bpy.context.object;collar.name='Tail_Plume_Collar';collar.scale=(.021,.018,.021)
- bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);collar.data.materials.append(skinmat)
- for f in collar.data.polygons:f.use_smooth=True
- group=collar.vertex_groups.new(name='Tail_Fan');group.add(list(range(len(collar.data.vertices))),1,'REPLACE');objects.append(collar)
+ return objects
+
+
+def build_mouth():
+ red=material('Ryu_Mandible_Skin',(1,1,1),.52,.04,True)
+ inside=material('Ryu_Oral_Cavity',(.035,.001,.003),.65,0)
+ lower=material('Ryu_Lower_Fangs',(.82,.66,.39),.32,.04)
+ upper=material('Ryu_Upper_Fangs',(.82,.66,.39),.32,.04)
+ objects=[];vertices=[];faces=[];colors=[];rows=36;sides=24
+ for i in range(rows+1):
+  t=i/rows;z=.797+.138*t;y=.080-.020*t-.010*math.sin(math.pi*t)
+  end=1 if t<.88 else max(.015,math.sqrt(max(0,1-((t-.88)/.12)**2)))
+  width=(.018+.009*math.sin(math.pi*t))*end;depth=(.008+.008*math.sin(math.pi*t))*end
+  for j in range(sides):
+   theta=j/sides*math.pi*2
+   vertices.append(V((width*math.cos(theta),y+depth*math.sin(theta),z)))
+   cream=max(0,min(1,(-math.sin(theta)-.60)/.30))*.8
+   redcol=(.28,.008,.012);ivory=(.60,.39,.17)
+   colors.append(tuple(a+(b-a)*cream for a,b in zip(redcol,ivory))+(1,))
+ for i in range(rows):
+  for j in range(sides):faces.append((i*sides+j,(i+1)*sides+j,(i+1)*sides+(j+1)%sides,i*sides+(j+1)%sides))
+ for end in [0,rows]:
+  center=len(vertices);t=end/rows;vertices.append(V((0,.080-.020*t-.010*math.sin(math.pi*t),.797+.138*t)));colors.append((.28,.008,.012,1))
+  for j in range(sides):faces.append((center,end*sides+j,end*sides+(j+1)%sides) if end==0 else (center,end*sides+(j+1)%sides,end*sides+j))
+ data=bpy.data.meshes.new('Clean_Mandible');data.from_pydata(vertices,[],[tuple(reversed(face)) for face in faces]);data.materials.append(red);data.materials.append(inside)
+ color=data.color_attributes.new(name='RyuLockColor',type='FLOAT_COLOR',domain='POINT');color.data.foreach_set('color',[v for c in colors for v in c])
+ obj=bpy.data.objects.new('Clean_Mandible',data);bpy.context.collection.objects.link(obj)
+ for face in data.polygons:
+  face.use_smooth=True
+  # The top of the mandible forms the dark interior, not a second row of lips.
+  if sum(data.vertices[n].co.z for n in face.vertices)/len(face.vertices)>.080-.027*((-sum(data.vertices[n].co.y for n in face.vertices)/len(face.vertices)-.797)/.138)+.003:face.material_index=1
+ group=obj.vertex_groups.new(name='Jaw');group.add(list(range(len(data.vertices))),1,'REPLACE');objects.append(obj)
+ # The palate hides the cut seam beneath the original sculpted upper muzzle.
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,location=V((0,.095,.866)))
+ palate=bpy.context.object;palate.name='Upper_Palate';palate.scale=(.028,.068,.0025)
+ bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);palate.data.materials.append(inside)
+ for f in palate.data.polygons:f.use_smooth=True
+ g=palate.vertex_groups.new(name='Head');g.add(list(range(len(palate.data.vertices))),1,'REPLACE');objects.append(palate)
+ for is_upper,mat in [(False,lower),(True,upper)]:
+  for sign in [-1,1]:
+   for k in range(8):
+    t=.20+k*.095;z=.797+.138*t;width=.018+.009*math.sin(math.pi*t)
+    y=.093 if is_upper else .080-.027*t+.009
+    z+=.004 if is_upper else 0
+    height=((.015 if is_upper else .011) if k==6 else .006+.002*math.sin(k*.9))*(1 if not is_upper else -1)
+    x=sign*width*.80
+    spec=dict(name=('Upper' if is_upper else 'Lower')+f'_Fang_{sign}_{k}',points=[(x,y,z),(x,y+height*.45,z-.001),(x*.98,y+height*.9,z-.002),(x*.95,y+height,z-.004)],width=.0022 if k!=6 else .0032,radial=(1,0,0))
+    objects.append(sweep(spec,mat,((1,1,1),(1,1,1)),thickness=.85,steps=16,radial=10,bone_names=['Head' if is_upper else 'Jaw']))
  return objects
