@@ -115,7 +115,11 @@ export default function App() {
     if (!target) return;
     setDoorPhase("waiting");
     try {
-      await preloadRoute(target);
+      await Promise.all([
+        preloadRoute(target),
+        // Keep the cover up until the supplied model is ready for its exit flight.
+        import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {}),
+      ]);
       setDoorPhase("opening");
     } catch {
       setRouteError(true);

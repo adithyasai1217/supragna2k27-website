@@ -23,3 +23,5 @@ Keep gateway secret keys, webhook secrets and bank credentials out of `src`, `pu
 Before enabling automatic paid passes, implement server-side order creation with authoritative prices; verify signed payment callbacks and payment status, amount, currency and order through the gateway; record each successful transaction once; and issue a server-verifiable pass only after confirmation. This requires a real backend and merchant account, which are not configured here. Never trust a browser success flag or client-generated pass as proof of payment.
 
 If a private key has ever reached a public build, repository or log, revoke and rotate it with the provider. Removing it from the latest build does not invalidate copies.
+
+The supplied GLB embeds its textures. Three.js reads these through temporary blob URLs, so connect-src permits self and blob only; no external API or credential endpoint is allowed by this change.

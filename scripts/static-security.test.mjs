@@ -12,6 +12,7 @@ test('CSP blocks executable inline code and inline stylesheet blocks, limiting t
   assert.deepEqual(policy['style-src-elem'],["'self'"]);
   assert.deepEqual(policy['style-src-attr'],["'unsafe-inline'"]);
   assert.deepEqual(policy['script-src-attr'],["'none'"]);
+  assert.deepEqual(policy['connect-src'],["'self'", 'blob:'], 'Embedded GLB images need blob reads, without external network destinations');
   assert(!policy['script-src'].includes("'unsafe-inline'"));
   assert(!policy['script-src'].includes("'unsafe-eval'"));
   assert(!policy['frame-ancestors'],'Do not put unsupported response-only directives in a meta policy.');
