@@ -14,6 +14,20 @@ for(const path of paths)for(let f=0;f<12;f++){
  for(const m of meshes){m.skeleton.update();m.computeBoundingBox();bounds.union(m.boundingBox.clone().applyMatrix4(m.matrixWorld));}
  assert([...bounds.min.toArray(),...bounds.max.toArray()].every(v=>Number.isFinite(v)&&Math.abs(v)<3500));
  const end=path.at(-1),h=new THREE.Vector3().setFromMatrixPosition(head.matrixWorld);assert(h.distanceTo(new THREE.Vector3(end.x,-end.y,end.z))<1,'Neck anchor must stay on the existing path');
+ const skullScale=new THREE.Vector3().setFromMatrixScale(head.matrixWorld);
+ assert(Math.abs(skullScale.x/(width/.14)-RYU.crimsonSize)<.025,'The smaller skull must follow the same proportional display scale');
  assert(pose.mouth().direction.length()>.99);
 }
 console.log(JSON.stringify({flightBounds:[bounds.min.toArray(),bounds.max.toArray()],neckAnchored:true,mouthFollowsHead:true}));
+// Resizing must be a proportional contraction of the whole curved silhouette.
+// Trimming its tail parameter instead pulled the plume towards the face.
+const displaySize=RYU.crimsonSize,path=paths[1],end=path.at(-1),anchor=new THREE.Vector3(end.x,-end.y,end.z);
+const sample=()=>meshes.flatMap(m=>{
+ m.skeleton.update();const count=m.geometry.attributes.position.count;
+ return [0,Math.floor(count/2),count-1].map(i=>m.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(m.matrixWorld));
+});
+try{
+ RYU.crimsonSize=1;pose.update(path,width,0,true);const full=sample();
+ RYU.crimsonSize=displaySize;pose.update(path,width,0,true);const smaller=sample();
+ full.forEach((point,i)=>assert(point.sub(anchor).multiplyScalar(displaySize).add(anchor).distanceTo(smaller[i])<.1,'Resize must preserve the head/body/tail proportions along curved routes'));
+}finally{RYU.crimsonSize=displaySize;}

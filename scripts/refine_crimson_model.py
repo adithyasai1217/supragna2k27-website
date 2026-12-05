@@ -1,7 +1,7 @@
 """Blender refinement of the supplied sculpt: explicit anatomical paint, fitted eyes,
 web geometry budget, and editable source. No image projection or replacement jaw.
 """
-import bpy,os,math,sys,argparse,hashlib,numpy as np
+import bpy,bmesh,os,math,sys,argparse,hashlib,numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 parser=argparse.ArgumentParser();parser.add_argument('--source',default='E:/Adithya/supragna/Crimson Dragon 3D Model(hair).glb');args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
@@ -16,6 +16,34 @@ original=sum(len(f.vertices)-2 for f in mesh.data.polygons)
 if original>500000:
  dec=mesh.modifiers.new('Web surface budget','DECIMATE');dec.ratio=500000/original;dec.use_collapse_triangulate=True;bpy.ops.object.modifier_apply(modifier=dec.name)
 mesh.data.validate(clean_customdata=False)
+# Remove the central upright nose loop before fitting a bilateral whisker pair.
+# The head/horn silhouettes lie behind this narrow X/Z corridor.
+def seal_muzzle(bm):
+ boundary={e for e in bm.edges if e.is_boundary}
+ selected={e for e in boundary if any(-.34<v.co.x<-.10 and .15<v.co.z<.25 for v in e.verts)};pending=list(selected)
+ while pending:
+  edge=pending.pop()
+  for vertex in edge.verts:
+   for other in vertex.link_edges:
+    if other in boundary and other not in selected:selected.add(other);pending.append(other)
+ if selected:bmesh.ops.holes_fill(bm,edges=list(selected),sides=0)
+ bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+
+bm=bmesh.new();bm.from_mesh(mesh.data)
+allowed={v for v in bm.verts if -.42<v.co.x<-.10 and (v.co.z>.218 or (v.co.x>-.275 and v.co.z>.17))}
+seeds=[v for v in allowed if v.co.x>-.30 and v.co.z>.30]
+assert seeds,'Central whisker tip not found'
+cut=set(seeds);pending=list(seeds)
+while pending:
+ vertex=pending.pop()
+ for edge in vertex.link_edges:
+  other=edge.other_vert(vertex)
+  if other in allowed and other not in cut:cut.add(other);pending.append(other)
+print('CENTRAL WHISKER REMOVAL',len(cut),'vertices',flush=True)
+assert len(cut)<5000,'Whisker selection must not enter the skull'
+bmesh.ops.delete(bm,geom=list(cut),context='VERTS')
+seal_muzzle(bm)
+bm.to_mesh(mesh.data);bm.free();mesh.data.update()
 for face in mesh.data.polygons:face.use_smooth=True
 raw=np.empty(len(mesh.data.vertices)*3,np.float32);mesh.data.vertices.foreach_get('co',raw);p=raw.reshape((-1,3));x,y,z=p.T
 
@@ -80,14 +108,59 @@ for f in mesh.data.polygons:f.material_index=int(np.bincount(label[list(f.vertic
 geo=BVHTree.FromObject(mesh,bpy.context.evaluated_depsgraph_get())
 def material(name,c,rough):
  m=bpy.data.materials.new(name);m.use_nodes=True;b=m.node_tree.nodes.get('Principled BSDF');b.inputs['Base Color'].default_value=(*srgb(c),1);b.inputs['Roughness'].default_value=rough;return m
-amber=material('Natural_Amber_Iris',(.86,.50,.10),.24);pupil=material('Natural_Vertical_Pupil',(.018,.008,.004),.27)
+# Amber lenses sit on the socket normal instead of floating along world Y.
+amber=material('Natural_Amber_Iris',(.46,.25,.07),.34);pupil=material('Natural_Vertical_Pupil',(.012,.008,.005),.31)
+amber.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.03
 for sign in [-1,1]:
  hit,normal,_,_=geo.ray_cast(Vector((-.425,sign*.4,.247)),Vector((0,-sign,0)))
- if hit is None:continue
- for name,offset,scale,mat in [('Iris',.0015,(.009,.003,.0048),amber),('Pupil',.0040,(.0013,.001,.0036),pupil)]:
-  bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,location=hit+Vector((0,sign*offset,0)));o=bpy.context.object;o.name=f'{name}_{"L" if sign<0 else "R"}';o.scale=scale;o.data.materials.append(mat)
-  bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-  for f in o.data.polygons:f.use_smooth=True
+ assert hit is not None,'Eye socket not found'
+ horizontal=Vector((1,0,0));horizontal=(horizontal-normal*horizontal.dot(normal)).normalized();vertical=normal.cross(horizontal).normalized()
+ if vertical.z<0:vertical=-vertical
+ side='L' if sign<0 else 'R';base=hit
+ for name,rx,rz,depth,offset,mat in [('Iris',.0078,.0036,.0030,0,amber),('Pupil',.00085,.0026,0,0,pupil)]:
+  verts=[];faces=[];rings=8;segments=32
+  for ring in range(rings+1):
+   r=ring/rings
+   for k in range(segments):
+    a=k*2*math.pi/segments;h=math.cos(a)*r;v=math.sin(a)*r*abs(math.sin(a))**.25
+    height=offset+depth*(1-r*r) if name=='Iris' else .0030*(1-(rx*h/.0078)**2-(rz*v/.0036)**2)+.00010
+    point=base+horizontal*(rx*h)+vertical*(rz*v)+normal*height
+    verts.append(tuple(point))
+  for ring in range(rings):
+   for k in range(segments):
+    a=ring*segments+k;b=ring*segments+(k+1)%segments;faces.append((a,b,b+segments,a+segments))
+  data=bpy.data.meshes.new(name+'Lens');data.from_pydata(verts,[],faces);data.update();o=bpy.data.objects.new(name+'_'+side,data);bpy.context.collection.objects.link(o);data.materials.append(mat)
+  if name=='Iris':
+   colour=data.color_attributes.new(name='EyePigment',type='FLOAT_COLOR',domain='POINT');values=[]
+   for ring in range(rings+1):
+    amount=1-(ring/rings)**4;c=srgb((.10,.045,.015))*(1-amount)+srgb((.60,.35,.095))*amount
+    values.extend([(*c,1)]*segments)
+   colour.data.foreach_set('color',np.array(values).ravel());node=mat.node_tree.nodes.get('EyePigment')
+   if node is None:node=mat.node_tree.nodes.new('ShaderNodeVertexColor');node.name='EyePigment';node.layer_name='EyePigment';mat.node_tree.links.new(node.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+  for f in data.polygons:f.use_smooth=True
+# Thin paired whiskers leave the upper lip laterally, then sweep behind the face.
+whisker_material=material('Whisker_Warm_Gold',(.72,.48,.18),.40);whisker_material.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.32
+roots=[]
+for sign in [-1,1]:
+ hit,normal,_,_=geo.ray_cast(Vector((-.312,sign*.4,.207)),Vector((0,-sign,0)))
+ assert hit is not None,'Whisker lip anchor not found'
+ roots.append(hit-normal*.001)
+for sign,root in zip([-1,1],roots):
+ side='L' if sign<0 else 'R'
+ guide=[root,root+Vector((.014,sign*.025,0)),root+Vector((-.020,sign*.060,-.008)),root+Vector((-.080,sign*.095,-.003)),root+Vector((-.147,sign*.110,.026))]
+ def curve(t):
+  u=min(3.99999,t*4);i=int(u);f=u-i;a=guide[max(0,i-1)];b=guide[i];c=guide[i+1];d=guide[min(4,i+2)]
+  return .5*((2*b)+(-a+c)*f+(2*a-5*b+4*c-d)*f*f+(-a+3*b-3*c+d)*f*f*f)
+ verts=[];faces=[];steps=64;sides=10
+ for i in range(steps+1):
+  t=i/steps;point=curve(t);tangent=(curve(min(1,t+.001))-curve(max(0,t-.001))).normalized();n=tangent.cross(Vector((0,0,1))).normalized();b=tangent.cross(n).normalized();radius=.0020*(1-t)**.8+.00012
+  for k in range(sides):verts.append(tuple(point+radius*(n*math.cos(k*2*math.pi/sides)+b*math.sin(k*2*math.pi/sides))))
+ for i in range(steps):
+  for k in range(sides):a=i*sides+k;b=i*sides+(k+1)%sides;faces.append((a,b,b+sides,a+sides))
+ faces.extend([tuple(reversed(range(sides))),tuple(steps*sides+k for k in range(sides))])
+ data=bpy.data.meshes.new('Tapered_Whisker_'+side);data.from_pydata(verts,[],faces);data.update();o=bpy.data.objects.new('Whisker_'+side,data);bpy.context.collection.objects.link(o);data.materials.append(whisker_material);o['WhiskerGuide']=[q for i in range(5) for q in curve(i/4)]
+ parameter=data.attributes.new('Whisker_U','FLOAT','POINT');parameter.data.foreach_set('value',np.repeat(np.linspace(0,1,steps+1),sides))
+ for face in data.polygons:face.use_smooth=True
 bpy.ops.object.select_all(action='DESELECT')
 for o in bpy.context.scene.objects:
  if o.type=='MESH':o.select_set(True)

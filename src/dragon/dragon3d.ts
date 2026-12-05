@@ -12,7 +12,7 @@ let model: Promise<GLTF> | undefined;
 /** Refined crimson sculpt with Blender skinning and secondary mane animation. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/crimson-flight.glb?v=crimson-1`)
+    .loadAsync(`${import.meta.env.BASE_URL}models/crimson-flight.glb?v=crimson-2`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }
@@ -94,7 +94,7 @@ export class Dragon3D {
     const mouth = position.clone().project(this.camera);
     const ahead = position.clone().addScaledVector(direction, this.width).project(this.camera);
     const x = (mouth.x + 1) * this.vw / 2, y = (1 - mouth.y) * this.vh / 2;
-    return { x, y, dir: Math.atan2((1 - ahead.y) * this.vh / 2 - y, (ahead.x + 1) * this.vw / 2 - x), k: this.width / 40 };
+    return { x, y, dir: Math.atan2((1 - ahead.y) * this.vh / 2 - y, (ahead.x + 1) * this.vw / 2 - x), k: this.width * RYU.crimsonSize / 40 };
   }
   render() {
     const now = performance.now(), dt = Math.min(0.1, (now - this.lastFrame) / 1000);

@@ -4,10 +4,18 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 const bytes=await readFile('public/models/crimson-flight.glb'),j=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
-assert.equal(j.skins[0].joints.length,52);assert(j.animations.some(a=>a.name==='Crimson_Living_Pose'));assert(j.animations.some(a=>a.name==='Crimson_Mane_Breeze'));assert(!(j.images?.length));assert(bytes.length<15*1024*1024);
+assert.equal(j.skins[0].joints.length,60);assert(j.animations.some(a=>a.name==='Crimson_Living_Pose'));assert(j.animations.some(a=>a.name==='Crimson_Mane_Breeze'));assert(!(j.images?.length));assert(bytes.length<15*1024*1024);
 assert(j.buffers.every(buffer=>!buffer.uri),'The served model must be self-contained');
 assert.equal(j.nodes.filter(node=>/^Iris_[LR]$/.test(node.name??'')).length,2,'One iris per side');
 assert.equal(j.nodes.filter(node=>/^Pupil_[LR]$/.test(node.name??'')).length,2,'One pupil per side');
+assert.equal(j.nodes.filter(node=>/^Whisker_[LR]_[0-3]$/.test(node.name??'')).length,8,'Two skull-anchored four-joint whiskers');
+const whiskers=['L','R'].map(side=>j.nodes.find(node=>node.name==='Whisker_'+side)?.extras?.WhiskerGuide);
+assert(whiskers.every(guide=>guide?.length===15),'Each whisker must retain its fitted muzzle guide');
+for(let i=0;i<15;i+=3){
+ assert(Math.abs(whiskers[0][i]-whiskers[1][i])<.002,'Whisker lengths must align');
+ assert(Math.abs(whiskers[0][i+2]-whiskers[1][i+2])<.002,'Whisker heights must align');
+ assert(Math.abs((whiskers[0][i+1]-whiskers[0][1])+(whiskers[1][i+1]-whiskers[1][1]))<.0001,'Whiskers must sweep equally to opposite sides');
+}
 const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 const meshes=[];gltf.scene.traverse(n=>{if(n.isSkinnedMesh)meshes.push(n)});assert(meshes.length>=5);
 const track=[];let vertices=0;

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2 };
+export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
 export type RigPoint = { x: number; y: number; z: number };
 
 /** Drives a real Blender armature. Detail bones keep their authored flight cycle. */
@@ -21,6 +21,7 @@ export class RyuPose {
   private normal = new THREE.Vector3();
   private side = new THREE.Vector3();
   private position = new THREE.Vector3();
+  private routeHead = new THREE.Vector3();
   private offset = new THREE.Vector3();
   private mouthPoint = new THREE.Vector3();
   private mouthDirection = new THREE.Vector3();
@@ -67,7 +68,8 @@ export class RyuPose {
   }
 
   update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false) {
-    this.scale = width / (this.native ? 0.14 : RYU.width);
+    const displaySize = this.native ? RYU.crimsonSize : 1;
+    this.scale = width * displaySize / (this.native ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
     this.mixer.setTime(this.time);
     // The exported lower jaw is already open. Add only a small articulation.
@@ -94,10 +96,14 @@ export class RyuPose {
       this.curve.points = animated;
     }
     this.curve.updateArcLengths();
+    this.curve.getPointAt(1, this.routeHead);
     this.actor.updateMatrixWorld(true);
     for (const item of this.spine) {
       const u = THREE.MathUtils.clamp((item.z - RYU.tail) / (RYU.neck - RYU.tail), 0, 1);
+      // Contract the complete silhouette, rather than trimming a curved route
+      // and pulling the curled plume towards the face. Keep the head anchored.
       this.basis(u);
+      this.position.lerp(this.routeHead, 1 - displaySize);
       // Small radial expansion produces breathing without changing spine length.
       const breath = reduced ? 1 : 1 + 0.012 * Math.sin(this.time * Math.PI * 2 / 3.75 + u * 0.7);
       this.side.multiplyScalar(this.scale * breath);

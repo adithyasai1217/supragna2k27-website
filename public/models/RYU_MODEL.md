@@ -6,14 +6,18 @@ this repository. Its SHA-256 is
 `b5fe1fca59d2d05da2556e1c2573c84e1c824ae8f0a650d9939665fb87af36e3`.
 
 The source is an untextured, unrigged sculpt with 1,686,412 triangles. Blender
-reduces the body to 500,000 triangles and adds crimson, ivory and warm gold vertex
+reduces the body to about 497,000 triangles and adds crimson, ivory and warm gold vertex
 paint with separate PBR material properties. The sculpted jaw, teeth, horns,
-whisker, mane, four limbs and curled tail remain actual source geometry. Exactly
-two fitted amber irises and slit pupils are added. This is a reference-informed
+mane, four limbs and curled tail remain actual source geometry. The central nose
+loop is removed by surface connectivity and its muzzle opening is capped. Two
+matched, tapered gold whiskers are fitted beside the upper lip; their roots follow
+the skull and four joints per side provide gentle follow-through. Exactly two
+almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
+with a dark iris rim and no emission. This is a reference-informed
 refinement of the supplied sculpt, not an exact reconstruction of the drawings.
 
-A 52-bone armature has 33 spine controls plus head, jaw, limb, tail and eye
-controls. Surface geodesics separate nearby parts of the curled bind pose.
+A 60-bone armature has 33 spine controls plus head, jaw, limb, tail, eye and
+whisker controls. Surface geodesics separate nearby parts of the curled bind pose.
 Weights are smoothed on a lower resolution proxy and the detailed topology,
 then reduced to adjacent joints without rank-switching between distant bones.
 The head region is separated by connectivity; jaw weights never draw from torso
@@ -22,7 +26,9 @@ bones. Two mane morph targets provide a small breeze without pulling the neck.
 `Crimson_Living_Pose` and `Crimson_Mane_Breeze` run over 7.5 seconds. The existing
 website route drives the spine through source-to-route frames, while the authored
 cycle moves the limbs, head, tail and eyelids. Runtime body waves and breathing
-remain active. The archived straight rig is also supported by the adapter.
+remain active. The crimson model is displayed at 78% of its initial size in both
+length and girth, with the head anchored to the same route; flame size follows
+the smaller muzzle. The archived straight rig is also supported by the adapter.
 
 Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
 

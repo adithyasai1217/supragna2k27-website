@@ -3,7 +3,7 @@ import bpy,os,math,heapq,numpy as np
 from mathutils import Vector,Quaternion
 from mathutils.bvhtree import BVHTree
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath('art/crimson-refined.blend'))
-mesh=bpy.data.objects['Crimson_Refined_Sculpt'];eyes=[o for o in bpy.context.scene.objects if o.type=='MESH' and o!=mesh]
+mesh=bpy.data.objects['Crimson_Refined_Sculpt'];eyes=[o for o in bpy.context.scene.objects if o.name.startswith(('Iris_','Pupil_'))];whiskers=[o for o in bpy.context.scene.objects if o.name.startswith('Whisker_')]
 raw=np.empty(len(mesh.data.vertices)*3,np.float32);mesh.data.vertices.foreach_get('co',raw);v=raw.reshape((-1,3))
 path=np.array([(.84,0,-.19),(.72,0,-.18),(.58,0,-.07),(.47,0,-.06),(.34,0,-.13),(.24,0,-.07),(.14,0,.04),(.04,0,.10),(-.08,0,.02),(-.19,0,-.15),(-.32,0,-.20),(-.48,0,-.17),(-.65,0,-.10),(-.74,0,.04),(-.69,0,.18),(-.52,0,.25)])
 # Smooth the bind guide, then place spine joints at equal arc lengths.
@@ -52,6 +52,9 @@ for side,sign in [('L',-1),('R',1)]:
 for side in ['L','R']:
  eye=next(o for o in eyes if o.name=='Iris_'+side);center=np.array([sum(c[k] for c in [vert.co for vert in eye.data.vertices])/len(eye.data.vertices) for k in range(3)])
  bone('Eye_'+side,center,center+np.array((0,0,.02)),'Head',role='eye')
+for whisker in whiskers:
+ side=whisker.name.rsplit('_',1)[-1];guide=np.array(whisker['WhiskerGuide']).reshape((-1,3))
+ for i in range(4):bone(f'Whisker_{side}_{i}',guide[i],guide[i+1],'Head' if i==0 else f'Whisker_{side}_{i-1}',role='whisker',lag=i*.45+(0 if side=='L' else .4),joint=i)
 bpy.ops.object.mode_set(mode='OBJECT')
 for name,props in roles.items():
  for key,value in props.items():arm.bones[name][key]=value
@@ -62,7 +65,7 @@ edges=np.empty(len(mesh.data.edges)*2,np.int32);mesh.data.edges.foreach_get('ver
 lengths=np.linalg.norm(v[ea]-v[eb],axis=1);source=np.r_[ea,eb];destination=np.r_[eb,ea];cost=np.r_[lengths,lengths];order=np.argsort(source);destination=destination[order];cost=cost[order];offset=np.r_[0,np.bincount(source,minlength=len(v)).cumsum()]
 travel=np.full(len(v),np.inf);owner=np.full(len(v),-1,np.int32);queue=[];body_seeds=[]
 for name,info in roles.items():
- if info['role'] in ('root','eye','jaw','mane','tail') or name=='NativeSpine_32':continue
+ if info['role'] in ('root','eye','jaw','mane','tail','whisker') or name=='NativeSpine_32':continue
  bone=arm.bones[name];a=bone.head_local;b=bone.tail_local;axis=(b-a).normalized();reference=Vector((0,0,1)) if abs(axis.z)<.95 else Vector((1,0,0));radial=axis.cross(reference).normalized();radial2=axis.cross(radial).normalized()
  reach={'body':.14,'head':.14,'limb':.10,'mane':.12,'tail':.16}[info['role']]
  for fraction in [.20,.50,.80]:
@@ -244,6 +247,12 @@ for sign,side in [(-1,'L'),(1,'R')]:
  key.data.foreach_set('co',(v+delta).ravel());breeze.append(key)
 for eye in eyes:
  side=eye.name.rsplit('_',1)[-1];group=eye.vertex_groups.new(name='Eye_'+side);group.add(list(range(len(eye.data.vertices))),1,'REPLACE');eye.parent=rig;mod=eye.modifiers.new('Eye blink rig','ARMATURE');mod.object=rig
+for whisker in whiskers:
+ side=whisker.name.rsplit('_',1)[-1];groups=[whisker.vertex_groups.new(name=f'Whisker_{side}_{i}') for i in range(4)]
+ for vertex,value in zip(whisker.data.vertices,whisker.data.attributes['Whisker_U'].data):
+  coordinate=max(0,min(3,value.value*4-.5));index=min(2,int(coordinate));part=coordinate-index
+  groups[index].add([vertex.index],1-part,'REPLACE');groups[index+1].add([vertex.index],part,'REPLACE')
+ whisker.parent=rig;mod=whisker.modifiers.new('Skull anchored whisker follow-through','ARMATURE');mod.object=rig
 for p in rig.pose.bones:p.rotation_mode='QUATERNION'
 s=bpy.context.scene;s.render.fps=30;s.frame_start=1;s.frame_end=226
 for frame in range(1,227,3):
@@ -255,6 +264,7 @@ for frame in range(1,227,3):
   elif role=='jaw':angle=.012*(.5+.5*math.sin(phase*2-1))
   elif role=='mane':angle=.015*math.sin(phase*2-info['lag'])
   elif role=='tail':angle=.055*math.sin(phase*2-info['lag'])
+  elif role=='whisker':angle=(.008 if info['joint']==0 else .035)*math.sin(phase*2-info['lag'])
   elif role=='limb':angle=[.07,-.10,.045][info['joint']]*math.sin(phase*2-info['lag']-info['joint']*.6)
   elif role=='eye':
    blink=math.exp(-((t-2.6)/.075)**2)+math.exp(-((t-6.1)/.075)**2);p.scale=(1,max(.08,1-.92*blink),1);p.keyframe_insert(data_path='scale',frame=frame,group=name);continue
@@ -268,6 +278,7 @@ for frame in range(1,227,3):
 mesh.data.shape_keys.animation_data.action.name='Crimson_Mane_Breeze';s.frame_set(1)
 bpy.ops.object.select_all(action='DESELECT');mesh.select_set(True);rig.select_set(True)
 for eye in eyes:eye.select_set(True)
+for whisker in whiskers:whisker.select_set(True)
 bpy.context.view_layer.objects.active=rig
 bpy.ops.export_scene.gltf(filepath=os.path.abspath('tmp/crimson-native-rig-raw.glb'),export_format='GLB',use_selection=True,export_skins=True,export_animations=True,export_animation_mode='ACTIONS',export_extras=True,export_force_sampling=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('art/crimson-refined-rigged.blend'))
