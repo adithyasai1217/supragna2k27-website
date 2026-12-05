@@ -88,7 +88,12 @@ colour[fan]=cream;label[fan]=2
 for points,radius in [([(-.52,.30),(-.59,.34),(-.67,.38),(-.70,.44)],.025),([(-.48,.31),(-.53,.35),(-.60,.40),(-.65,.44)],.023)]:
  d,t=line(points);m=d<radius*(1-.45*t);colour[m]=gold;label[m]=1
 crest=[(-.60,-.045),(-.44,-.08),(-.31,-.075),(-.22,.065),(-.12,.16),(-.02,.205),(.11,.17),(.21,.085),(.31,-.025),(.43,.045),(.54,.075),(.64,.025),(.72,-.09)]
-# The reference's sculpted dorsal crests remain crimson, with gold ventral plates.
+# Warm gold dorsal spines, with copper/red transitions at their roots.
+crest_root=[(-.62,-.080),(-.50,-.115),(-.36,-.110),(-.26,-.015),(-.15,.095),(-.02,.140),(.10,.100),(.22,.005),(.31,-.080),(.43,-.010),(.54,.020),(.65,-.065),(.76,-.150)]
+root=np.interp(x,[q[0] for q in crest_root],[q[1] for q in crest_root]);tip=np.interp(x,[q[0] for q in crest],[q[1] for q in crest])+.100
+dorsal=(x>-.62)&(x<.76)&(abs(y)<.100)&(z>root)&(z<tip)
+blend=np.clip((z-root)/.035,0,1);blend=.55+.45*blend*blend*(3-2*blend)
+colour[dorsal]=red*(1-blend[dorsal,None])+gold*blend[dorsal,None];label[dorsal]=1
 claws=((z<-.401)&(x<-.42))|((z<-.367)&(x>-.10)&(x<.36))|((x<-.75)&(z<-.313))
 colour[claws]=gold;label[claws]=1
 for points in [[(-.405,.185),(-.345,.172),(-.292,.165)],[(-.43,.135),(-.39,.12),(-.35,.12)]]:
@@ -112,18 +117,18 @@ def material(name,c,rough):
 amber=material('Natural_Amber_Iris',(.46,.25,.07),.34);pupil=material('Natural_Vertical_Pupil',(.012,.008,.005),.31)
 amber.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.03
 for sign in [-1,1]:
- hit,normal,_,_=geo.ray_cast(Vector((-.425,sign*.4,.247)),Vector((0,-sign,0)))
+ hit,normal,_,_=geo.ray_cast(Vector((-.425,sign*.4,.244)),Vector((0,-sign,0)))
  assert hit is not None,'Eye socket not found'
  horizontal=Vector((1,0,0));horizontal=(horizontal-normal*horizontal.dot(normal)).normalized();vertical=normal.cross(horizontal).normalized()
  if vertical.z<0:vertical=-vertical
- side='L' if sign<0 else 'R';base=hit
- for name,rx,rz,depth,offset,mat in [('Iris',.0078,.0036,.0030,0,amber),('Pupil',.00085,.0026,0,0,pupil)]:
+ side='L' if sign<0 else 'R';base=hit+Vector((0,sign*.008,-.006))
+ for name,rx,rz,depth,offset,mat in [('Iris',.0110,.0060,.0040,0,amber),('Pupil',.0012,.0042,0,0,pupil)]:
   verts=[];faces=[];rings=8;segments=32
   for ring in range(rings+1):
    r=ring/rings
    for k in range(segments):
     a=k*2*math.pi/segments;h=math.cos(a)*r;v=math.sin(a)*r*abs(math.sin(a))**.25
-    height=offset+depth*(1-r*r) if name=='Iris' else .0030*(1-(rx*h/.0078)**2-(rz*v/.0036)**2)+.00010
+    height=offset+depth*(1-r*r) if name=='Iris' else .0040*(1-(rx*h/.0110)**2-(rz*v/.0060)**2)+.00010
     point=base+horizontal*(rx*h)+vertical*(rz*v)+normal*height
     verts.append(tuple(point))
   for ring in range(rings):

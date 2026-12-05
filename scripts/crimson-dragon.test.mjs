@@ -18,6 +18,23 @@ for(let i=0;i<15;i+=3){
 }
 const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 const meshes=[];gltf.scene.traverse(n=>{if(n.isSkinnedMesh)meshes.push(n)});assert(meshes.length>=5);
+gltf.scene.updateMatrixWorld(true);
+for(const side of ['L','R']){
+ const eye=gltf.scene.getObjectByName('Iris_'+side);assert(eye);
+ const size=new THREE.Box3().setFromObject(eye,true).getSize(new THREE.Vector3());
+ assert(size.x>.019&&size.y>.0075,'The larger eye opening must survive export');
+}
+let crestSamples=0,goldSamples=0;
+for(const m of meshes){
+ const colours=m.geometry.attributes.color;if(!colours)continue;
+ for(let i=0;i<colours.count;i++){
+  const p=m.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(m.matrixWorld);
+  if(p.x>-.12&&p.x<.08&&p.y>.17&&p.y<.25&&Math.abs(p.z)<.06){
+   crestSamples++;if(colours.getY(i)>colours.getX(i)*.25)goldSamples++;
+  }
+ }
+}
+assert(crestSamples>100&&goldSamples/crestSamples>.90,'Dorsal spike tips must be goldish rather than crimson');
 const track=[];let vertices=0;
 for(const m of meshes){
  const p=m.geometry.attributes.position,w=m.geometry.attributes.skinWeight,id=m.geometry.index;vertices+=p.count;

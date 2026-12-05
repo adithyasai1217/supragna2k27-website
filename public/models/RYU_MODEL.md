@@ -13,7 +13,9 @@ loop is removed by surface connectivity and its muzzle opening is capped. Two
 matched, tapered gold whiskers are fitted beside the upper lip; their roots follow
 the skull and four joints per side provide gentle follow-through. Exactly two
 almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
-with a dark iris rim and no emission. This is a reference-informed
+with a dark iris rim and no emission. The visible opening is enlarged to
+0.022 units wide and 0.012 units tall in source coordinates, and lowered slightly below the
+brow. Dorsal spikes use warm gold with copper/crimson transitions at their roots. This is a reference-informed
 refinement of the supplied sculpt, not an exact reconstruction of the drawings.
 
 A 60-bone armature has 33 spine controls plus head, jaw, limb, tail, eye and
