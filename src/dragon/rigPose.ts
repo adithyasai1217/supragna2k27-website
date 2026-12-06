@@ -155,6 +155,13 @@ export class RyuPose {
   private basis(u: number) {
     this.curve.getPointAt(u, this.position);
     this.curve.getTangentAt(u, this.tangent).normalize();
+    if (!this.native) {
+      // The archived straight rig uses its original upright bind convention.
+      this.normal.set(0, 1, 0.22).addScaledVector(this.tangent, -(this.tangent.y + this.tangent.z * 0.22)).normalize();
+      if (this.normal.lengthSq() < 0.000001) this.normal.set(0, 0, 1).addScaledVector(this.tangent, -this.tangent.z).normalize();
+      this.side.crossVectors(this.tangent, this.normal).normalize().negate();
+      return;
+    }
     // Keep a camera-facing depth axis along the entire route. Projecting world
     // up independently at each joint flips the roll as a bend crosses vertical.
     // This screen-plane frame follows turns without corkscrewing the skin.
