@@ -1,6 +1,6 @@
 import type { Pt } from './draw';
 
-export const aboutBodyWidth = (viewport: number) => Math.max(42, Math.min(92, viewport * 0.067));
+export const aboutBodyWidth = (viewport: number) => Math.max(66, Math.min(144, viewport * 0.105));
 
 export function aboutLeadIn(anchor: Pt, length: number, height: number, width: number, horizontal = false): Pt[] {
   if (!horizontal) return [

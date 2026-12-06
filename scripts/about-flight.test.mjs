@@ -10,7 +10,7 @@ const gltf=await loadGeometry(await readFile('public/models/crimson-flight.glb')
 const pose=new RyuPose(gltf.scene,gltf.animations),head=gltf.scene.getObjectByName('Head');
 for(const viewport of [390,768,1024,1280,1820]){
  const width=aboutBodyWidth(viewport),height=850,length=width*(RYU.neck-RYU.tail)/RYU.width*RYU.lengthScale;
- assert(width>=42&&width<=92,'About must have a readable dragon silhouette without the Home scale');
+ assert(width>=66&&width<=144,'About must use the full flight silhouette rather than the smaller decorative scale');
  const intro={x:viewport*.46,y:1100},school={x:viewport*.12,y:1800};
  const lead=aboutLeadIn(intro,length,height,width);
  assert(lead.slice(0,2).every(p=>p.x===intro.x+width*4),'The phone entrance must trail outside the school heading');
