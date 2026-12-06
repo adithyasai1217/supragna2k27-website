@@ -99,9 +99,10 @@ def detail_sculpt(mesh):
  teeth=np.isin(labels,[1,2])&(x>-.45)&(x<-.275)&(z>.095)&(z<.19)
  teeth|=(x>-.405)&(x<-.275)&(z>.133)&(z<.178)
  inside=(x>-.46)&(x<-.29)&(z>.095)&(z<.182)&(abs(y+.02)<.027)&(labels==0)&~teeth
- labels[inside]=4;labels[teeth]=5
+ tongue=(x>-.43)&(x<-.295)&(z>.108)&(z<.157)&(abs(y+.02)<.019)
+ labels[inside]=4;labels[teeth]=5;labels[tongue]=4
  while len(data.materials)>3:data.materials.pop(index=len(data.materials)-1)
- for name in ['Crimson_Mane_Locks','Inner_Mouth_Maroon','Ivory_Fangs']:
+ for name in ['Crimson_Mane_Locks','Tongue_Red','White_Teeth']:
   material=bpy.data.materials.new(name);material.use_nodes=True;data.materials.append(material)
  for f,label in zip(faces,labels):f.material_index=int(label)
  # Neutral relief is multiplied within each material: no red/ivory blending.
@@ -110,7 +111,7 @@ def detail_sculpt(mesh):
  along=(vx+.50)*-.82+(vz-.30)*.57;band=np.abs((along*43)%1-.5);rings=np.clip((band-.018)/.055,0,1);rings=rings*rings*(3-2*rings)
  tone[horn_vertex]*=(.58+.42*rings[horn_vertex])
  tooth_vertex=np.zeros(len(v),bool)
- for f in np.where(labels==5)[0]:tooth_vertex[list(faces[f].vertices)]=True
+ for f in np.where(np.isin(labels,[4,5]))[0]:tooth_vertex[list(faces[f].vertices)]=True
  tone[tooth_vertex]=1
  for old in list(data.color_attributes):data.color_attributes.remove(old)
  attribute=data.color_attributes.new(name='SculptRelief',type='FLOAT_COLOR',domain='POINT');attribute.data.foreach_set('color',np.column_stack((tone,tone,tone,np.ones(len(v)))).astype(np.float32).ravel())
@@ -132,7 +133,7 @@ def detail_sculpt(mesh):
  for name,values in [('SurfaceUV',uv),('FlowUV',flow)]:
   layer=data.uv_layers.get(name) or data.uv_layers.new(name=name);layer.data.foreach_set('uv',values.ravel())
  data.uv_layers.active=data.uv_layers['SurfaceUV']
- palette=[((.77,.025,.040),.14,.34),((.94,.65,.22),.78,.25),((.96,.83,.64),.0,.43),((.67,.020,.032),.06,.38),((.105,.006,.012),0,.48),((.96,.87,.68),0,.30)]
+ palette=[((.77,.025,.040),.14,.34),((.94,.65,.22),.78,.25),((.96,.83,.64),.0,.43),((.67,.020,.032),.06,.38),((.72,.025,.06),0,.42),((.98,.98,.98),0,.30)]
  for i,(rgb,metal,rough) in enumerate(palette):
   material=data.materials[i];material.use_nodes=True;nodes=material.node_tree.nodes;links=material.node_tree.links
   nodes.clear();out=nodes.new('ShaderNodeOutputMaterial');shader=nodes.new('ShaderNodeBsdfPrincipled');links.new(shader.outputs['BSDF'],out.inputs['Surface'])

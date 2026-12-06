@@ -25,7 +25,7 @@ Anatomical hues are separate face materials. Neutral vertex relief adds darker
 sculpted recesses without interpolating red into ivory. Two embedded 256-pixel
 normal maps provide subtle scale microtexture and directional hair detail.
 Metalness, roughness and lacquer highlights differ between skin, hair and gold.
-The mouth interior is maroon and fangs are ivory. This is a reference-informed
+The visible tongue is red and teeth share a neutral white material. This is a reference-informed
 refinement of the supplied sculpt, not an exact reconstruction of the drawings.
 
 A 60-bone armature has 33 spine controls plus head, jaw, limb, tail, eye and
@@ -42,8 +42,10 @@ flexion, with opposite-side phase offsets. The jaw opens during the same 1.2-3.6
 second envelope that drives fire breath and relaxes between exhales. Head nods,
 tail follow-through, whiskers and eyelids provide secondary motion. Transition
 fire holds the jaw open around its actual hinge axis. Runtime body waves and breathing
-remain active. A camera-facing depth axis remains consistent along vertical
-scroll turns, avoiding the former projected-up roll reversal. Shallow hind-hip
+remain active. A heading-based upright frame keeps the skull upright in outbound and
+returning flight, spreading the bank through vertical turns instead of snapping
+or rotating the whole skull upside down. The registration waypoint no longer adds
+a full-circle loop, and the idle body wave is gentler. Shallow hind-hip
 weights are locally smoothed without changing distal paw bindings. The crimson model is displayed at 78% of its initial size in both
 length and girth, with the head anchored to the same route; flame size follows
 the smaller muzzle. The archived straight rig is also supported by the adapter.

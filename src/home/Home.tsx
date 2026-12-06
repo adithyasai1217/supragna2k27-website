@@ -119,7 +119,7 @@ export default function Home() {
 
         {/* FEES */}
         <section className="sp-section h-fees" aria-labelledby="fees-h">
-          <span className="h-anchor h-anchor-r" data-dragon="8" data-dragon-coil aria-hidden="true" />
+          <span className="h-anchor h-anchor-r" data-dragon="8" aria-hidden="true" />
           <div className="wrap h-fees-grid">
             <div className="sec-head">
               <span className="eyebrow">登 · Registration</span>

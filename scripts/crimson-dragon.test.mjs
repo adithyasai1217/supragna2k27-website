@@ -44,7 +44,8 @@ for(const m of meshes){
  }
 }
 assert(crestSamples>100&&goldSamples/crestSamples>.90,'Dorsal spike tips must be goldish rather than crimson');
-const teeth=j.materials.find(m=>m.name==='Ivory_Fangs')?.pbrMetallicRoughness;assert(teeth&&teeth.metallicFactor===0&&teeth.baseColorFactor[0]>teeth.baseColorFactor[1]&&teeth.baseColorFactor[1]>teeth.baseColorFactor[2],'Teeth must share one warm ivory, non-metallic material');
+const teeth=j.materials.find(m=>m.name==='White_Teeth')?.pbrMetallicRoughness;assert(teeth&&teeth.metallicFactor===0&&Math.abs(teeth.baseColorFactor[0]-teeth.baseColorFactor[1])<.001&&Math.abs(teeth.baseColorFactor[1]-teeth.baseColorFactor[2])<.001&&teeth.baseColorFactor[0]>.9,'Teeth must share one white, non-metallic material');
+const tongue=j.materials.find(m=>m.name==='Tongue_Red')?.pbrMetallicRoughness?.baseColorFactor;assert(tongue&&tongue[0]>.4&&tongue[0]>tongue[1]*10,'The tongue must be visibly red');
 const white=j.materials.find(material=>material.name?.startsWith('Ivory_Flowing_Mane'))?.pbrMetallicRoughness?.baseColorFactor;
 assert(white&&white[0]>white[1]&&white[1]>white[2]&&white[1]/white[0]>.6&&white[2]/white[0]>.3,'The mane must retain its previous warm ivory colour');
 for(const m of meshes)if(/^(Crimson_Sculpted_Scales|Ivory_Flowing_Mane|Warm_Gold_Detail)/.test(m.material.name)){const c=m.geometry.attributes.color;assert(c,'Sculpt relief must survive export');for(let i=0;i<c.count;i+=37)assert(Math.abs(c.getX(i)-c.getY(i))<.005&&Math.abs(c.getX(i)-c.getZ(i))<.005,'Relief must be neutral so anatomical palettes do not bleed')};

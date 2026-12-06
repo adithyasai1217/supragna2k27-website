@@ -111,8 +111,8 @@ export class RyuPose {
         const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
         const envelope = Math.sin(Math.PI * u) ** 1.4;
         const phase = u * Math.PI * 2.5 - this.time * Math.PI * 2 / 3.2;
-        return point.clone().addScaledVector(lateral, Math.sin(phase) * width * 0.72 * envelope)
-          .add(new THREE.Vector3(0, 0, Math.cos(phase) * width * 0.12 * envelope));
+        return point.clone().addScaledVector(lateral, Math.sin(phase) * width * 0.42 * envelope)
+          .add(new THREE.Vector3(0, 0, Math.cos(phase) * width * 0.06 * envelope));
       });
       this.curve.points = animated;
     }
@@ -162,13 +162,15 @@ export class RyuPose {
       this.side.crossVectors(this.tangent, this.normal).normalize().negate();
       return;
     }
-    // Keep a camera-facing depth axis along the entire route. Projecting world
-    // up independently at each joint flips the roll as a bend crosses vertical.
-    // This screen-plane frame follows turns without corkscrewing the skin.
-    this.side.set(0, 0, -1).addScaledVector(this.tangent, this.tangent.z);
-    if (this.side.lengthSq() < 0.000001) this.side.set(0, -1, 0).addScaledVector(this.tangent, this.tangent.y);
-    this.side.normalize();
-    this.normal.crossVectors(this.tangent, this.side).normalize();
+    // Bank through depth while changing direction, keeping the back above
+    // the belly on both horizontal legs. A fixed camera-facing frame inverted
+    // returning flight; projected world-up snapped near vertical tangents.
+    const headingLength = Math.hypot(this.tangent.x, this.tangent.y);
+    const hx = headingLength > 0.0001 ? this.tangent.x / headingLength : 1;
+    const hy = headingLength > 0.0001 ? this.tangent.y / headingLength : 0;
+    this.normal.set(-hy * hx, hx * hx, Math.abs(hy));
+    this.normal.addScaledVector(this.tangent, -this.normal.dot(this.tangent)).normalize();
+    this.side.crossVectors(this.normal, this.tangent).normalize();
   }
 
   mouth() { return { position: this.mouthPoint, direction: this.mouthDirection }; }
