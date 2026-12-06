@@ -5,7 +5,7 @@ import { Path, ctrlLength } from './path';
 import { Breath } from './breath';
 import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
-import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry } from './aboutFlight';
+import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry, aboutCommitteeLane, aboutScrollStops } from './aboutFlight';
 
 /**
  * The home page dragon. One fixed canvas behind the content.
@@ -78,6 +78,16 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         // A single flowing lane on phones leaves room for the rig's head and limbs.
         // Chasing each alternating medallion folded the larger body into itself.
         if (vw <= 760 && el.closest('.sch-path')) a.x = vw * 0.82;
+        if (variant === 'about' && (el.hasAttribute('data-dragon-committee') || el.hasAttribute('data-dragon-footer'))) {
+          const section = el.closest('section')!.getBoundingClientRect();
+          const wrap = el.closest('section')!.querySelector('.wrap')!.getBoundingClientRect();
+          a.x = aboutCommitteeLane(vw, W, wrap.left);
+          a.y = section.top + sy + section.height * Number(el.dataset.dragonCommittee ?? 1);
+          if (el.hasAttribute('data-dragon-footer')) {
+            const footer = document.querySelector('.sp-footer')!.getBoundingClientRect();
+            a.y = footer.top + sy + footer.height * 0.4;
+          }
+        }
         if (i === 0) {
           if (variant === 'about') {
             ctrl.push(...aboutLeadIn(a, L, vh, W, el.hasAttribute('data-dragon-hero')));
@@ -85,7 +95,9 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         }
         if (i > 0) {
           const p = ctrl[ctrl.length - 1];
-          if (variant === 'about' && el.hasAttribute('data-dragon-gutter')) {
+          if (variant === 'about' && (el.hasAttribute('data-dragon-committee') || el.hasAttribute('data-dragon-footer'))) {
+            ctrl.push({ x: a.x, y: (p.y + a.y) / 2 });
+          } else if (variant === 'about' && el.hasAttribute('data-dragon-gutter')) {
             ctrl.push({ x: a.x + W * 0.25, y: p.y + W * 2 }, { x: a.x + W * 0.15, y: a.y - W * 2 });
           } else if (variant === 'about' && el.closest('.sch-path') && els[i - 1].hasAttribute('data-dragon-gutter')) {
             const title = el.closest('section')?.querySelector('.sec-head')?.getBoundingClientRect();
@@ -124,6 +136,9 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         const docY = ctrl[ai].y;
         trig.push(i === 0 ? 0 : Math.max(docY - vh * 0.58, trig[i - 1] + 70));
       });
+      if (variant === 'about' && els.at(-1)?.hasAttribute('data-dragon-footer')) {
+        trig = aboutScrollStops(trig, Math.max(0, document.documentElement.scrollHeight - vh));
+      }
       if (Number.isNaN(s)) s = target();
       else if (Number.isFinite(previousTarget)) s = target() + (s - previousTarget) * (L / previousLength);
     };

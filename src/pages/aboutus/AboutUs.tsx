@@ -44,7 +44,9 @@ export default function AboutUs() {
           <SchoolsPath anchorFrom={1} />
         </div>
       </section>
-      <section className="sp-section">
+      <section className="sp-section about-committee">
+        {[0.25, 0.55, 0.88].map((progress, i) => <span key={progress} className="h-anchor" data-dragon={6 + i} data-dragon-committee={progress} aria-hidden="true" />)}
+        <span className="h-anchor" data-dragon="9" data-dragon-footer aria-hidden="true" />
         <div className="wrap">
           <div className="sec-head center">
             <span className="eyebrow both">Organising committee</span>

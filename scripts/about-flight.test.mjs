@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as THREE from 'three';
-import {aboutBodyWidth,aboutLeadIn,aboutSchoolEntry} from '../src/dragon/aboutFlight.ts';
+import {aboutBodyWidth,aboutLeadIn,aboutSchoolEntry,aboutCommitteeLane,aboutScrollStops} from '../src/dragon/aboutFlight.ts';
 import {Path,ctrlLength} from '../src/dragon/path.ts';
 import {RyuPose,RYU} from '../src/dragon/rigPose.ts';
 import {loadGeometry} from './crimson-test-loader.mjs';
@@ -32,5 +32,19 @@ for(const viewport of [390,768,1024,1280,1820]){
  for(let step=1;step<=12;step++)furthest=Math.max(furthest,sample(start+(end-start)*step/12).distanceTo(first));
  assert(furthest>width*5,'Scrolling must visibly move the dragon, not leave it in a portrait pose');
  assert(sample(start).distanceTo(first)<1,'Reverse scrolling must return to the earlier pose');
+ const lane=aboutCommitteeLane(viewport,width,viewport*.04);
+ assert(lane>=0&&lane<viewport*.3,'The committee flight must use its reserved left lane');
+ const continuation=new Path([{x:viewport*.15,y:1900},{x:lane,y:2200},{x:lane,y:2600},{x:lane,y:3100},{x:lane,y:3650}]);
+ const stops=aboutScrollStops([0,1750,2200,2750,3400],3000);
+ assert.equal(stops.at(-1),3000,'The footer waypoint must be reached at the actual bottom of the page');
+ assert(stops.every((stop,i)=>!i||stop>stops[i-1]),'Later committee waypoints must keep moving forward');
+ const lateHeads=[];
+ for(const u of [.55,.75,1]){
+  const distance=continuation.length*u,points=continuation.spine(distance-length,distance,width*.2).map(p=>({...p,z:0}));
+  pose.update(points,width,0,true);
+  lateHeads.push(new THREE.Vector3().setFromMatrixPosition(head.matrixWorld));
+ }
+ assert(lateHeads[2].distanceTo(lateHeads[0])>height*.6,'The real skull must keep travelling through the committee to the footer');
+ assert(Math.abs(lateHeads[2].y+3650)<1,'The final skull pose must reach the footer waypoint');
 }
-console.log('Larger About silhouette, right-side entrance and reversible skull motion verified at five viewport widths.');
+console.log('Full-size About flight, reversible scroll and committee-to-footer travel verified at five viewport widths.');

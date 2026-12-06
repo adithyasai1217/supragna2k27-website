@@ -2,6 +2,16 @@ import type { Pt } from './draw';
 
 export const aboutBodyWidth = (viewport: number) => Math.max(66, Math.min(144, viewport * 0.105));
 
+export const aboutCommitteeLane = (viewport: number, width: number, contentLeft: number) => viewport > 900 ? contentLeft + width : width * 0.55;
+
+/** Keep the last waypoint reachable at the real scroll limit, even with a short footer. */
+export function aboutScrollStops(stops: number[], maxScroll: number): number[] {
+  const last = stops.length - 1;
+  if (last < 1) return stops;
+  const gap = Math.min(70, maxScroll / last);
+  return stops.map((stop, i) => i === last ? maxScroll : Math.min(stop, maxScroll - (last - i) * gap));
+}
+
 export function aboutLeadIn(anchor: Pt, length: number, height: number, width: number, horizontal = false): Pt[] {
   if (!horizontal) return [
     { x: anchor.x + width * 4, y: anchor.y - length - height * 0.6 },

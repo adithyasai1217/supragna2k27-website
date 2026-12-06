@@ -61,6 +61,8 @@ The archived straight rig is also supported by the adapter.
 About uses `AboutDragon.tsx` with a responsive 66–144px body width, matching the Home flight scale.
 Desktop flight enters beside the title, descends in a reserved right-hand lane,
 then passes around the schools heading and flies right-to-left behind the medallions.
+It continues down a reserved left lane through the committee to a footer waypoint
+whose scroll trigger matches the actual bottom of the document.
 Reversing scroll reverses its progress. On narrow screens the route starts at
 the schools, with its trailing entrance outside the heading to keep the copy clear.
 About disables fire bursts over its text. Transition tail waves complete a cycle
