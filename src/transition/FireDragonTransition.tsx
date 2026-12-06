@@ -40,19 +40,29 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
 
   useEffect(() => {
     const fc = fireCv.current!, dc = dragonCv.current!;
-    const vw = dc.clientWidth, vh = dc.clientHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.5 : 2);
-    fc.width = Math.round(vw * 0.5); fc.height = Math.round(vh * 0.5); // fire is soft; half resolution keeps it fast
-    dc.width = Math.round(vw * dpr); dc.height = Math.round(vh * dpr);
-    const fire = createFire(fc);
-    if (!fire) root.current?.classList.add('no-gl');
     const ctx = dc.getContext('2d')!;
     const d3 = Dragon3D.for(glCv.current!);
-    d3.resize(vw, vh, Math.min(dpr, 1.5));
-    const W = Math.max(66, Math.min(144, vw * 0.095));
-    const body = d3.lengthFor(W);
-    const { path, start, end } = transitionFlight(vw, vh, body, W * 3);
-    const breath = new Breath();
+    let vw = 0, vh = 0, dpr = 1, W = 66, body = 0;
+    let flight: ReturnType<typeof transitionFlight> | null = null;
+    let breath = new Breath();
+    const resize = () => {
+      const width = dc.clientWidth, height = dc.clientHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, width < 700 ? 1.5 : 2);
+      if (width <= 0 || height <= 0 || (width === vw && height === vh && ratio === dpr)) return;
+      vw = width; vh = height; dpr = ratio;
+      fc.width = Math.max(1, Math.round(vw * 0.5)); fc.height = Math.max(1, Math.round(vh * 0.5));
+      dc.width = Math.round(vw * dpr); dc.height = Math.round(vh * dpr);
+      d3.resize(vw, vh, Math.min(dpr, 1.5));
+      W = Math.max(66, Math.min(144, vw * 0.095));
+      body = d3.lengthFor(W);
+      flight = transitionFlight(vw, vh, body, W * 3);
+      breath = new Breath();
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(dc);
+    const fire = createFire(fc);
+    if (!fire) root.current?.classList.add('no-gl');
     const t0 = performance.now();
     let last = t0, raf = 0;
 
@@ -65,7 +75,8 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
       let wipe = -1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
-      if (st.phase === 'opening') {
+      if (st.phase === 'opening' && flight) {
+        const { path, start, end } = flight;
         // The tail must reach the off-screen exit before the page can change.
         const head = start + x * (end - start);
         const spine = path.spine(head - body, head, W * 0.22);
@@ -87,7 +98,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); fire?.dispose(); d3.release(); };
+    return () => { cancelAnimationFrame(raf); observer.disconnect(); fire?.dispose(); d3.release(); };
   }, []);
 
   return (

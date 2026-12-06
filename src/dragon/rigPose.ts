@@ -3,6 +3,23 @@ import * as THREE from 'three';
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
 export type RigPoint = { x: number; y: number; z: number };
 
+/** Layout and route updates can briefly supply an empty or collapsed spine. */
+export function usableSpine(points: readonly RigPoint[], width?: number) {
+  if (points.length < 2 || (width !== undefined && (!Number.isFinite(width) || width <= 0))) return false;
+  let hasLength = false;
+  for (let i = 0; i < points.length; i++) {
+    const point = points[i];
+    if (!Number.isFinite(point.x) || !Number.isFinite(point.y) || !Number.isFinite(point.z)) return false;
+    if (i > 0) {
+      const previous = points[i - 1];
+      const distance = Math.hypot(point.x - previous.x, point.y - previous.y, point.z - previous.z);
+      if (!Number.isFinite(distance)) return false;
+      hasLength ||= distance > 0.0001;
+    }
+  }
+  return hasLength;
+}
+
 /** Drives a real Blender armature. Detail bones keep their authored flight cycle. */
 export class RyuPose {
   private mixer: THREE.AnimationMixer;
@@ -70,6 +87,7 @@ export class RyuPose {
   }
 
   update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false) {
+    if (!usableSpine(points, width)) return;
     const displaySize = this.native ? RYU.crimsonSize : 1;
     this.scale = width * displaySize / (this.native ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;

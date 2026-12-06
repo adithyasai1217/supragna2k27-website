@@ -3,7 +3,7 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { RYU, RyuPose, type RigPoint } from './rigPose';
+import { RYU, RyuPose, usableSpine, type RigPoint } from './rigPose';
 import type { Mouth } from './draw';
 
 export type P3 = RigPoint;
@@ -68,6 +68,8 @@ export class Dragon3D {
   lengthFor(width: number) { return width * (RYU.neck - RYU.tail) / RYU.width * RYU.lengthScale; }
   jawOpen() { return this.pose?.jawOpen(this.reduced) ?? 0.18; }
   resize(width: number, height: number, dpr: number) {
+    if (![width, height].every(value => Number.isFinite(value) && value > 0)) return;
+    if (!Number.isFinite(dpr) || dpr <= 0) dpr = 1;
     this.vw = width; this.vh = height;
     this.renderer.setPixelRatio(dpr); this.renderer.setSize(width, height, false);
     const distance = height / 2 / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
@@ -77,6 +79,11 @@ export class Dragon3D {
     this.camera.lookAt(width / 2, -height / 2, 0); this.camera.updateProjectionMatrix();
   }
   setSpine(points: P3[], bodyWidth?: number) {
+    if (!usableSpine(points, bodyWidth)) {
+      this.visible = false;
+      this.points = [];
+      return;
+    }
     this.visible = points.length > 1;
     this.points = points;
     this.flight = bodyWidth === undefined;

@@ -31,3 +31,10 @@ try{
  RYU.crimsonSize=displaySize;pose.update(path,width,0,true);const smaller=sample();
  full.forEach((point,i)=>assert(point.sub(anchor).multiplyScalar(displaySize).add(anchor).distanceTo(smaller[i])<.1,'Resize must preserve the head/body/tail proportions along curved routes'));
 }finally{RYU.crimsonSize=displaySize;}
+pose.update(paths[0],width,0,true);const stable=head.matrixWorld.clone();
+for(const [points,w] of [[[],width],[[{x:0,y:0,z:0}],width],[[{x:1,y:1,z:0},{x:1,y:1,z:0}],width],[[{x:0,y:0,z:0},{x:NaN,y:1,z:0}],width],[paths[0],0],[paths[0],Infinity]]){
+ pose.update(points,w,0,true);
+ assert(head.matrixWorld.equals(stable),'Incomplete, non-finite or collapsed paths must not corrupt the last valid pose');
+}
+pose.update([{x:0,y:0,z:0},{x:900,y:100,z:0}],width,0,true);
+assert(new THREE.Vector3().setFromMatrixPosition(head.matrixWorld).distanceTo(new THREE.Vector3(900,-100,0))<1,'The next valid path must recover normally');
