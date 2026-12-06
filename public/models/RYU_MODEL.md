@@ -58,10 +58,13 @@ the smaller muzzle. Transition motion uses a faster head-to-tail wave with a
 nonzero tail envelope and delayed plume-joint flexion; the head stays anchored.
 The archived straight rig is also supported by the adapter.
 
-About uses `AboutDragon.tsx` with the smaller `DragonTrail` About variant.
-Scroll moves the head through the introduction gutter, around the schools
-heading and behind the medallions; reversing scroll reverses its progress.
-On narrow screens the route starts at the schools to leave the introduction clear.
+About uses `AboutDragon.tsx` with a responsive 42–92px body width.
+Desktop flight enters beside the title, descends in a reserved right-hand lane,
+then passes around the schools heading and flies right-to-left behind the medallions.
+Reversing scroll reverses its progress. On narrow screens the route starts at
+the schools, with its trailing entrance outside the heading to keep the copy clear.
+About disables fire bursts over its text. Transition tail waves complete a cycle
+in 0.95 seconds with stronger trailing displacement and delayed plume flexion.
 Home and page-transition routes stay separate.
 
 Rebuild with Blender 5.3 and meshoptimizer's gltfpack:

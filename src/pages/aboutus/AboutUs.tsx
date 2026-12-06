@@ -9,7 +9,7 @@ import '../inner.css';
 export default function AboutUs() {
   const go = useGo();
   return (
-    <PageShell kanji="志" eyebrow="About the festival" title={<>Talent, creativity <span className="gold">&amp; innovation</span></>}
+    <PageShell className="about-page" kanji="志" eyebrow="About the festival" title={<>Talent, creativity <span className="gold">&amp; innovation</span></>}
       lede={`SUPRAGNA 2K27 is the central-level festival of ${FEST.institution}, ${FEST.institutionNote}. It runs on ${FEST.dates}.`}>
       <PageMetadata>
         <title>About | SUPRAGNA 2K27</title>
@@ -17,6 +17,7 @@ export default function AboutUs() {
       </PageMetadata>
       <AboutDragon />
       <section className="sp-section">
+        <span className="h-anchor about-intro-flight" data-dragon="-1" data-dragon-hero aria-hidden="true" />
         <span className="h-anchor about-intro-flight" data-dragon="0" data-dragon-gutter aria-hidden="true" />
         <div className="wrap in-split about-flight-copy">
           <div className="sec-head">

@@ -43,8 +43,11 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       const els = [...document.querySelectorAll<HTMLElement>('[data-dragon]')]
         // Phones have no inter-column gutter: begin at the school medallions
         // rather than drawing the long body across the introductory paragraphs.
-        .filter(el => !(variant === 'about' && vw <= 900 && el.hasAttribute('data-dragon-gutter')))
-        .sort((a, b) => Number(a.dataset.dragon) - Number(b.dataset.dragon));
+        .filter(el => !(variant === 'about' && vw <= 900 && (el.hasAttribute('data-dragon-gutter') || el.hasAttribute('data-dragon-hero'))))
+        .sort((a, b) => {
+          const order = Number(a.dataset.dragon) - Number(b.dataset.dragon);
+          return variant === 'about' && vw > 900 && a.closest('.sch-path') && b.closest('.sch-path') ? -order : order;
+        });
       if (!els.length) { path = null; return; }
       const ctrl: Pt[] = [];
       const anchorIdx: number[] = [];
@@ -61,26 +64,32 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       els.forEach((el, i) => {
         const r = el.getBoundingClientRect();
         const a = { x: r.left + r.width / 2, y: r.top + r.height / 2 + sy };
-        if (variant === 'about' && el.hasAttribute('data-dragon-gutter')) {
-          const split = el.closest('section')?.querySelector('.about-flight-copy');
-          if (split && vw > 900) {
-            const left = split.children[0].getBoundingClientRect(), right = split.children[1].getBoundingClientRect();
-            a.x = (left.right + right.left) / 2;
-          } else a.x = vw * 0.88;
+        if (variant === 'about' && (el.hasAttribute('data-dragon-gutter') || el.hasAttribute('data-dragon-hero'))) {
+          const split = el.closest('section')!.querySelector('.about-flight-copy')!.getBoundingClientRect();
+          a.x = Math.min(vw - W * 1.6, split.right - W * 1.5);
+          if (el.hasAttribute('data-dragon-hero')) {
+            const hero = document.querySelector('.page-band')!.getBoundingClientRect();
+            a.y = hero.top + sy + hero.height * 0.6;
+          } else {
+            const section = el.closest('section')!.getBoundingClientRect();
+            a.y = section.top + sy + section.height * 0.62;
+          }
         }
         // A single flowing lane on phones leaves room for the rig's head and limbs.
         // Chasing each alternating medallion folded the larger body into itself.
         if (vw <= 760 && el.closest('.sch-path')) a.x = vw * 0.82;
         if (i === 0) {
           if (variant === 'about') {
-            ctrl.push(...aboutLeadIn(a, L, vh, W));
+            ctrl.push(...aboutLeadIn(a, L, vh, W, el.hasAttribute('data-dragon-hero')));
           } else ctrl.push(...dragonLeadIn(vw, vh, W, a));
         }
         if (i > 0) {
           const p = ctrl[ctrl.length - 1];
-          if (variant === 'about' && i === 1 && els[0].hasAttribute('data-dragon-gutter')) {
+          if (variant === 'about' && el.hasAttribute('data-dragon-gutter')) {
+            ctrl.push({ x: a.x + W * 0.25, y: p.y + W * 2 }, { x: a.x + W * 0.15, y: a.y - W * 2 });
+          } else if (variant === 'about' && el.closest('.sch-path') && els[i - 1].hasAttribute('data-dragon-gutter')) {
             const title = el.closest('section')?.querySelector('.sec-head')?.getBoundingClientRect();
-            ctrl.push(...aboutSchoolEntry(p, a, title ? title.top + sy : a.y - vh * 0.4, W));
+            ctrl.push(...aboutSchoolEntry(p, a, title ? title.top + sy : a.y - vh * 0.4, W, vw));
           } else if (i === 1 && els[0].classList.contains('h-dragon-rest')) {
             ctrl.push(...heroDeparture(vh, W, p, a));
           } else if (Math.abs(a.y - p.y) > 220) {
@@ -104,7 +113,9 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         }
       });
       const lastA = ctrl[ctrl.length - 1];
-      ctrl.push({ x: clampX(lastA.x + vw * 0.2), y: lastA.y + vh * 0.6 }, { x: lastA.x - vw * 0.1, y: lastA.y + vh * 1.4 });
+      if (variant === 'about' && vw > 900) {
+        ctrl.push({ x: -W * 4, y: lastA.y + W }, { x: -W * 5, y: lastA.y + vh * 1.4 });
+      } else ctrl.push({ x: clampX(lastA.x + vw * 0.2), y: lastA.y + vh * 0.6 }, { x: lastA.x - vw * 0.1, y: lastA.y + vh * 1.4 });
       }
       path = new Path(ctrl, PER);
       sAt = anchorIdx.map(i => ctrlLength(path!, i, PER));
@@ -160,7 +171,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         else d3.visible = false;
         d3.render();
         const mouth = d3.mouth(W);
-        breath.update(dt, t, mouth, W, reduce ? 'off' : 'cycle', d3.jawOpen());
+        breath.update(dt, t, mouth, W, reduce || variant === 'about' ? 'off' : 'cycle', d3.jawOpen());
         breath.draw(ctx, mouth, W);
       }
       if (!reduce) raf = requestAnimationFrame(frame);

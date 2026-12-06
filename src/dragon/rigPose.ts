@@ -102,7 +102,7 @@ export class RyuPose {
     if (this.native && flight && !reduced) {
       for (let i = 0; i < this.tailPlumes.length; i++) {
         const { bone, axis } = this.tailPlumes[i];
-        this.plumeRotation.setFromAxisAngle(axis, (i === 0 ? 0.10 : 0.16) * Math.sin(this.time * Math.PI * 2 / 1.35 - i * 0.8));
+        this.plumeRotation.setFromAxisAngle(axis, (i === 0 ? 0.20 : 0.30) * Math.sin(this.time * Math.PI * 2 / 0.95 - i * 0.9));
         bone.quaternion.multiply(this.plumeRotation);
       }
     }
@@ -123,10 +123,10 @@ export class RyuPose {
         const point = this.curve.getPointAt(u);
         const tangent = this.curve.getTangentAt(u).normalize();
         const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
-        const envelope = flight ? Math.sin(Math.PI * u) ** 1.4 * 0.45 + (1 - u) ** 2 * 0.8 : Math.sin(Math.PI * u) ** 1.4 * 0.42;
+        const envelope = flight ? Math.sin(Math.PI * u) ** 1.4 * 0.36 + (1 - u) ** 3 * 1.25 : Math.sin(Math.PI * u) ** 1.4 * 0.42;
         // During the short crossing, propagate motion from neck to tail and
         // keep the trailing endpoint alive instead of pinning its wave to zero.
-        const phase = flight ? u * Math.PI * 2.2 + this.time * Math.PI * 2 / 1.35 : u * Math.PI * 2.5 - this.time * Math.PI * 2 / 3.2;
+        const phase = flight ? u * Math.PI * 2.2 + this.time * Math.PI * 2 / 0.95 : u * Math.PI * 2.5 - this.time * Math.PI * 2 / 3.2;
         return point.clone().addScaledVector(lateral, Math.sin(phase) * width * envelope)
           .add(new THREE.Vector3(0, 0, Math.cos(phase) * width * 0.06 * envelope));
       });

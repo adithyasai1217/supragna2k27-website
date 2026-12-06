@@ -72,7 +72,7 @@ for(let frame=0;frame<12;frame++){
  tailTip.mesh.skeleton.update();plumeTips.push(tailTip.mesh.getVertexPosition(tailTip.index,new THREE.Vector3()).applyMatrix4(tailTip.mesh.matrixWorld).applyMatrix4(tail.matrixWorld.clone().invert()));
  const q=new THREE.Quaternion();head.matrixWorld.decompose(new THREE.Vector3(),q,new THREE.Vector3());headRotations.push(q);
 }
-assert(Math.max(...tailPositions.map(p=>p.distanceTo(tailPositions[0])))>width*.3,'The transition tail must swim relative to the stationary head');
+assert(Math.max(...tailPositions.map(p=>p.distanceTo(tailPositions[0])))>width*.65,'The transition tail must visibly swim during the short crossing, relative to the stationary head');
 assert(Math.max(...headRotations.map(q=>q.angleTo(headRotations[0])))<.18,'Tail articulation must not spin the whole skull');
 
 assert(Math.max(...plumeTips.map(p=>p.distanceTo(plumeTips[0])))>.005,'The actual plume surface must flex relative to its tail root');

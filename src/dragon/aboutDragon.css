@@ -1,4 +1,5 @@
 .about-intro-flight { top: 90%; left: 46%; }
 @media (min-width: 901px) {
-  .in-split.about-flight-copy { grid-template-columns: 0.85fr 1fr; gap: clamp(120px, 13vw, 200px); }
+  .about-page .page-band h1, .about-page .page-band .lede { max-width: calc(100% - clamp(220px, 23vw, 330px)); }
+  .in-split.about-flight-copy { grid-template-columns: 0.85fr 1.2fr; gap: clamp(32px, 4vw, 64px); padding-right: clamp(180px, 20vw, 280px); box-sizing: border-box; }
 }

@@ -10,11 +10,14 @@ const gltf=await loadGeometry(await readFile('public/models/crimson-flight.glb')
 const pose=new RyuPose(gltf.scene,gltf.animations),head=gltf.scene.getObjectByName('Head');
 for(const viewport of [390,768,1024,1280,1820]){
  const width=aboutBodyWidth(viewport),height=850,length=width*(RYU.neck-RYU.tail)/RYU.width*RYU.lengthScale;
+ assert(width>=42&&width<=92,'About must have a readable dragon silhouette without the Home scale');
  const intro={x:viewport*.46,y:1100},school={x:viewport*.12,y:1800};
  const lead=aboutLeadIn(intro,length,height,width);
- assert(lead.every(p=>Math.abs(p.x-intro.x)<=width*.25+1e-6),'The introduction must use the copy gutter, not the hero sweep');
- const entry=aboutSchoolEntry(intro,school,1500,width);
- assert(entry[1].x<0&&entry[2].x<0,'The school entry must pass outside the heading');
+ assert(lead.slice(0,2).every(p=>p.x===intro.x+width*4),'The phone entrance must trail outside the school heading');
+ const heroLead=aboutLeadIn(intro,length,height,width,true);
+ assert(heroLead.every(p=>p.x>intro.x),'The desktop entrance must trail to the right of the copy');
+ const entry=aboutSchoolEntry(intro,school,1500,width,viewport);
+ assert(entry[0].x>viewport&&entry[1].x>viewport,'The school entry must pass outside the heading on the right');
  assert(entry[2].y>=entry[1].y,'The entry must not double back vertically');
  const path=new Path([...lead,intro,...entry,school,{x:viewport*.35,y:1900},{x:viewport*.6,y:1920},{x:viewport*.88,y:1780},{x:viewport+300,y:1900}]);
  const start=ctrlLength(path,3),end=path.length-width*2;
@@ -30,4 +33,4 @@ for(const viewport of [390,768,1024,1280,1820]){
  assert(furthest>width*5,'Scrolling must visibly move the dragon, not leave it in a portrait pose');
  assert(sample(start).distanceTo(first)<1,'Reverse scrolling must return to the earlier pose');
 }
-console.log('About scroll travel, gutter entry and reversible skull motion verified at five viewport widths.');
+console.log('Larger About silhouette, right-side entrance and reversible skull motion verified at five viewport widths.');
