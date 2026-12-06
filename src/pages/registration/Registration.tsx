@@ -1,5 +1,5 @@
 import PageMetadata from '../../site/PageMetadata';
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiPhone } from 'react-icons/fi';
 import PageShell from '../../site/PageShell';
@@ -35,6 +35,8 @@ export default function Registration() {
   const [copied, setCopied] = useState(false);
   const [dl, setDl] = useState<'idle' | 'busy' | 'failed'>('idle');
   const [referenceError, setReferenceError] = useState('');
+  const summary = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (done) summary.current?.focus(); }, [done]);
 
   const fee = FEES.find(x => x.id === pass)!;
   const valid = pass === '1-day' ? day || 'One day' : '19 & 20 February 2027';
@@ -79,7 +81,7 @@ export default function Registration() {
     <div className="wrap rg-grid">
       <div className="rg-main">
         {done ? (
-          <div className="frame rg-done" role="status">
+          <div ref={summary} className="frame rg-done" role="status" tabIndex={-1} style={{ scrollMarginTop: 'calc(var(--nav-h) + 20px)' }}>
             <span className="tag">Payment summary ready</span>
             <p className="fineprint">Payment not verified · organiser confirmation required for entry.</p>
             <h2 className="rg-reference">{done}</h2>
@@ -111,12 +113,12 @@ export default function Registration() {
               {pass === '1-day' && (
                 <div className="rg-field">
                   <label htmlFor="rg-day">Which day?</label>
-                  <select id="rg-day" value={day} onChange={e => setDay(e.target.value)} aria-invalid={!!err.day}>
+                  <select id="rg-day" value={day} onChange={e => setDay(e.target.value)} aria-invalid={!!err.day} aria-describedby={err.day ? 'rg-day-e' : undefined}>
                     <option value="">Choose a day</option>
                     <option value="Day 1 · 19 February">Day 1 · 19 February</option>
                     <option value="Day 2 · 20 February">Day 2 · 20 February</option>
                   </select>
-                  {err.day && <p className="rg-err">{err.day}</p>}
+                  {err.day && <p id="rg-day-e" className="rg-err">{err.day}</p>}
                 </div>
               )}
             </fieldset>

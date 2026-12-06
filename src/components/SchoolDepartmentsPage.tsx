@@ -4,7 +4,7 @@ import type { CompetitionEvent, DepartmentItem } from '../data/engineeringDepart
 import type { SchoolId, SchoolPageConfig } from '../data/schoolsData';
 import { SCHOOLS } from '../data/festival';
 import PageShell from '../site/PageShell';
-import { useGo } from '../site/nav';
+import { useGo, siteHref } from '../site/nav';
 import './school.css';
 
 export interface SchoolPageProps {
@@ -89,12 +89,12 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
             <span className="eyebrow">Other schools</span>
             <div>
               {SCHOOLS.map(s => (
-                <a key={s.id} href={s.route} onClick={go(s.route)} aria-current={s.id === config.id ? 'page' : undefined}>
+                <a key={s.id} href={siteHref(s.route)} onClick={go(s.route)} aria-current={s.id === config.id ? 'page' : undefined}>
                   <span className="kanji" aria-hidden="true">{s.kanji}</span>{s.name}
                 </a>
               ))}
             </div>
-            <a className="btn" href="/register" onClick={e => { if (onOpenRegister) { e.preventDefault(); onOpenRegister(); } }}>Register for {config.shortName}</a>
+            <a className="btn" href={siteHref(`/register?school=${config.id}`)} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; if (onOpenRegister) { e.preventDefault(); onOpenRegister(); } }}>Register for {config.shortName}</a>
           </nav>
         </div>
       </section>

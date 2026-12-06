@@ -1,5 +1,8 @@
 import { useContext, type MouseEvent } from 'react';
 import { navContext } from '../navigationContext';
+import { routeHref } from './routeHref';
+
+export const siteHref = (href: string) => routeHref(href, import.meta.env.BASE_URL);
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home', kanji: '家' },
@@ -16,7 +19,7 @@ export const NAV_LINKS = [
 export function useGo() {
   const { goToPage } = useContext(navContext);
   return (href: string) => (e: MouseEvent) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     goToPage?.(href);
   };

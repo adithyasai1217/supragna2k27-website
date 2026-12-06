@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import bgMusic from '/sounds/bg-music2.mp3';
 import DragonTrail from '../dragon/DragonTrail';
 import SiteNav from '../site/SiteNav';
-import { useGo } from '../site/nav';
+import { useGo, siteHref } from '../site/nav';
 import SiteFooter from '../site/SiteFooter';
 import { Countdown, SakuraBranch } from '../site/Ornaments';
 import { CentralEventsGrid, Committee, SchoolsPath } from '../site/Sections';
@@ -64,8 +64,8 @@ export default function Home() {
             </div>
             <Countdown to={FEST.startsAt} />
             <div className="h-actions">
-              <a className="btn" href="/register" onClick={go('/register')}>Register now <span className="arrow" aria-hidden="true">→</span></a>
-              <a className="btn ghost" href="/events" onClick={go('/events')}>See all events</a>
+              <a className="btn" href={siteHref('/register')} onClick={go('/register')}>Register now <span className="arrow" aria-hidden="true">→</span></a>
+              <a className="btn ghost" href={siteHref('/events')} onClick={go('/events')}>See all events</a>
             </div>
           </div>
           <span className="h-scroll fineprint" aria-hidden="true">Scroll · follow the dragon</span>
@@ -131,7 +131,7 @@ export default function Home() {
                 <div key={f.id} className="frame fee">
                   <span className="fineprint">For {f.label.toLowerCase()}</span>
                   <p className="fee-price"><small>Rs.</small>{f.price}<small>/-</small></p>
-                  <a className="btn" href={`/register?pass=${f.id}`} onClick={go(`/register?pass=${f.id}`)}>Get the {f.label.toLowerCase()} pass</a>
+                  <a className="btn" href={siteHref(`/register?pass=${f.id}`)} onClick={go(`/register?pass=${f.id}`)}>Get the {f.label.toLowerCase()} pass</a>
                 </div>
               ))}
             </div>

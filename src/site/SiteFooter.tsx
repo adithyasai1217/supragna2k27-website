@@ -1,6 +1,6 @@
 import { FaFacebookF, FaInstagram, FaXTwitter } from 'react-icons/fa6';
 import { FEST, SOCIALS } from '../data/festival';
-import { NAV_LINKS, useGo } from './nav';
+import { NAV_LINKS, useGo, siteHref } from './nav';
 
 export function SocialIcon({ id }: { id: string }) {
   if (id === 'instagram') return <FaInstagram aria-hidden="true" />;
@@ -28,7 +28,7 @@ export default function SiteFooter() {
         </div>
         <hr className="rule" style={{ margin: '32px 0 20px' }} />
         <nav className="sf-links" aria-label="Footer">
-          {NAV_LINKS.map(l => <a key={l.href} href={l.href} onClick={go(l.href)}>{l.label}</a>)}
+          {NAV_LINKS.map(l => <a key={l.href} href={siteHref(l.href)} onClick={go(l.href)}>{l.label}</a>)}
         </nav>
       </div>
     </footer>

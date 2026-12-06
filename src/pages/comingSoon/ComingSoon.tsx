@@ -1,6 +1,6 @@
 import PageMetadata from '../../site/PageMetadata';
 import PageShell from '../../site/PageShell';
-import { useGo } from '../../site/nav';
+import { useGo, siteHref } from '../../site/nav';
 
 export default function ComingSoon() {
   const go = useGo();
@@ -10,8 +10,8 @@ export default function ComingSoon() {
       <PageMetadata><title>Not found | SUPRAGNA 2K27</title><meta name="robots" content="noindex" /></PageMetadata>
       <section className="sp-section" style={{ paddingTop: 0 }}>
         <div className="wrap h-actions">
-          <a className="btn" href="/" onClick={go('/')}>Back to home</a>
-          <a className="btn ghost" href="/events" onClick={go('/events')}>See all events</a>
+          <a className="btn" href={siteHref('/')} onClick={go('/')}>Back to home</a>
+          <a className="btn ghost" href={siteHref('/events')} onClick={go('/events')}>See all events</a>
         </div>
       </section>
     </PageShell>

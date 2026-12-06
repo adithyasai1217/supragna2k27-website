@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { CENTRAL_EVENTS, COMMITTEE, SCHOOLS } from '../data/festival';
-import { useGo } from './nav';
+import { useGo, siteHref } from './nav';
 import '../home/home.css';
 
 export function CentralEventsGrid() {
@@ -11,7 +11,7 @@ export function CentralEventsGrid() {
         const href = `/register?school=central&event=${e.id}`;
         return (
           <li key={e.id} className={i === 4 ? 'ce-wide' : undefined}>
-            <a className="frame ce-card" href={href} onClick={go(href)}>
+            <a className="frame ce-card" href={siteHref(href)} onClick={go(href)}>
               <span className="kanji ce-kanji" aria-hidden="true">{e.kanji}</span>
               <span className="ce-num">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="h-md">{e.name}</h3>
@@ -32,7 +32,7 @@ export function SchoolsPath({ anchorFrom }: { anchorFrom: number }) {
     <ol className="sch-path">
       {SCHOOLS.map((s, i) => (
         <li key={s.id} style={{ '--i': i } as CSSProperties}>
-          <a className="medallion" href={s.route} onClick={go(s.route)} data-dragon={anchorFrom + i}>
+          <a className="medallion" href={siteHref(s.route)} onClick={go(s.route)} data-dragon={anchorFrom + i}>
             <span className="kanji" aria-hidden="true">{s.kanji}</span>
             <small>School of</small>
             <b>{s.name}</b>

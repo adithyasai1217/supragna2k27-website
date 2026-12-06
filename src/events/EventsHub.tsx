@@ -2,7 +2,7 @@ import PageMetadata from '../site/PageMetadata';
 import PageShell from '../site/PageShell';
 import DragonTrail from '../dragon/DragonTrail';
 import { CentralEventsGrid } from '../site/Sections';
-import { useGo } from '../site/nav';
+import { useGo, siteHref } from '../site/nav';
 import { SCHOOLS } from '../data/festival';
 import { schoolsConfigMap } from '../data/schoolsData';
 import './events.css';
@@ -42,7 +42,7 @@ export default function EventsHub() {
               const count = cfg.departments.reduce((n, d) => n + d.events.length, 0);
               return (
                 <li key={s.id} className={i % 2 ? 'is-right' : undefined}>
-                  <a className="medallion" href={s.route} onClick={go(s.route)} data-dragon={1 + i} tabIndex={-1} aria-hidden="true">
+                  <a className="medallion" href={siteHref(s.route)} onClick={go(s.route)} data-dragon={1 + i} tabIndex={-1} aria-hidden="true">
                     <span className="kanji">{s.kanji}</span>
                     <small>School of</small>
                     <b>{s.name}</b>
@@ -51,7 +51,7 @@ export default function EventsHub() {
                     <h3 className="h-md">School of {s.name}</h3>
                     <p className="fineprint">{cfg.departments.length} {cfg.departments.length === 1 ? 'department' : 'departments'} · {count} competitions</p>
                     <p className="ev-depts">{cfg.departments.map(d => d.code).join(' · ')}</p>
-                    <a className="btn ghost" href={s.route} onClick={go(s.route)}>Open {s.name} <span className="arrow" aria-hidden="true">→</span></a>
+                    <a className="btn ghost" href={siteHref(s.route)} onClick={go(s.route)}>Open {s.name} <span className="arrow" aria-hidden="true">→</span></a>
                   </div>
                 </li>
               );

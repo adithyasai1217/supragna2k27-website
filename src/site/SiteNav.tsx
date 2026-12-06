@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { useLocation } from 'react-router-dom';
-import { NAV_LINKS, useGo } from './nav';
+import { NAV_LINKS, useGo, siteHref } from './nav';
 import { SOCIALS } from '../data/festival';
 import { SocialIcon } from './SiteFooter';
 import './site.css';
@@ -29,7 +29,16 @@ export default function SiteNav() {
     panel.current!.style.setProperty('--oy', `${r.top + r.height / 2}px`);
     document.documentElement.style.overflow = 'hidden';
     panel.current!.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); }
+      if (e.key !== 'Tab') return;
+      const controls = [btn.current!, ...panel.current!.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+      const index = controls.indexOf(document.activeElement as HTMLElement);
+      if (index < 0 || (!e.shiftKey && index === controls.length - 1) || (e.shiftKey && index === 0)) {
+        e.preventDefault();
+        controls[e.shiftKey ? controls.length - 1 : 0].focus();
+      }
+    };
     window.addEventListener('keydown', esc);
     return () => { document.documentElement.style.overflow = ''; window.removeEventListener('keydown', esc); };
   }, [open]);
@@ -40,17 +49,17 @@ export default function SiteNav() {
     <>
       <header className={`sn ${solid ? 'is-solid' : ''}`}>
         <div className="sn-in">
-          <a href="/" className="sn-crest" onClick={link('/')} aria-label="SUPRAGNA 2K27 home">
+          <a href={siteHref('/')} className="sn-crest" onClick={link('/')} aria-label="SUPRAGNA 2K27 home">
             <span className="sn-word">SUPRAGNA</span>
             <span className="sn-year">2K27</span>
           </a>
           <nav className="sn-links" aria-label="Primary">
             {NAV_LINKS.filter(l => BAR_LINKS.includes(l.href)).map(l => (
-              <a key={l.href} href={l.href} onClick={link(l.href)} aria-current={pathname === l.href ? 'page' : undefined}>{l.label}</a>
+              <a key={l.href} href={siteHref(l.href)} onClick={link(l.href)} aria-current={pathname === l.href ? 'page' : undefined}>{l.label}</a>
             ))}
           </nav>
-          <a href="/register" className="btn sn-reg" onClick={link('/register')}>Register</a>
-          <button ref={btn} className="sn-menu" aria-expanded={open} aria-controls="sn-panel" onClick={() => setOpen(o => !o)}>
+          <a href={siteHref('/register')} className="btn sn-reg" onClick={link('/register')}>Register</a>
+          <button ref={btn} className="sn-menu" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="sn-panel" onClick={() => setOpen(o => !o)}>
             <span className="sn-menu-lines" aria-hidden="true"><i /><i /></span>
             <span className="sn-menu-label">{open ? 'Close' : 'Menu'}</span>
           </button>
@@ -63,7 +72,7 @@ export default function SiteNav() {
           <ol className="sn-list">
             {[...NAV_LINKS, { href: '/register', label: 'Register', kanji: '登' }].map((l, i) => (
               <li key={l.href} style={{ '--i': i } as CSSProperties}>
-                <a href={l.href} onClick={link(l.href)} aria-current={pathname === l.href ? 'page' : undefined}>
+                <a href={siteHref(l.href)} onClick={link(l.href)} aria-current={pathname === l.href ? 'page' : undefined}>
                   <span className="kanji" aria-hidden="true">{l.kanji}</span>
                   <span className="sn-list-label">{l.label}</span>
                 </a>

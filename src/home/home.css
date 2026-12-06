@@ -93,6 +93,11 @@
   .cm-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cm-split, .h-fees-grid, .h-about-grid { grid-template-columns: 1fr; }
 }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .sch-path .medallion { --size: min(168px, calc((100vw - 2 * var(--gutter) - 56px) / 5)); }
+  .sch-path .medallion b { font-size: 18px; }
+  .sch-path .medallion small { font-size: 9px; letter-spacing: 0.2em; }
+}
 @media (max-width: 760px) {
   .h-hero { min-height: 0; padding-top: calc(var(--nav-h) + 40px); padding-bottom: clamp(230px, 49vw, 380px); }
   .h-crest { width: min(620px, 100%); margin-bottom: 200px; }

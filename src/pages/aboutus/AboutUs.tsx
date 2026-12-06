@@ -2,7 +2,7 @@ import PageMetadata from '../../site/PageMetadata';
 import PageShell from '../../site/PageShell';
 import AboutDragon from '../../dragon/AboutDragon';
 import { Committee, SchoolsPath } from '../../site/Sections';
-import { useGo } from '../../site/nav';
+import { useGo, siteHref } from '../../site/nav';
 import { FEST } from '../../data/festival';
 import '../inner.css';
 
@@ -29,8 +29,8 @@ export default function AboutUs() {
             <p>Alongside them, each of the five schools runs its own central-level competitions: Engineering, Science, Management, Arts &amp; Commerce, and Law.</p>
             <p>Registration is per person: Rs. 300 for one day or Rs. 500 for both days.</p>
             <div className="h-actions">
-              <a className="btn" href="/register" onClick={go('/register')}>Register now</a>
-              <a className="btn ghost" href="/events" onClick={go('/events')}>See all events</a>
+              <a className="btn" href={siteHref('/register')} onClick={go('/register')}>Register now</a>
+              <a className="btn ghost" href={siteHref('/events')} onClick={go('/events')}>See all events</a>
             </div>
           </div>
         </div>

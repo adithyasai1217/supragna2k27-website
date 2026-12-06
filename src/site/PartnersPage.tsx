@@ -1,6 +1,6 @@
 import PageMetadata from './PageMetadata';
 import PageShell from './PageShell';
-import { useGo } from './nav';
+import { useGo, siteHref } from './nav';
 import '../pages/inner.css';
 
 // ponytail: the old pages listed invented company names; partners show as "to be announced" until real logos arrive.
@@ -28,8 +28,8 @@ export default function PartnersPage({ kind }: { kind: 'sponsors' | 'media' }) {
           <div className="pt-cta">
             <p className="h-md">Partner with SUPRAGNA 2K27</p>
             {sponsors
-              ? <a className="btn" href="/register?for=sponsorship" onClick={go('/register?for=sponsorship')}>Sponsor the festival <span className="arrow" aria-hidden="true">→</span></a>
-              : <a className="btn" href="/contact" onClick={go('/contact')}>Contact the team <span className="arrow" aria-hidden="true">→</span></a>}
+              ? <a className="btn" href={siteHref('/register?for=sponsorship')} onClick={go('/register?for=sponsorship')}>Sponsor the festival <span className="arrow" aria-hidden="true">→</span></a>
+              : <a className="btn" href={siteHref('/contact')} onClick={go('/contact')}>Contact the team <span className="arrow" aria-hidden="true">→</span></a>}
           </div>
         </div>
       </section>
