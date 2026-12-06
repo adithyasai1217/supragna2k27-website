@@ -7,6 +7,8 @@ assert.equal(j.skins[0].joints.length,60);assert(j.animations.some(a=>a.name==='
 const binStart=20+bytes.readUInt32LE(12)+8;
 for(const img of j.images){assert(!img.uri);assert.equal(img.mimeType,'image/png');const v=j.bufferViews[img.bufferView],png=bytes.subarray(binStart+v.byteOffset,binStart+v.byteOffset+v.byteLength);assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png.readUInt32BE(16),256);assert.equal(png.readUInt32BE(20),256);}assert(bytes.length<15*1024*1024);
 assert(j.buffers.every(buffer=>!buffer.uri),'The served model must be self-contained');
+assert.equal(j.nodes.filter(node=>/^Horn_[LR]$/.test(node.name??'')).length,2,'Exactly two unbranched horns');
+assert(j.nodes.some(n=>n.name==='Tongue'),'The tongue must be a separate jaw-bound red surface');
 assert.equal(j.nodes.filter(node=>/^Iris_[LR]$/.test(node.name??'')).length,2,'One iris per side');
 assert.equal(j.nodes.filter(node=>/^Pupil_[LR]$/.test(node.name??'')).length,2,'One pupil per side');
 assert.equal(j.nodes.filter(node=>/^Whisker_[LR]_[0-3]$/.test(node.name??'')).length,8,'Two skull-anchored four-joint whiskers');
@@ -46,6 +48,7 @@ for(const m of meshes){
 assert(crestSamples>100&&goldSamples/crestSamples>.90,'Dorsal spike tips must be goldish rather than crimson');
 const teeth=j.materials.find(m=>m.name==='White_Teeth')?.pbrMetallicRoughness;assert(teeth&&teeth.metallicFactor===0&&Math.abs(teeth.baseColorFactor[0]-teeth.baseColorFactor[1])<.001&&Math.abs(teeth.baseColorFactor[1]-teeth.baseColorFactor[2])<.001&&teeth.baseColorFactor[0]>.9,'Teeth must share one white, non-metallic material');
 const tongue=j.materials.find(m=>m.name==='Tongue_Red')?.pbrMetallicRoughness?.baseColorFactor;assert(tongue&&tongue[0]>.4&&tongue[0]>tongue[1]*10,'The tongue must be visibly red');
+const tongueNode=gltf.scene.getObjectByName('Tongue');let tongueMesh;tongueNode.traverse(n=>{if(n.isSkinnedMesh)tongueMesh=n;});assert(tongueMesh&&tongueMesh.material.color.r>.4&&tongueMesh.material.color.g<.01&&tongueMesh.material.roughness>.6,'Tongue must remain red with restrained white specular highlights');
 const white=j.materials.find(material=>material.name?.startsWith('Ivory_Flowing_Mane'))?.pbrMetallicRoughness?.baseColorFactor;
 assert(white&&white[0]>white[1]&&white[1]>white[2]&&white[1]/white[0]>.6&&white[2]/white[0]>.3,'The mane must retain its previous warm ivory colour');
 for(const m of meshes)if(/^(Crimson_Sculpted_Scales|Ivory_Flowing_Mane|Warm_Gold_Detail)/.test(m.material.name)){const c=m.geometry.attributes.color;assert(c,'Sculpt relief must survive export');for(let i=0;i<c.count;i+=37)assert(Math.abs(c.getX(i)-c.getY(i))<.005&&Math.abs(c.getX(i)-c.getZ(i))<.005,'Relief must be neutral so anatomical palettes do not bleed')};

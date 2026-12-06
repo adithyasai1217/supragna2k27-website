@@ -1,17 +1,19 @@
 # Current crimson dragon
 
-The website loads `crimson-flight.glb` (about 9.1 MiB), derived from the supplied
+The website loads `crimson-flight.glb` (about 9.0 MiB), derived from the supplied
 `Crimson Dragon 3D Model(hair).glb`. The supplied file remains unchanged outside
 this repository. Its SHA-256 is
 `b5fe1fca59d2d05da2556e1c2573c84e1c824ae8f0a650d9939665fb87af36e3`.
 
 The source is an untextured, unrigged sculpt with 1,686,412 triangles. Blender
 reduces the body to about 497,000 triangles and assigns crimson, ivory and warm gold
-materials to anatomical regions. The sculpted jaw, teeth, horns,
+materials to anatomical regions. The sculpted jaw, teeth,
 mane, four limbs and curled tail remain actual source geometry. The central nose
 loop is removed by surface connectivity and its muzzle opening is capped. A third
 curved appendage behind the horns is separated by geodesic tip ownership and
-removed, leaving the two main horns and a capped root. Two
+removed. The remaining branching gold horn surfaces are replaced by exactly two
+closed, unbranched swept horns attached to the skull. A separate red tongue is
+attached to the jaw, with a rough finish to limit white specular glare. Two
 matched, tapered gold whiskers are fitted beside the upper lip; their roots follow
 the skull and four joints per side provide gentle follow-through. Exactly two
 almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
@@ -48,7 +50,9 @@ or rotating the whole skull upside down. The registration waypoint no longer add
 a full-circle loop, and the idle body wave is gentler. Shallow hind-hip
 weights are locally smoothed without changing distal paw bindings. The crimson model is displayed at 78% of its initial size in both
 length and girth, with the head anchored to the same route; flame size follows
-the smaller muzzle. The archived straight rig is also supported by the adapter.
+the smaller muzzle. Transition motion uses a faster head-to-tail wave with a
+nonzero tail envelope and delayed plume-joint flexion; the head stays anchored.
+The archived straight rig is also supported by the adapter.
 
 Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
 

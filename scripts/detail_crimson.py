@@ -163,6 +163,8 @@ if __name__=='__main__':
    from animate_crimson import animate_rig
    animate_rig(rig)
   detail_sculpt(bpy.data.objects['Crimson_Refined_Sculpt'])
+  from finalize_crimson_parts import finalize_parts
+  finalize_parts(bpy.data.objects['Crimson_Refined_Sculpt'])
   output=filename.replace('refined','detailed');bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('art/'+output))
   rig=bpy.data.objects.get('Crimson_Native_Flight_Rig')
   if rig:

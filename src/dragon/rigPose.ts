@@ -45,6 +45,8 @@ export class RyuPose {
   private mouthDirection = new THREE.Vector3();
   private mouthLocal = new THREE.Vector3();
   private forwardLocal = new THREE.Vector3();
+  private tailPlumes: { bone: THREE.Bone; axis: THREE.Vector3 }[] = [];
+  private plumeRotation = new THREE.Quaternion();
 
   constructor(actor: THREE.Object3D, clips: THREE.AnimationClip[]) {
     this.actor = actor;
@@ -62,6 +64,11 @@ export class RyuPose {
       else if (node.name === 'Head') this.head = node;
     });
     this.spine.sort((a, b) => a.z - b.z);
+    actor.traverse(node => {
+      if (node instanceof THREE.Bone && /^Tail_Plume_[01]$/.test(node.name)) {
+        this.tailPlumes.push({ bone: node, axis: new THREE.Vector3(0, 0, -1).transformDirection(node.matrixWorld.clone().invert()) });
+      }
+    });
     if (this.spine.length !== 33 || !this.head || !this.jaw) throw new Error('Ryu armature is incomplete');
     if (this.native) {
       const positions = this.spine.map(item => new THREE.Vector3().setFromMatrixPosition(item.rest));
@@ -92,6 +99,13 @@ export class RyuPose {
     this.scale = width * displaySize / (this.native ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
     this.mixer.setTime(this.time);
+    if (this.native && flight && !reduced) {
+      for (let i = 0; i < this.tailPlumes.length; i++) {
+        const { bone, axis } = this.tailPlumes[i];
+        this.plumeRotation.setFromAxisAngle(axis, (i === 0 ? 0.10 : 0.16) * Math.sin(this.time * Math.PI * 2 / 1.35 - i * 0.8));
+        bone.quaternion.multiply(this.plumeRotation);
+      }
+    }
     // Hold the jaw open on its authored hinge during the transition's fire jet.
     if (flight && this.jaw) {
       this.jawRotation.setFromAxisAngle(this.jawAxis, this.native ? 0.24 : 0.065);
@@ -109,9 +123,11 @@ export class RyuPose {
         const point = this.curve.getPointAt(u);
         const tangent = this.curve.getTangentAt(u).normalize();
         const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
-        const envelope = Math.sin(Math.PI * u) ** 1.4;
-        const phase = u * Math.PI * 2.5 - this.time * Math.PI * 2 / 3.2;
-        return point.clone().addScaledVector(lateral, Math.sin(phase) * width * 0.42 * envelope)
+        const envelope = flight ? Math.sin(Math.PI * u) ** 1.4 * 0.45 + (1 - u) ** 2 * 0.8 : Math.sin(Math.PI * u) ** 1.4 * 0.42;
+        // During the short crossing, propagate motion from neck to tail and
+        // keep the trailing endpoint alive instead of pinning its wave to zero.
+        const phase = flight ? u * Math.PI * 2.2 + this.time * Math.PI * 2 / 1.35 : u * Math.PI * 2.5 - this.time * Math.PI * 2 / 3.2;
+        return point.clone().addScaledVector(lateral, Math.sin(phase) * width * envelope)
           .add(new THREE.Vector3(0, 0, Math.cos(phase) * width * 0.06 * envelope));
       });
       this.curve.points = animated;

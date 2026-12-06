@@ -5,7 +5,10 @@ import {loadGeometry} from './crimson-test-loader.mjs';
 import {RyuPose,RYU} from '../src/dragon/rigPose.ts';
 const b=await readFile('public/models/crimson-flight.glb');const gltf=await loadGeometry(b);
 const meshes=[];let head;gltf.scene.traverse(n=>{if(n.isSkinnedMesh)meshes.push(n);if(n.name==='Head')head=n});
-gltf.scene.updateMatrixWorld(true);const headUpLocal=new THREE.Vector3(0,1,0).transformDirection(head.matrixWorld.clone().invert());
+gltf.scene.updateMatrixWorld(true);let tailTip;
+for(const mesh of meshes)if(mesh.material.name.startsWith('Ivory_Flowing_Mane'))for(let i=0;i<mesh.geometry.attributes.position.count;i++){const p=mesh.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(mesh.matrixWorld);if(p.x>.5&&p.y>.1&&(!tailTip||p.y>tailTip.height))tailTip={mesh,index:i,height:p.y};}
+assert(tailTip,'The source tail plume must exist');
+const headUpLocal=new THREE.Vector3(0,1,0).transformDirection(head.matrixWorld.clone().invert());
 const pose=new RyuPose(gltf.scene,gltf.animations),width=100,length=(RYU.neck-RYU.tail)/RYU.width*RYU.lengthScale*width;
 const paths=[[{x:0,y:400,z:0},{x:length,y:400,z:0}],[{x:0,y:650,z:0},{x:800,y:650,z:0},{x:850,y:250,z:0},{x:450,y:250,z:0}]];
 let bounds;
@@ -58,3 +61,18 @@ for(let i=0;i<=72;i++){
  assert(up.y>-.04,'The skull must not turn upside down at a scroll return');
  if(Math.abs(Math.cos(angle))>.9)assert(up.y>.5,'Horizontal flight must keep the brow above the jaw in either direction');
 }
+
+// A static transition route must still have a visibly swimming tail; translating
+// a rigid model across the screen is not articulation.
+const tail=gltf.scene.getObjectByName('Tail_Plume_0'),tailPositions=[],headRotations=[],plumeTips=[];
+const crossing=[{x:0,y:400,z:0},{x:length,y:400,z:0}];
+for(let frame=0;frame<12;frame++){
+ pose.update(crossing,width,.1,false,true);
+ tailPositions.push(new THREE.Vector3().setFromMatrixPosition(tail.matrixWorld));
+ tailTip.mesh.skeleton.update();plumeTips.push(tailTip.mesh.getVertexPosition(tailTip.index,new THREE.Vector3()).applyMatrix4(tailTip.mesh.matrixWorld).applyMatrix4(tail.matrixWorld.clone().invert()));
+ const q=new THREE.Quaternion();head.matrixWorld.decompose(new THREE.Vector3(),q,new THREE.Vector3());headRotations.push(q);
+}
+assert(Math.max(...tailPositions.map(p=>p.distanceTo(tailPositions[0])))>width*.3,'The transition tail must swim relative to the stationary head');
+assert(Math.max(...headRotations.map(q=>q.angleTo(headRotations[0])))<.18,'Tail articulation must not spin the whole skull');
+
+assert(Math.max(...plumeTips.map(p=>p.distanceTo(plumeTips[0])))>.005,'The actual plume surface must flex relative to its tail root');
