@@ -1,6 +1,6 @@
 # Current crimson dragon
 
-The website loads `crimson-flight.glb` (about 3.8 MiB), derived from the supplied
+The website loads `crimson-flight.glb` (about 9.2 MiB), derived from the supplied
 `Crimson Dragon 3D Model(hair).glb`. The supplied file remains unchanged outside
 this repository. Its SHA-256 is
 `b5fe1fca59d2d05da2556e1c2573c84e1c824ae8f0a650d9939665fb87af36e3`.
@@ -15,9 +15,13 @@ the skull and four joints per side provide gentle follow-through. Exactly two
 almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
 with a dark iris rim and no emission. The visible opening is enlarged to
 0.042 units wide and 0.021 units tall in source coordinates, and lowered slightly below the
-brow. Dorsal spikes use warm gold. The mane, beard and plume retain their original warm ivory/cream;
-the cheek and forehead remain crimson. Solid face materials replace interpolated
-vertex paint, preventing patchy red/cream mixtures across the hair. This is a reference-informed
+brow. Dorsal spikes and connected horn islands use warm gold. Distinct crimson and warm
+ivory locks follow the mane and plume surface connectivity; the beard remains cream.
+Anatomical hues are separate face materials. Neutral vertex relief adds darker
+sculpted recesses without interpolating red into ivory. Two embedded 256-pixel
+normal maps provide subtle scale microtexture and directional hair detail.
+Metalness, roughness and lacquer highlights differ between skin, hair and gold.
+The mouth interior is maroon and fangs are ivory. This is a reference-informed
 refinement of the supplied sculpt, not an exact reconstruction of the drawings.
 
 A 60-bone armature has 33 spine controls plus head, jaw, limb, tail, eye and
@@ -42,7 +46,12 @@ Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
 
 1. `blender --background --python scripts/refine_crimson_model.py -- --source "PATH/Crimson Dragon 3D Model(hair).glb"`
 2. `blender --background --python scripts/rig_crimson_native.py`
-3. `npx gltfpack -i tmp/crimson-native-rig-raw.glb -o public/models/crimson-flight.glb -c -kn -ke -vp 16 -vt 16 -vn 12 -ar 16`
+3. `blender --background --python-exit-code 1 --python scripts/detail_crimson.py`
+4. `npx gltfpack -i tmp/crimson-detailed-raw.glb -o public/models/crimson-flight.glb -c -kn -ke -vp 16 -vt 16 -vn 12 -ar 16`
+
+The finish pipeline saves editable `art/crimson-detailed.blend` and
+`art/crimson-detailed-rigged.blend` masters with packed normal images, preserving
+the earlier refined masters. Geometry, weights and authored motion are unchanged.
 
 The editable masters are `art/crimson-refined.blend` and
 `art/crimson-refined-rigged.blend`, generated locally and excluded from git.

@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import {loadGeometry} from './crimson-test-loader.mjs';
 
 const bytes=await readFile('public/models/crimson-flight.glb');
-const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const gltf=await loadGeometry(bytes);
 const mixer=new THREE.AnimationMixer(gltf.scene);gltf.animations.forEach(clip=>mixer.clipAction(clip).play());
 const names=['Fore_L_1','Fore_R_1','Hind_L_1','Hind_R_1','Jaw'];
 const bones=names.map(name=>gltf.scene.getObjectByName(name));assert(bones.every(Boolean));
