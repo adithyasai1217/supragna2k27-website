@@ -11,14 +11,44 @@ def finalize_parts(mesh):
  bmesh.ops.delete(bm,geom=cut,context='FACES_ONLY')
  caps=bmesh.ops.holes_fill(bm,edges=[e for e in border if e.is_valid and e.is_boundary],sides=0).get('faces',[])
  for f in caps:f.material_index=0;f.smooth=True
- bmesh.ops.triangulate(bm,faces=caps);bm.to_mesh(data);bm.free();data.update()
+ bmesh.ops.triangulate(bm,faces=caps)
+ # Material cuts can meet pre-existing seams. Fill complete boundary loops,
+ # including edges outside the original cut border, to close the scalp fully.
+ boundary={e for e in bm.edges if e.is_boundary};scalp_caps=[]
+ while boundary:
+  start=boundary.pop();group={start};pending=[start]
+  while pending:
+   edge=pending.pop()
+   for vertex in edge.verts:
+    for other in vertex.link_edges:
+     if other in boundary:boundary.remove(other);group.add(other);pending.append(other)
+  points=np.array([v.co[:] for edge in group for v in edge.verts]);lo=points.min(0);hi=points.max(0)
+  if lo[0]>-.70 and hi[0]<-.40 and lo[2]>.26 and hi[2]<.35:
+   # Explicitly walk the rim: holes_fill ignores these source seam loops.
+   first=next(iter(group));ordered=[first.verts[0]];current=first.verts[1];used={first}
+   while current!=ordered[0]:
+    ordered.append(current)
+    next_edge=next((edge for edge in current.link_edges if edge in group and edge not in used),None)
+    assert next_edge is not None,'Scalp rim must form one closed loop'
+    used.add(next_edge);current=next_edge.other_vert(current)
+   face=bm.faces.new(ordered);face.normal_update()
+   if face.normal.z<0:face.normal_flip()
+   assert all(not edge.is_boundary for edge in group),'Scalp opening was not sealed'
+   scalp_caps.append(face)
+ for face in scalp_caps:
+  face.material_index=0;face.smooth=True
+  for loop in face.loops:
+   for layer in bm.loops.layers.uv.values():loop[layer].uv=(loop.vert.co.x*35,loop.vert.co.y*35)
+ bmesh.ops.triangulate(bm,faces=scalp_caps)
+ bm.to_mesh(data);bm.free();data.update();mesh['CrownClosed']=True
+ print('Scalp boundary loops sealed:',len(scalp_caps),flush=True)
  # The tongue floor must not inherit the white beard/tooth face assignments.
  for f in data.polygons:
   x,y,z=f.center
   if -.425<x<-.31 and .105<z<.143 and abs(y+.02)<.027:f.material_index=4
  rig=bpy.data.objects.get('Crimson_Native_Flight_Rig')
  for obj in list(bpy.context.scene.objects):
-  if obj.name in ('Horn_L','Horn_R','Tongue'):bpy.data.objects.remove(obj,do_unlink=True)
+  if obj.name in ('Horn_L','Horn_R','Tongue','CrownSeal'):bpy.data.objects.remove(obj,do_unlink=True)
  def solid(name,centres,radii,mat,bone):
   verts=[];faces=[];sides=24
   for i,(point,radius) in enumerate(zip(centres,radii)):
@@ -38,10 +68,22 @@ def finalize_parts(mesh):
    ring,segment=divmod(loop.vertex_index,sides);uv.data[loop.index].uv=(ring/(len(centres)-1),segment/sides)
   colour=new.color_attributes.new(name='SculptRelief',type='FLOAT_COLOR',domain='POINT')
   for i,p in enumerate(colour.data):
-   ring=i//sides;shade=1 if name=='Tongue' else .88+.12*math.sin(ring*math.pi/3)**2;p.color=(shade,shade,shade,1)
+   ring=i//sides;shade=1 if name in ('Tongue','CrownSeal') else .88+.12*math.sin(ring*math.pi/3)**2;p.color=(shade,shade,shade,1)
   if rig:
    group=obj.vertex_groups.new(name=bone);group.add(list(range(len(verts))),1,'REPLACE');obj.parent=rig;mod=obj.modifiers.new('Anatomical attachment','ARMATURE');mod.object=rig
   return obj
+ # A rounded, closed scalp volume blends the repaired rim under the mane;
+ # the topology seal beneath it remains closed as well.
+ crown_material=data.materials[0].copy();crown_material.name='Crown_Crimson'
+ crown_shader=next(n for n in crown_material.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+ for socket in ['Base Color','Normal']:
+  for link in list(crown_shader.inputs[socket].links):crown_material.node_tree.links.remove(link)
+ crown_shader.inputs['Roughness'].default_value=.52;crown_shader.inputs['Coat Weight'].default_value=.04
+ centres=[];radii=[]
+ for i in range(65):
+  t=i/64;profile=math.sin(math.pi*t)**.55
+  centres.append(Vector((-.618+.156*t,-.005,.282)));radii.append((.050*profile+.0001,.024*profile+.0001))
+ solid('CrownSeal',centres,radii,crown_material,'Head')
  horn_gold=data.materials[1].copy();horn_gold.name='Horn_Gold'
  shader=next(n for n in horn_gold.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
  for socket in ['Base Color','Normal']:
@@ -59,7 +101,7 @@ def finalize_parts(mesh):
   obj=solid('Horn_'+side,centres,radii,horn_gold,'Head');obj['Anatomy']='One unbranched closed horn'
  centres=[];radii=[]
  for i in range(25):
-  t=i/24;centres.append(Vector((-.435+.126*t,-.02,.125+.005*math.sin(math.pi*t))))
-  width=.017*math.sin(math.pi*(.08+.90*t))**.55+.0002;radii.append((width,.0025))
+  t=i/24;centres.append(Vector((-.44+.070*t,-.02,.116+.003*math.sin(math.pi*t))))
+  width=.014*math.sin(math.pi*(.08+.90*t))**.55+.0002;radii.append((width,.002))
  solid('Tongue',centres,radii,data.materials[4],'Jaw')
  mesh['HornCount']=2;print('Final parts:',len(cut),'old horn faces removed; exactly two new horns and red tongue',flush=True)

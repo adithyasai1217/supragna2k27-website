@@ -1,6 +1,6 @@
 import PageMetadata from '../../site/PageMetadata';
 import PageShell from '../../site/PageShell';
-import DragonTrail from '../../dragon/DragonTrail';
+import AboutDragon from '../../dragon/AboutDragon';
 import { Committee, SchoolsPath } from '../../site/Sections';
 import { useGo } from '../../site/nav';
 import { FEST } from '../../data/festival';
@@ -15,9 +15,8 @@ export default function AboutUs() {
         <title>About | SUPRAGNA 2K27</title>
         <meta name="description" content="About SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada, on 19 & 20 February 2027." />
       </PageMetadata>
-      <DragonTrail />
+      <AboutDragon />
       <section className="sp-section">
-        <span className="h-anchor h-anchor-l" data-dragon="0" aria-hidden="true" />
         <div className="wrap in-split">
           <div className="sec-head">
             <span className="eyebrow">How it works</span>
@@ -44,7 +43,6 @@ export default function AboutUs() {
         </div>
       </section>
       <section className="sp-section">
-        <span className="h-anchor h-anchor-r" data-dragon="6" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-head center">
             <span className="eyebrow both">Organising committee</span>

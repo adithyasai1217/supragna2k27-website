@@ -14,6 +14,8 @@ curved appendage behind the horns is separated by geodesic tip ownership and
 removed. The remaining branching gold horn surfaces are replaced by exactly two
 closed, unbranched swept horns attached to the skull. A separate red tongue is
 attached to the jaw, with a rough finish to limit white specular glare. Two
+complete scalp rim loops are sealed and triangulated beneath a low rounded crown.
+The tongue is recessed behind the lower lip throughout its animation cycle. Two
 matched, tapered gold whiskers are fitted beside the upper lip; their roots follow
 the skull and four joints per side provide gentle follow-through. Exactly two
 almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
@@ -53,6 +55,10 @@ length and girth, with the head anchored to the same route; flame size follows
 the smaller muzzle. Transition motion uses a faster head-to-tail wave with a
 nonzero tail envelope and delayed plume-joint flexion; the head stays anchored.
 The archived straight rig is also supported by the adapter.
+
+About uses `AboutDragon.tsx`: a smaller animated figure contained between its
+title band and explanatory copy. Its canvas scrolls with that panel and cannot
+cover the text or school medallions. Home and page-transition routes stay separate.
 
 Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
 

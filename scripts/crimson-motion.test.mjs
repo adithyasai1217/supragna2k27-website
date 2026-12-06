@@ -62,3 +62,19 @@ for(const side of ['L','R']){
  assert(Math.min(...scales)<.2&&Math.max(...scales)>.99,'Each eye must close and reopen during blinks');
 }
 console.log('Paired pupil refocusing, dilation and blink closure verified.');
+
+// Keep every tongue vertex behind the lower-jaw tip throughout the jaw cycle.
+const tongueRoot=gltf.scene.getObjectByName('Tongue');let tongueMesh;
+tongueRoot.traverse(n=>{if(n.isSkinnedMesh)tongueMesh=n;});assert(tongueMesh);
+mixer.setTime(0);gltf.scene.updateMatrixWorld(true);
+const skull=gltf.scene.getObjectByName('Head'),forward=new THREE.Vector3(1,0,0).transformDirection(skull.matrixWorld.clone().invert());
+for(let f=0;f<=60;f++){
+ mixer.setTime(f*.125);gltf.scene.updateMatrixWorld(true);tongueMesh.skeleton.update();jawTip.mesh.skeleton.update();
+ const inverse=skull.matrixWorld.clone().invert();
+ const lip=jawTip.mesh.getVertexPosition(jawTip.index,new THREE.Vector3()).applyMatrix4(jawTip.mesh.matrixWorld).applyMatrix4(inverse).dot(forward);
+ for(let i=0;i<tongueMesh.geometry.attributes.position.count;i++){
+  const point=tongueMesh.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(tongueMesh.matrixWorld).applyMatrix4(inverse);
+  assert(point.dot(forward)<lip-.015,'Tongue must remain recessed behind the lower lip');
+ }
+}
+console.log('Tongue stays recessed throughout the complete jaw cycle.');
