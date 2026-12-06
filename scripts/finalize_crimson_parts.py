@@ -48,7 +48,7 @@ def finalize_parts(mesh):
   if -.425<x<-.31 and .105<z<.143 and abs(y+.02)<.027:f.material_index=4
  rig=bpy.data.objects.get('Crimson_Native_Flight_Rig')
  for obj in list(bpy.context.scene.objects):
-  if obj.name in ('Horn_L','Horn_R','Tongue','CrownSeal'):bpy.data.objects.remove(obj,do_unlink=True)
+  if obj.name in ('Horn_L','Horn_R','Tongue','CrownSeal') or obj.name.startswith('CrownMane_'):bpy.data.objects.remove(obj,do_unlink=True)
  def solid(name,centres,radii,mat,bone):
   verts=[];faces=[];sides=24
   for i,(point,radius) in enumerate(zip(centres,radii)):
@@ -66,6 +66,9 @@ def finalize_parts(mesh):
   uv=new.uv_layers.new(name='SurfaceUV')
   for loop in new.loops:
    ring,segment=divmod(loop.vertex_index,sides);uv.data[loop.index].uv=(ring/(len(centres)-1),segment/sides)
+  if name.startswith('CrownMane_'):
+   flow=new.uv_layers.new(name='FlowUV')
+   for loop in new.loops:flow.data[loop.index].uv=uv.data[loop.index].uv
   colour=new.color_attributes.new(name='SculptRelief',type='FLOAT_COLOR',domain='POINT')
   for i,p in enumerate(colour.data):
    ring=i//sides;shade=1 if name in ('Tongue','CrownSeal') else .88+.12*math.sin(ring*math.pi/3)**2;p.color=(shade,shade,shade,1)
@@ -84,6 +87,29 @@ def finalize_parts(mesh):
   t=i/64;profile=math.sin(math.pi*t)**.55
   centres.append(Vector((-.618+.156*t,-.005,.282)));radii.append((.050*profile+.0001,.024*profile+.0001))
  solid('CrownSeal',centres,radii,crown_material,'Head')
+ # Extend the dragon's actual sculpted brow/crest over the repaired scalp.
+ # Retain its real relief, colours and UVs rather than adding a smooth cap.
+ selected=[f for f in data.polygons if f.material_index in (0,3) and -.445<f.center.x<-.365 and f.center.z>.252 and abs(f.center.y)<.055]
+ assert len(selected)>100,'Sculpted crown donor patch missing'
+ ids=sorted({i for f in selected for i in f.vertices});mapping={old:i for i,old in enumerate(ids)}
+ verts=[]
+ for i in ids:
+  x,y,z=data.vertices[i].co;px=-.535+(x+.405)*1.8;py=y*1.1
+  surface=.282+.024*math.sqrt(max(0,1-((px+.54)/.078)**2-((py+.005)/.05)**2))
+  relief=max(0,float(z)-.252)*.58
+  verts.append((px,py,surface-.001+relief))
+ new=bpy.data.meshes.new('SculptedCrownSurface');new.from_pydata(verts,[],[tuple(mapping[i] for i in f.vertices) for f in selected]);new.update()
+ crest=bpy.data.objects.new('CrownMane_Sculpt',new);bpy.context.collection.objects.link(crest);new.materials.append(data.materials[0])
+ for f in new.polygons:f.use_smooth=True
+ for old_layer in data.uv_layers:
+  layer=new.uv_layers.new(name=old_layer.name)
+  for face,old_face in zip(new.polygons,selected):
+   for loop,old_loop in zip(face.loop_indices,old_face.loop_indices):layer.data[loop].uv=old_layer.data[old_loop].uv
+ colour=new.color_attributes.new(name='SculptRelief',type='FLOAT_COLOR',domain='POINT')
+ for i,old in enumerate(ids):colour.data[i].color=data.color_attributes['SculptRelief'].data[old].color
+ if rig:
+  group=crest.vertex_groups.new(name='Head');group.add(list(range(len(verts))),1,'REPLACE');crest.parent=rig;mod=crest.modifiers.new('Skull attachment','ARMATURE');mod.object=rig
+ print('Sculpted crown:',len(selected),'source relief faces',flush=True)
  horn_gold=data.materials[1].copy();horn_gold.name='Horn_Gold'
  shader=next(n for n in horn_gold.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
  for socket in ['Base Color','Normal']:

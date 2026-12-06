@@ -23,6 +23,7 @@ for(let i=0;i<15;i+=3){
 const gltf=await loadGeometry(bytes);
 const meshes=[];gltf.scene.traverse(n=>{if(n.isSkinnedMesh)meshes.push(n)});assert(meshes.length>=5);
 gltf.scene.updateMatrixWorld(true);
+assert(j.nodes.some(n=>n.name==='CrownMane_Sculpt'),'The crown must retain sculpted crest detail rather than an exposed smooth cap');
 const crownNode=gltf.scene.getObjectByName('CrownSeal');assert(crownNode,'The scalp needs its closed crown surface');crownNode.traverse(n=>{if(n.isSkinnedMesh)assert(n.material.color.r>.3&&n.material.color.g<.01,'The crown must remain crimson');});
 let strayHornVertices=0;
 for(const mesh of meshes){const positions=mesh.geometry.attributes.position;for(let i=0;i<positions.count;i++){

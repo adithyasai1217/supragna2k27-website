@@ -15,6 +15,8 @@ removed. The remaining branching gold horn surfaces are replaced by exactly two
 closed, unbranched swept horns attached to the skull. A separate red tongue is
 attached to the jaw, with a rough finish to limit white specular glare. Two
 complete scalp rim loops are sealed and triangulated beneath a low rounded crown.
+The crown is covered with relief taken from the dragon's actual sculpted crest,
+conformed to the scalp so the repair does not appear as a smooth bald cap.
 The tongue is recessed behind the lower lip throughout its animation cycle. Two
 matched, tapered gold whiskers are fitted beside the upper lip; their roots follow
 the skull and four joints per side provide gentle follow-through. Exactly two
@@ -56,7 +58,7 @@ the smaller muzzle. Transition motion uses a faster head-to-tail wave with a
 nonzero tail envelope and delayed plume-joint flexion; the head stays anchored.
 The archived straight rig is also supported by the adapter.
 
-About uses `AboutDragon.tsx`: a smaller animated figure contained between its
+About uses `AboutDragon.tsx`: a prominent animated figure contained between its
 title band and explanatory copy. Its canvas scrolls with that panel and cannot
 cover the text or school medallions. Home and page-transition routes stay separate.
 

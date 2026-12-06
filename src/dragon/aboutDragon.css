@@ -1,5 +1,5 @@
 .about-dragon-stage {
-  height: clamp(220px, 28vw, 340px);
+  height: clamp(220px, 34vw, 420px);
   position: relative;
   overflow: hidden;
   isolation: isolate;

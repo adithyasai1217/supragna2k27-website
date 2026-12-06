@@ -14,11 +14,11 @@ export default function AboutDragon() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       dragon.resize(w, h, Math.min(devicePixelRatio || 1, 1.5));
-      const width = Math.min(42, w * 0.058, h * 0.145);
+      const width = Math.min(70, w * 0.056, h * 0.18);
       const length = dragon.lengthFor(width);
       dragon.setSpine(Array.from({ length: 65 }, (_, i) => {
         const u = i / 64;
-        return { x: (w - length) / 2 - length * 0.08 + u * length, y: h * 0.58 + Math.sin(u * Math.PI * 2) * h * 0.09, z: 0 };
+        return { x: (w - length) / 2 - length * 0.08 + u * length, y: h * 0.53 + Math.sin(u * Math.PI * 2) * h * 0.09, z: 0 };
       }), width);
     };
     const frame = () => {
