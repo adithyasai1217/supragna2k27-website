@@ -1,6 +1,7 @@
 """Reference finish: relief shading, lacquer, micro normals and whole hair locks.
 
-Geometry, skin weights, shape keys and animation actions are left intact.
+The source sculpt retains its two horns; the centre loop, hip seam and eye
+mechanisms receive targeted corrections before the material finish.
 """
 import bpy,os,math,heapq,sys,numpy as np
 
@@ -95,8 +96,9 @@ def detail_sculpt(mesh):
  width=np.where(x<-.42,.032,np.where(x<.30,.026,np.where(x<.60,.018,.012)))
  ventral=(distance<width)&(abs(y+.01)<.075)&(labels==0);labels[ventral]=1
  # Distinguish the inner mouth from the exterior beard; ivory tooth material.
- teeth=(labels==1)&(x>-.45)&(x<-.275)&(z>.09)&(z<.19)
- inside=(x>-.46)&(x<-.29)&(z>.095)&(z<.182)&(abs(y+.02)<.027)&~teeth
+ teeth=np.isin(labels,[1,2])&(x>-.45)&(x<-.275)&(z>.095)&(z<.19)
+ teeth|=(x>-.405)&(x<-.275)&(z>.133)&(z<.178)
+ inside=(x>-.46)&(x<-.29)&(z>.095)&(z<.182)&(abs(y+.02)<.027)&(labels==0)&~teeth
  labels[inside]=4;labels[teeth]=5
  while len(data.materials)>3:data.materials.pop(index=len(data.materials)-1)
  for name in ['Crimson_Mane_Locks','Inner_Mouth_Maroon','Ivory_Fangs']:
@@ -107,6 +109,9 @@ def detail_sculpt(mesh):
  for f in np.where((labels==1)&(x<-.47)&(z>.29))[0]:horn_vertex[list(faces[f].vertices)]=True
  along=(vx+.50)*-.82+(vz-.30)*.57;band=np.abs((along*43)%1-.5);rings=np.clip((band-.018)/.055,0,1);rings=rings*rings*(3-2*rings)
  tone[horn_vertex]*=(.58+.42*rings[horn_vertex])
+ tooth_vertex=np.zeros(len(v),bool)
+ for f in np.where(labels==5)[0]:tooth_vertex[list(faces[f].vertices)]=True
+ tone[tooth_vertex]=1
  for old in list(data.color_attributes):data.color_attributes.remove(old)
  attribute=data.color_attributes.new(name='SculptRelief',type='FLOAT_COLOR',domain='POINT');attribute.data.foreach_set('color',np.column_stack((tone,tone,tone,np.ones(len(v)))).astype(np.float32).ravel())
  # Small embedded tangent-space maps add grain and hair striation without a
@@ -146,7 +151,17 @@ def detail_sculpt(mesh):
 if __name__=='__main__':
  files=['crimson-refined.blend'] if '--static-only' in sys.argv else ['crimson-refined.blend','crimson-refined-rigged.blend']
  for filename in files:
-  bpy.ops.wm.open_mainfile(filepath=os.path.abspath('art/'+filename));detail_sculpt(bpy.data.objects['Crimson_Refined_Sculpt'])
+  bpy.ops.wm.open_mainfile(filepath=os.path.abspath('art/'+filename))
+  sys.path.insert(0,os.path.abspath('scripts'))
+  from correct_crimson_anatomy import remove_centre_appendage,animate_eyes,soften_hip_weights
+  remove_centre_appendage(bpy.data.objects['Crimson_Refined_Sculpt'])
+  soften_hip_weights(bpy.data.objects['Crimson_Refined_Sculpt'])
+  animate_eyes()
+  rig=bpy.data.objects.get('Crimson_Native_Flight_Rig')
+  if rig:
+   from animate_crimson import animate_rig
+   animate_rig(rig)
+  detail_sculpt(bpy.data.objects['Crimson_Refined_Sculpt'])
   output=filename.replace('refined','detailed');bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('art/'+output))
   rig=bpy.data.objects.get('Crimson_Native_Flight_Rig')
   if rig:

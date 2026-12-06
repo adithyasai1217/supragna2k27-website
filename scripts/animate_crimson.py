@@ -23,7 +23,7 @@ def animate_rig(rig):
     joint=info['joint'];lag=(0 if p.name.startswith('Fore') else 1.7)+(0 if '_L_' in p.name else math.pi)
     angle=[.24,-.38,.20][joint]*math.sin(phase*2-lag-joint*.65)
    elif role=='eye':
-    blink=math.exp(-((t-2.6)/.075)**2)+math.exp(-((t-6.1)/.075)**2);p.scale=(1,max(.08,1-.92*blink),1);p.keyframe_insert(data_path='scale',frame=frame,group=p.name);continue
+    blink=math.exp(-((t-2.6)/.12)**2)+math.exp(-((t-6.1)/.12)**2);p.scale=(1,max(.08,1-.92*blink),1);p.keyframe_insert(data_path='scale',frame=frame,group=p.name);continue
    elif role=='root':
     p.location=(0,0,.004*math.sin(phase*2));p.scale=(1,1+.006*math.sin(phase*2),1);p.keyframe_insert(data_path='location',frame=frame,group=p.name);p.keyframe_insert(data_path='scale',frame=frame,group=p.name);continue
    axis=p.bone.matrix_local.to_3x3().inverted()@Vector((0,1,0));p.rotation_quaternion=Quaternion(axis.normalized(),angle);p.keyframe_insert(data_path='rotation_quaternion',frame=frame,group=p.name)

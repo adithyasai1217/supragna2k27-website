@@ -1,6 +1,6 @@
 # Current crimson dragon
 
-The website loads `crimson-flight.glb` (about 9.2 MiB), derived from the supplied
+The website loads `crimson-flight.glb` (about 9.1 MiB), derived from the supplied
 `Crimson Dragon 3D Model(hair).glb`. The supplied file remains unchanged outside
 this repository. Its SHA-256 is
 `b5fe1fca59d2d05da2556e1c2573c84e1c824ae8f0a650d9939665fb87af36e3`.
@@ -9,11 +9,15 @@ The source is an untextured, unrigged sculpt with 1,686,412 triangles. Blender
 reduces the body to about 497,000 triangles and assigns crimson, ivory and warm gold
 materials to anatomical regions. The sculpted jaw, teeth, horns,
 mane, four limbs and curled tail remain actual source geometry. The central nose
-loop is removed by surface connectivity and its muzzle opening is capped. Two
+loop is removed by surface connectivity and its muzzle opening is capped. A third
+curved appendage behind the horns is separated by geodesic tip ownership and
+removed, leaving the two main horns and a capped root. Two
 matched, tapered gold whiskers are fitted beside the upper lip; their roots follow
 the skull and four joints per side provide gentle follow-through. Exactly two
 almond-shaped amber irises and conforming slit pupils sit on the socket surfaces,
-with a dark iris rim and no emission. The visible opening is enlarged to
+with a dark iris rim and no emission. Each pupil has conforming directional
+gaze and dilation morphs, with paired focus holds and short refocusing movements.
+Eye-bone blinks close and reopen the visible lenses twice per cycle. The visible opening is enlarged to
 0.042 units wide and 0.021 units tall in source coordinates, and lowered slightly below the
 brow. Dorsal spikes and connected horn islands use warm gold. Distinct crimson and warm
 ivory locks follow the mane and plume surface connectivity; the beard remains cream.
@@ -38,7 +42,9 @@ flexion, with opposite-side phase offsets. The jaw opens during the same 1.2-3.6
 second envelope that drives fire breath and relaxes between exhales. Head nods,
 tail follow-through, whiskers and eyelids provide secondary motion. Transition
 fire holds the jaw open around its actual hinge axis. Runtime body waves and breathing
-remain active. The crimson model is displayed at 78% of its initial size in both
+remain active. A camera-facing depth axis remains consistent along vertical
+scroll turns, avoiding the former projected-up roll reversal. Shallow hind-hip
+weights are locally smoothed without changing distal paw bindings. The crimson model is displayed at 78% of its initial size in both
 length and girth, with the head anchored to the same route; flame size follows
 the smaller muzzle. The archived straight rig is also supported by the adapter.
 
@@ -51,7 +57,8 @@ Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
 
 The finish pipeline saves editable `art/crimson-detailed.blend` and
 `art/crimson-detailed-rigged.blend` masters with packed normal images, preserving
-the earlier refined masters. Geometry, weights and authored motion are unchanged.
+the earlier refined masters. The centre loop is removed and capped; hip weights and eye motion receive the
+corrections described above. Other sculpted anatomy and authored articulation remain.
 
 The editable masters are `art/crimson-refined.blend` and
 `art/crimson-refined-rigged.blend`, generated locally and excluded from git.

@@ -37,3 +37,13 @@ for(const [points,w] of [[[],width],[[{x:0,y:0,z:0}],width],[[{x:1,y:1,z:0},{x:1
 }
 pose.update([{x:0,y:0,z:0},{x:900,y:100,z:0}],width,0,true);
 assert(new THREE.Vector3().setFromMatrixPosition(head.matrixWorld).distanceTo(new THREE.Vector3(900,-100,0))<1,'The next valid path must recover normally');
+
+// A slow scroll across vertical headings must not trigger a roll flip.
+let previousHeading;
+for(let i=0;i<=40;i++){
+ const angle=Math.PI/2-.4+i*.02,end={x:1100,y:900,z:0};
+ pose.update([{x:end.x-Math.cos(angle)*length,y:end.y+Math.sin(angle)*length,z:0},end],width,0,true);
+ const heading=new THREE.Quaternion();head.matrixWorld.decompose(new THREE.Vector3(),heading,new THREE.Vector3());
+ if(previousHeading)assert(heading.angleTo(previousHeading)<.04,'Near-vertical scroll turns must not corkscrew the head');
+ previousHeading=heading;
+}

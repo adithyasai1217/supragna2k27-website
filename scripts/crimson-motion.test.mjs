@@ -47,3 +47,18 @@ for(const name of ['Fore_L_2','Fore_R_2','Hind_L_2','Hind_R_2','Jaw','JawTip']){
 assert(samples.get('Jaw')[8].angleTo(samples.get('Jaw')[0])>.25,'The jaw must open during the 1.8-3 second fire window');
 assert(samples.get('Jaw')[20].angleTo(samples.get('Jaw')[0])<.08,'The jaw must settle after breathing fire');
 console.log('Visible elbow, wrist/paw and jaw movement verified across the complete cycle.');
+
+// Test visible pupil refocusing independently of skull and blink movement.
+for(const side of ['L','R']){
+ const root=gltf.scene.getObjectByName('Pupil_'+side);let mesh;root.traverse(n=>{if(n.isSkinnedMesh)mesh=n;});assert(mesh);
+ assert(mesh.morphTargetInfluences?.length>=5,'Pupils need directional gaze and dilation targets');
+ const points=[],scales=[];
+ for(const time of [0,.95,2.1,2.6,3.15,4.45,5.65,6.1,7.5]){
+  mixer.setTime(time);gltf.scene.updateMatrixWorld(true);mesh.skeleton.update();
+  const eye=gltf.scene.getObjectByName('Eye_'+side);scales.push(eye.scale.y);
+  points.push(mesh.getVertexPosition(0,new THREE.Vector3()).applyMatrix4(mesh.matrixWorld).applyMatrix4(eye.matrixWorld.clone().invert()));
+ }
+ assert(Math.max(...points.map(p=>p.distanceTo(points[0])))>.003,'The actual pupil must refocus across the amber lens');
+ assert(Math.min(...scales)<.2&&Math.max(...scales)>.99,'Each eye must close and reopen during blinks');
+}
+console.log('Paired pupil refocusing, dilation and blink closure verified.');

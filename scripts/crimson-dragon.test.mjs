@@ -20,6 +20,13 @@ for(let i=0;i<15;i+=3){
 const gltf=await loadGeometry(bytes);
 const meshes=[];gltf.scene.traverse(n=>{if(n.isSkinnedMesh)meshes.push(n)});assert(meshes.length>=5);
 gltf.scene.updateMatrixWorld(true);
+let strayHornVertices=0;
+for(const mesh of meshes){const positions=mesh.geometry.attributes.position;for(let i=0;i<positions.count;i++){
+ const p=mesh.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(mesh.matrixWorld);
+ if(p.x>-.58&&p.x<-.52&&p.y>.38&&p.y<.41)strayHornVertices++;
+}}
+assert.equal(strayHornVertices,0,'The curved centre appendage must not remain behind the two horns');
+
 for(const side of ['L','R']){
  const eye=gltf.scene.getObjectByName('Iris_'+side);assert(eye);
  let irisColours;eye.traverse(n=>{if(n.isMesh)irisColours=n.geometry.attributes.color;});assert(irisColours,'Natural iris shading must survive finish export');let amber=0;for(let i=0;i<irisColours.count;i++)if(irisColours.getX(i)>irisColours.getY(i)*1.5)amber++;assert(amber>irisColours.count*.5,'The iris must stay amber rather than white');
@@ -37,6 +44,7 @@ for(const m of meshes){
  }
 }
 assert(crestSamples>100&&goldSamples/crestSamples>.90,'Dorsal spike tips must be goldish rather than crimson');
+const teeth=j.materials.find(m=>m.name==='Ivory_Fangs')?.pbrMetallicRoughness;assert(teeth&&teeth.metallicFactor===0&&teeth.baseColorFactor[0]>teeth.baseColorFactor[1]&&teeth.baseColorFactor[1]>teeth.baseColorFactor[2],'Teeth must share one warm ivory, non-metallic material');
 const white=j.materials.find(material=>material.name?.startsWith('Ivory_Flowing_Mane'))?.pbrMetallicRoughness?.baseColorFactor;
 assert(white&&white[0]>white[1]&&white[1]>white[2]&&white[1]/white[0]>.6&&white[2]/white[0]>.3,'The mane must retain its previous warm ivory colour');
 for(const m of meshes)if(/^(Crimson_Sculpted_Scales|Ivory_Flowing_Mane|Warm_Gold_Detail)/.test(m.material.name)){const c=m.geometry.attributes.color;assert(c,'Sculpt relief must survive export');for(let i=0;i<c.count;i+=37)assert(Math.abs(c.getX(i)-c.getY(i))<.005&&Math.abs(c.getX(i)-c.getZ(i))<.005,'Relief must be neutral so anatomical palettes do not bleed')};

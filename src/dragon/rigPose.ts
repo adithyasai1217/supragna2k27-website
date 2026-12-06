@@ -155,12 +155,13 @@ export class RyuPose {
   private basis(u: number) {
     this.curve.getPointAt(u, this.position);
     this.curve.getTangentAt(u, this.tangent).normalize();
-    // Upright local frames keep the back above the belly on both sides of a
-    // curve. A small camera tilt makes vertical sections nonsingular, without
-    // rolling the entire dragon 180 degrees whenever the head changes direction.
-    this.normal.set(0, 1, 0.22).addScaledVector(this.tangent, -(this.tangent.y + this.tangent.z * 0.22)).normalize();
-    if (this.normal.lengthSq() < 0.000001) this.normal.set(0, 0, 1).addScaledVector(this.tangent, -this.tangent.z).normalize();
-    this.side.crossVectors(this.tangent, this.normal).normalize().negate();
+    // Keep a camera-facing depth axis along the entire route. Projecting world
+    // up independently at each joint flips the roll as a bend crosses vertical.
+    // This screen-plane frame follows turns without corkscrewing the skin.
+    this.side.set(0, 0, -1).addScaledVector(this.tangent, this.tangent.z);
+    if (this.side.lengthSq() < 0.000001) this.side.set(0, -1, 0).addScaledVector(this.tangent, this.tangent.y);
+    this.side.normalize();
+    this.normal.crossVectors(this.tangent, this.side).normalize();
   }
 
   mouth() { return { position: this.mouthPoint, direction: this.mouthDirection }; }
