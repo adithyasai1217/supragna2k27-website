@@ -5,6 +5,7 @@ import { Path, ctrlLength } from './path';
 import { Breath } from './breath';
 import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
+import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry } from './aboutFlight';
 
 /**
  * The home page dragon. One fixed canvas behind the content.
@@ -12,7 +13,7 @@ import { schoolRowPath } from './schoolRowPath';
  * Scroll moves the head along the path and an idle wave keeps it breathing.
  * Turns may extend off-screen so the body never gets squeezed against the viewport edge.
  */
-export default function DragonTrail() {
+export default function DragonTrail({ variant = 'default' }: { variant?: 'default' | 'about' }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
 
@@ -35,11 +36,14 @@ export default function DragonTrail() {
       vw = cv.clientWidth; vh = cv.clientHeight;
       dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.5 : 2);
       cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
-      W = Math.max(68, Math.min(144, vw * 0.105));
+      W = variant === 'about' ? aboutBodyWidth(vw) : Math.max(68, Math.min(144, vw * 0.105));
       d3.resize(vw, vh, Math.min(dpr, 1.75));
       L = d3.lengthFor(W);
       const sy = window.scrollY;
       const els = [...document.querySelectorAll<HTMLElement>('[data-dragon]')]
+        // Phones have no inter-column gutter: begin at the school medallions
+        // rather than drawing the long body across the introductory paragraphs.
+        .filter(el => !(variant === 'about' && vw <= 900 && el.hasAttribute('data-dragon-gutter')))
         .sort((a, b) => Number(a.dataset.dragon) - Number(b.dataset.dragon));
       if (!els.length) { path = null; return; }
       const ctrl: Pt[] = [];
@@ -57,15 +61,27 @@ export default function DragonTrail() {
       els.forEach((el, i) => {
         const r = el.getBoundingClientRect();
         const a = { x: r.left + r.width / 2, y: r.top + r.height / 2 + sy };
+        if (variant === 'about' && el.hasAttribute('data-dragon-gutter')) {
+          const split = el.closest('section')?.querySelector('.about-flight-copy');
+          if (split && vw > 900) {
+            const left = split.children[0].getBoundingClientRect(), right = split.children[1].getBoundingClientRect();
+            a.x = (left.right + right.left) / 2;
+          } else a.x = vw * 0.88;
+        }
         // A single flowing lane on phones leaves room for the rig's head and limbs.
         // Chasing each alternating medallion folded the larger body into itself.
         if (vw <= 760 && el.closest('.sch-path')) a.x = vw * 0.82;
         if (i === 0) {
-          ctrl.push(...dragonLeadIn(vw, vh, W, a));
+          if (variant === 'about') {
+            ctrl.push(...aboutLeadIn(a, L, vh, W));
+          } else ctrl.push(...dragonLeadIn(vw, vh, W, a));
         }
         if (i > 0) {
           const p = ctrl[ctrl.length - 1];
-          if (i === 1 && els[0].classList.contains('h-dragon-rest')) {
+          if (variant === 'about' && i === 1 && els[0].hasAttribute('data-dragon-gutter')) {
+            const title = el.closest('section')?.querySelector('.sec-head')?.getBoundingClientRect();
+            ctrl.push(...aboutSchoolEntry(p, a, title ? title.top + sy : a.y - vh * 0.4, W));
+          } else if (i === 1 && els[0].classList.contains('h-dragon-rest')) {
             ctrl.push(...heroDeparture(vh, W, p, a));
           } else if (Math.abs(a.y - p.y) > 220) {
             const swing = (i % 2 ? 1 : -1) * vw * 0.32;
@@ -165,7 +181,7 @@ export default function DragonTrail() {
       ro.disconnect();
       window.removeEventListener('scroll', kick);
     };
-  }, []);
+  }, [variant]);
 
   return (
     <>

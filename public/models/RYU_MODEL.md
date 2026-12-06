@@ -58,9 +58,11 @@ the smaller muzzle. Transition motion uses a faster head-to-tail wave with a
 nonzero tail envelope and delayed plume-joint flexion; the head stays anchored.
 The archived straight rig is also supported by the adapter.
 
-About uses `AboutDragon.tsx`: a prominent animated figure contained between its
-title band and explanatory copy. Its canvas scrolls with that panel and cannot
-cover the text or school medallions. Home and page-transition routes stay separate.
+About uses `AboutDragon.tsx` with the smaller `DragonTrail` About variant.
+Scroll moves the head through the introduction gutter, around the schools
+heading and behind the medallions; reversing scroll reverses its progress.
+On narrow screens the route starts at the schools to leave the introduction clear.
+Home and page-transition routes stay separate.
 
 Rebuild with Blender 5.3 and meshoptimizer's gltfpack:
 

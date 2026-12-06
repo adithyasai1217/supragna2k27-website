@@ -17,7 +17,8 @@ export default function AboutUs() {
       </PageMetadata>
       <AboutDragon />
       <section className="sp-section">
-        <div className="wrap in-split">
+        <span className="h-anchor about-intro-flight" data-dragon="0" data-dragon-gutter aria-hidden="true" />
+        <div className="wrap in-split about-flight-copy">
           <div className="sec-head">
             <span className="eyebrow">How it works</span>
             <h2 className="h-lg">One campus, <span className="gold">two days</span></h2>
