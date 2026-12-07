@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { schoolRowPath } from '../src/dragon/schoolRowPath.ts';
-import { Path } from '../src/dragon/path.ts';
+import { Path, followScroll } from '../src/dragon/path.ts';
 import { schoolFlightLane } from '../src/dragon/schoolFlightLane.ts';
 
 for (const width of [800, 1024, 1280, 1440, 1850, 1920]) {
@@ -34,5 +34,15 @@ for (const width of [390, 768, 1024, 1440, 2062, 2560]) {
       assert(Math.abs(dx / dy) < 2, `The school turn is too sharp at viewport width ${width}`);
     }
   }
+}
+for (const width of [68, 100, 144]) {
+  const step = 1 / 60;
+  assert.equal(followScroll(NaN, 625, step, width), 625);
+  for (const [previous, target] of [[300, 3200], [3200, 300]]) {
+    const next = followScroll(previous, target, step, width);
+    assert(Math.abs(next - target) <= width * .45 + 1e-9);
+    assert(Math.abs(followScroll(next, target, step, width) - target) < Math.abs(next - target));
+  }
+  assert(followScroll(600, 613, step, width) > 600 && followScroll(600, 613, step, width) < 613);
 }
 console.log('School-row path regression passed at six desktop widths: no reversed entrance or folded exit.');

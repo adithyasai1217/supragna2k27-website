@@ -70,3 +70,11 @@ export class Path {
 
 /** Arc length at control point i (each segment holds `perSeg` samples). */
 export const ctrlLength = (path: Path, i: number, perSeg = 24) => path.acc[Math.min(i * perSeg, path.acc.length - 1)] ?? 0;
+
+/** Preserve a little follow-through without letting the pose lag a viewport behind. */
+export function followScroll(current: number, target: number, dt: number, width: number) {
+  if (!Number.isFinite(current)) return target;
+  const limit = width * 0.45;
+  const remaining = (current - target) * Math.exp(-dt * 11);
+  return target + Math.max(-limit, Math.min(limit, remaining));
+}

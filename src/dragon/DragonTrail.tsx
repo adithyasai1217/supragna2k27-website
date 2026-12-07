@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Pt } from './draw';
 import { Dragon3D, loadDragon } from './dragon3d';
-import { Path, ctrlLength } from './path';
+import { Path, ctrlLength, followScroll } from './path';
 import { Breath } from './breath';
 import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
@@ -164,7 +164,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       }
       if (!reduce) t += dt;
       const tg = target();
-      s = reduce || !Number.isFinite(s) ? tg : s + (tg - s) * (1 - Math.exp(-dt * 11));
+      s = reduce ? tg : followScroll(s, tg, dt, W);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
       if (path) {
