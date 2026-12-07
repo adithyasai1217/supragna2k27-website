@@ -20,7 +20,7 @@ export const FEES = [
 
 export const SOCIALS = [
   { id: 'instagram', label: 'Instagram', handle: '@supragna_2k27', href: 'https://www.instagram.com/supragna_2k27/' },
-  { id: 'facebook', label: 'Facebook', handle: 'Supragna 2K27', href: 'https://www.facebook.com/search/top?q=Supragna%202K27' },
+  { id: 'facebook', label: 'Facebook', handle: 'Supragna 2K27', href: 'https://www.facebook.com/profile.php?id=61595533827037' },
   { id: 'x', label: 'X', handle: '@supragna_2k27', href: 'https://x.com/supragna_2k27' },
 ];
 
