@@ -2,6 +2,7 @@ import * as THREE from 'three';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
 export type RigPoint = { x: number; y: number; z: number };
+type DetailJoint = { bone: THREE.Bone; rest: THREE.Quaternion; axis: THREE.Vector3; phase: number; strength: number };
 
 /** Layout and route updates can briefly supply an empty or collapsed spine. */
 export function usableSpine(points: readonly RigPoint[], width?: number) {
@@ -30,6 +31,9 @@ export class RyuPose {
   private head?: THREE.Bone;
   private jawRotation = new THREE.Quaternion();
   private jawAxis = new THREE.Vector3(1, 0, 0);
+  private jawRest = new THREE.Quaternion();
+  private detailJoints: DetailJoint[] = [];
+  private detailRotation = new THREE.Quaternion();
   private actor: THREE.Object3D;
   private curve = new THREE.CatmullRomCurve3();
   private scale = 1;
@@ -74,6 +78,17 @@ export class RyuPose {
         node.matrixAutoUpdate = false;
       } else if (node.name === 'Jaw') this.jaw = node;
       else if (node.name === 'Head') this.head = node;
+
+      if (this.redDragon) {
+        const leg = /^(Fore|Hind)(Upper|Lower|Paw)([LR])$/.exec(node.name);
+        if (leg || node.name === 'Head') {
+          const phase = leg ? (leg[1] === 'Hind' ? 1.05 : 0) + (leg[3] === 'R' ? Math.PI : 0)
+            - (leg[2] === 'Upper' ? 0 : leg[2] === 'Lower' ? 0.55 : 1.05) : 0.7;
+          const strength = leg ? (leg[2] === 'Lower' ? 0.11 : 0.07) : 0.035;
+          const axis = new THREE.Vector3(1, 0, 0).transformDirection(node.matrixWorld.clone().invert());
+          this.detailJoints.push({ bone: node, rest: node.quaternion.clone(), axis, phase, strength });
+        }
+      }
     });
     // The new rig branches at the pelvis. Process parents before children.
     if (!this.redDragon) this.spine.sort((a, b) => a.z - b.z);
@@ -82,7 +97,7 @@ export class RyuPose {
         this.tailPlumes.push({ bone: node, axis: new THREE.Vector3(0, 0, -1).transformDirection(node.matrixWorld.clone().invert()) });
       }
     });
-    if (!this.head || (this.redDragon ? this.spine.length !== 15 : this.spine.length !== 33 || !this.jaw)) {
+    if (!this.head || !this.jaw || this.spine.length !== (this.redDragon ? 15 : 33)) {
       throw new Error('Dragon armature is incomplete');
     }
     if (this.native) {
@@ -101,8 +116,14 @@ export class RyuPose {
       }
     }
     const inverseHead = this.head.matrixWorld.clone().invert();
-    if (this.native && this.jaw) this.jawAxis.set(0, 0, -1).transformDirection(this.jaw.matrixWorld.clone().invert());
-    this.mouthLocal.copy(this.native ? new THREE.Vector3(-0.31, 0.165, 0) : new THREE.Vector3(0, 0.065, 0.94)).applyMatrix4(inverseHead);
+    if (this.native) this.jawAxis.set(0, 0, -1).transformDirection(this.jaw.matrixWorld.clone().invert());
+    if (this.redDragon) {
+      this.jawAxis.transformDirection(this.jaw.matrixWorld.clone().invert());
+      this.jawRest.copy(this.jaw.quaternion);
+    }
+    const mouth = this.redDragon ? new THREE.Vector3(0, 0.058, 0.923)
+      : this.native ? new THREE.Vector3(-0.31, 0.165, 0) : new THREE.Vector3(0, 0.065, 0.94);
+    this.mouthLocal.copy(mouth).applyMatrix4(inverseHead);
     this.forwardLocal.copy(this.native ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1)).transformDirection(inverseHead);
     this.mixer = new THREE.AnimationMixer(actor);
     for (const clip of clips) this.mixer.clipAction(clip).play();
@@ -122,7 +143,17 @@ export class RyuPose {
       }
     }
     // Hold the jaw open on its authored hinge during the transition's fire jet.
-    if (flight && this.jaw) {
+    if (this.redDragon && this.jaw) {
+      const opening = reduced ? -0.20 : flight ? 0.24 : -0.26 + this.jawOpen(false) * 0.73;
+      this.jawRotation.setFromAxisAngle(this.jawAxis, opening);
+      this.jaw.quaternion.copy(this.jawRest).multiply(this.jawRotation);
+      const cadence = this.time * Math.PI * 2 / (flight ? 1.15 : 3.75);
+      for (const joint of this.detailJoints) {
+        const amplitude = reduced ? 0 : joint.strength * (flight ? 1.4 : 0.7);
+        this.detailRotation.setFromAxisAngle(joint.axis, amplitude * Math.sin(cadence + joint.phase));
+        joint.bone.quaternion.copy(joint.rest).multiply(this.detailRotation);
+      }
+    } else if (flight && this.jaw) {
       this.jawRotation.setFromAxisAngle(this.jawAxis, this.native ? 0.24 : 0.065);
       if (this.native) this.jaw.quaternion.copy(this.jawRotation);
       else this.jaw.quaternion.multiply(this.jawRotation);

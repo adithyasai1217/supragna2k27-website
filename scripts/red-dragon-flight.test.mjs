@@ -10,12 +10,14 @@ globalThis.createImageBitmap = async () => ({ width: 1, height: 1 });
 const asset = await loadGeometry(await readFile('public/models/red-chinese-dragon.glb'));
 assert.equal(asset.animations.length, 1);
 assert.equal(asset.animations[0].name, 'Hair Wave Loop');
-assert.equal(asset.animations[0].tracks.length, 21);
+assert.equal(asset.animations[0].tracks.length, 22);
 
 const rig = new RyuPose(asset.scene, asset.animations);
 const mane = asset.scene.getObjectByName('ManeCrown03');
 const tuft = asset.scene.getObjectByName('TuftCenter03');
 const neck = asset.scene.getObjectByName('Neck02');
+const jaw = asset.scene.getObjectByName('Jaw');
+const foreleg = asset.scene.getObjectByName('ForeLowerL');
 const paths = [
   [{ x: 0, y: 400, z: 0 }, { x: 1200, y: 400, z: 0 }],
   [{ x: 0, y: 650, z: 0 }, { x: 800, y: 650, z: 0 },
@@ -32,11 +34,41 @@ for (const path of paths) {
 
   const maneRotation = mane.quaternion.clone();
   const tuftRotation = tuft.quaternion.clone();
+  const legRotation = foreleg.quaternion.clone();
   rig.update(path, 90, .65, false, true);
   assert(mane.quaternion.angleTo(maneRotation) > .01);
   assert(tuft.quaternion.angleTo(tuftRotation) > .01);
+  assert(foreleg.quaternion.angleTo(legRotation) > .01);
   const paused = mane.quaternion.clone();
   rig.update(path, 90, .65, true, true);
   assert(mane.quaternion.angleTo(paused) < .0001);
 }
+
 rig.dispose();
+
+const preview = await loadGeometry(await readFile('public/models/red-chinese-dragon.glb'));
+const breath = new RyuPose(preview.scene, preview.animations);
+const breathJaw = preview.scene.getObjectByName(jaw.name);
+let skin;
+preview.scene.traverse(node => { if (node.isSkinnedMesh) skin = node; });
+const joint = skin.skeleton.bones.indexOf(breathJaw);
+assert(joint >= 0, 'The jaw must be bound to the skin');
+const { skinIndex, skinWeight } = skin.geometry.attributes;
+const teeth = [];
+for (let i = 0; i < skinIndex.count && teeth.length < 12; i++) {
+  if (skinIndex.getX(i) === joint && skinWeight.getX(i) > .95) teeth.push(i);
+}
+assert.equal(teeth.length, 12);
+const sampleJaw = () => {
+  skin.skeleton.update();
+  return teeth.map(i => skin.getVertexPosition(i, new Vector3()).applyMatrix4(skin.matrixWorld));
+};
+breath.update(paths[0], 90, 0, false);
+const closed = breathJaw.quaternion.clone();
+const closedPoints = sampleJaw();
+breath.update(paths[0], 90, 1.8, false);
+assert(breathJaw.quaternion.angleTo(closed) > .30, 'The jaw must open during the breath');
+assert(sampleJaw().some((point, i) => point.distanceTo(closedPoints[i]) > 5), 'The lower jaw geometry must move');
+breath.update(paths[0], 90, 2.1, false);
+assert(breathJaw.quaternion.angleTo(closed) < .001, 'The jaw must settle after the breath');
+breath.dispose();
