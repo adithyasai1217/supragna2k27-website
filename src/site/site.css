@@ -70,3 +70,6 @@
 .sf-credit { margin-top: 14px; font-size: 13px; color: rgba(191, 169, 140, 0.75); }
 .sf-credit a { color: inherit; text-underline-offset: 3px; }
 .sf-credit a:hover { color: var(--gold-hi); }
+
+/* Keep the single header navigation control aligned to the right. */
+.sn-in > .sn-menu { margin-left: auto; }

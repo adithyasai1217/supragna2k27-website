@@ -5,8 +5,6 @@ import { SOCIALS } from '../data/festival';
 import { SocialIcon } from './SiteFooter';
 import './site.css';
 
-const BAR_LINKS = ['/events', '/aboutus', '/gallery', '/contact'];
-
 export default function SiteNav() {
   const go = useGo();
   const { pathname } = useLocation();
@@ -53,12 +51,6 @@ export default function SiteNav() {
             <span className="sn-word">SUPRAGNA</span>
             <span className="sn-year">2K27</span>
           </a>
-          <nav className="sn-links" aria-label="Primary">
-            {NAV_LINKS.filter(l => BAR_LINKS.includes(l.href)).map(l => (
-              <a key={l.href} href={siteHref(l.href)} onClick={link(l.href)} aria-current={pathname === l.href ? 'page' : undefined}>{l.label}</a>
-            ))}
-          </nav>
-          <a href={siteHref('/register')} className="btn sn-reg" onClick={link('/register')}>Register</a>
           <button ref={btn} className="sn-menu" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="sn-panel" onClick={() => setOpen(o => !o)}>
             <span className="sn-menu-lines" aria-hidden="true"><i /><i /></span>
             <span className="sn-menu-label">{open ? 'Close' : 'Menu'}</span>
