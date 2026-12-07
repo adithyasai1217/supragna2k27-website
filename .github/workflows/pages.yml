@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: node --experimental-strip-types --test scripts/intro-projection.test.mjs scripts/production-assets.test.mjs scripts/raster-assets.test.mjs
       - run: node --experimental-strip-types --test scripts/mobile-flight.test.mjs
+      - run: node --experimental-strip-types --test scripts/school-circle-flight.test.mjs
       - run: npm run test:security
       - run: npm run test:payments
       - run: npm run test:static-security
