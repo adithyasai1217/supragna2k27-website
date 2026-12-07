@@ -12,7 +12,7 @@ let model: Promise<GLTF> | undefined;
 /** Red Chinese Dragon with its Blender skin and hair animation. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/red-chinese-dragon.glb?v=gold-2`)
+    .loadAsync(`${import.meta.env.BASE_URL}models/red-chinese-dragon.glb?v=claws-3`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }

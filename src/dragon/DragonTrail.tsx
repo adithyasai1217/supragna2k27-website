@@ -159,9 +159,14 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (disposed) return;
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
+      if (document.querySelector('.tx[data-phase="opening"]')) {
+        // The transition owns the screen. Avoid skinning two dragons at once.
+        if (!reduce) raf = requestAnimationFrame(frame);
+        return;
+      }
       if (!reduce) t += dt;
-      const tg = target() + (reduce ? 0 : Math.sin(t * 0.9) * 12);
-      s = reduce || !Number.isFinite(s) ? tg : s + (tg - s) * (1 - Math.exp(-dt * 5));
+      const tg = target();
+      s = reduce || !Number.isFinite(s) ? tg : s + (tg - s) * (1 - Math.exp(-dt * 11));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
       if (path) {

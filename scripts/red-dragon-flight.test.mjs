@@ -83,4 +83,23 @@ assert(breathJaw.quaternion.angleTo(closed) > .30, 'The jaw must open during the
 assert(sampleJaw().some((point, i) => point.distanceTo(closedPoints[i]) > 5), 'The lower jaw geometry must move');
 breath.update(paths[0], 90, 2.1, false);
 assert(breathJaw.quaternion.angleTo(closed) < .001, 'The jaw must settle after the breath');
+
+for (const name of ['ForePawL', 'ForePawR', 'HindPawL', 'HindPawR']) {
+  const paw = preview.scene.getObjectByName(name);
+  const pawIndex = skin.skeleton.bones.indexOf(paw);
+  const tips = [];
+  for (let i = 0; i < skinIndex.count && tips.length < 24; i++) {
+    if (skinIndex.getX(i) === pawIndex && skinWeight.getX(i) > .995) tips.push(i);
+  }
+  assert.equal(tips.length, 24, `The claws must be attached to ${name}`);
+  const sampleTips = () => {
+    skin.skeleton.update();
+    const inverse = paw.matrixWorld.clone().invert();
+    return tips.map(i => skin.getVertexPosition(i, new Vector3()).applyMatrix4(skin.matrixWorld).applyMatrix4(inverse));
+  };
+  breath.update(paths[0], 90, 0, true);
+  const resting = sampleTips();
+  breath.update(paths[1], 90, .25, false, true);
+  assert(sampleTips().every((tip, i) => tip.distanceTo(resting[i]) < .004), `Claws stretch during flight on ${name}`);
+}
 breath.dispose();
