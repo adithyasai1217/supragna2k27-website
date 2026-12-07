@@ -1,6 +1,6 @@
 # SUPRAGNA 2K27 audit and fixes
 
-Date: 7 December 2026 (Asia/Calcutta). Base commit: e41abe9. Branch: codex/production-audit-fixes.
+Date: 7 December 2026 (Asia/Calcutta). Initial local base: e41abe9. Final remote base incorporated: f9ec178 (newer dragon/model work). Branch: codex/production-audit-fixes.
 
 ## Review status
 
@@ -13,7 +13,7 @@ Locations refer to this branch; line numbers identify the relevant implementatio
 | Severity | Confirmed issue / root cause | Fix / affected location |
 |---|---|---|
 | High | WebGLRenderer construction could throw from an active effect and disrupt the page. Model-load failures had no visual fallback. | Nullable renderer creation, themed static dragon/gate fallback and independent transition completion. `src/dragon/dragon3d.ts:22`, `src/dragon/DragonTrail.tsx:33`, `src/intro/Intro.tsx:36`, `src/transition/FireDragonTransition.tsx:44`. Unsupported WebGL and a failed model request were exercised in local test harnesses. |
-| High (performance) | Home animated and loaded the 9.50 MB dragon behind the opaque entry overlay. The intro also cloned a model it never displayed. | Mount the flight canvas only after entry, begin the shared model request during the gate exit, and instantiate the intro renderer without a dragon. `src/home/Home.tsx:41`, `src/intro/Intro.tsx:37`, `src/dragon/dragon3d.ts:78`. Normal flight quality and path math unchanged. |
+| High (performance) | Home animated and loaded the active dragon behind the opaque entry overlay. The intro also cloned a model it never displayed. | Mount the flight canvas only after entry, begin the shared model request during the gate exit, and instantiate the intro renderer without a dragon. `src/home/Home.tsx:41`, `src/intro/Intro.tsx:37`, `src/dragon/dragon3d.ts:79`. Normal flight quality and path math unchanged. |
 | Medium | Valid event-specific registration URLs were ignored, losing the user's context; arbitrary IDs were indistinguishable from valid links. | Resolve IDs against the actual school/department/event data, show an event-of-interest hint, reject mismatched IDs as a general-registration warning. This does not claim an event booking. `src/data/registrationContext.ts:5`, `src/pages/registration/Registration.tsx:29`. |
 | Medium | Editing and resubmitting a summary generated a different random reference, making reconciliation confusing. | Retain one CSPRNG reference for that mounted form and ignore submission after completion. `src/pages/registration/Registration.tsx:42`. Refresh/new tabs still create new references by design; no cross-device idempotency is claimed. |
 | Medium | Changing the URL's pass parameter on an already-mounted registration page did not update selection. | Synchronise an actual URL pass change and return to editable state. `src/pages/registration/Registration.tsx:43`. Fees remain Rs. 300 / Rs. 500. |
@@ -34,7 +34,7 @@ Locations refer to this branch; line numbers identify the relevant implementatio
 - `npm audit --audit-level=low`: zero known vulnerabilities across 314 installed packages at audit time.
 - `npx tsc -b`, `npm run lint`, default production build: passed.
 - Repository-prefix production build with GITHUB_PAGES=true: passed, including CSP/static/security checks. SITE_BASE=/ is the same root asset configuration exercised by the default build; custom-domain DNS remains unverified.
-- `node --experimental-strip-types --test scripts/*.test.mjs`: 34 tests passed, zero failed. Baseline had 28. Added coverage: all real event contexts/mismatches, phone formats, route shells, fire resources and long summary text.
+- `node --experimental-strip-types --test scripts/*.test.mjs`: 35 tests passed, zero failed after incorporating remote main. Initial baseline had 28; newer main added the red-dragon regression suite. Added coverage: all real event contexts/mismatches, phone formats, route shells, fire resources and long summary text.
 - Existing lead-in, school-row and transition flight regression scripts: passed at their configured nine/six/six viewport sets. Existing sculpt, bone weights, jaw, pupils, tongue, tail and About flight tests also passed. No model or flight path files changed.
 - Browser matrix: Home, registration, Events, all five schools, About, Contact, Sponsors, Media Partners and Brochure at widths 320, 375, 390, 430, 768, 1024, 1440, 1920. Initial 104-case overflow matrix found one Arts & Commerce failure; fixed and rechecked at 320px. Final summary text also checked at 320px. No broken images were observed in that matrix. This is a geometry/interaction check, not proof that every rendered pixel is perfect.
 - Browser workflow: empty form errors; one-day selection/day requirement; Rs. 300 QR/app reference; edit/resubmit preserves reference; Rs. 500 QR/app request; PNG download and visual inspection; event hint; named school dialog and Escape; entry dialog inert background; primary Contact transition; back, forward and refresh; repository-prefixed nav links and refresh. Normal-page console checks returned no errors.
@@ -43,7 +43,7 @@ Locations refer to this branch; line numbers identify the relevant implementatio
 
 ## Performance measurements
 
-The Home before/after pair isolates the hidden-dragon deferral during this audit, not every change relative to main. Single runs on this machine are indicative and variable. The intro is still present; these numbers do not describe the post-entry dragon flight workload.
+The Home before/after pair below was measured before incorporating the newer remote dragon. It isolates hidden-dragon deferral at that earlier stage; it is not a measurement of the final model or every change relative to current main. Final-current measurements are recorded separately below. Single runs on this machine are indicative and variable. The intro is still present; these numbers do not describe the post-entry dragon flight workload.
 
 | Metric | Home before deferral | Home after deferral | Registration audit |
 |---|---:|---:|---:|
@@ -56,9 +56,11 @@ The Home before/after pair isolates the hidden-dragon deferral during this audit
 | Speed Index | 7.2s | 4.1s | 2.0s |
 | Initial transfer | 10,520,669 bytes | 1,017,545 bytes | See local evidence |
 
-The final main JS chunk remains about 270.6 kB raw / 85.8 kB gzip. The lazy Three.js/dragon chunk remains about 683.6 kB raw / 174.3 kB gzip. The active GLB is 9,502,960 bytes, not the reported 10.75 MB. No mesh decimation, texture degradation or visual-quality reduction was performed. Unused-JavaScript and large-chunk warnings remain; lowering them safely needs further profiling of the cinematic experience.
+**Final after remote integration:** Home performance 46, LCP 6.7s, TBT 2,350ms, CLS 0, initial transfer about 995 KiB; registration performance 96, LCP 2.8s, TBT 30ms, CLS 0. Both had accessibility/best-practices/SEO 100; no failed network requests in those two Lighthouse runs. Optional agentic-browsing remained 50. These are local mobile lab runs, not field measurements.
 
-Local raw Lighthouse reports and compact timings are in ignored `tmp/audit-lighthouse-*.json` and `tmp/audit-performance-summary.json`. They are not production telemetry. Lighthouse's optional agentic-browsing category was 50 and is not included in the three 100 scores; its llms.txt/ARD suggestions were not implemented. Lab TBT is not field INP.
+The initial audited main JS chunk was about 270.6 kB raw / 85.8 kB gzip and its lazy Three.js/dragon chunk about 683.6 kB raw / 174.3 kB gzip. Initial local GLB was crimson-flight.glb (9,502,960 bytes). Final remote main now uses red-chinese-dragon.glb (11,267,536 bytes, about 10.75 MiB), which this audit preserves byte-for-byte. No mesh decimation, texture degradation or visual-quality reduction was performed. Unused-JavaScript and large-chunk warnings remain; lowering them safely needs further profiling of the cinematic experience.
+
+The initial matrix and historical performance pair predate remote integration; after integration, Home/About geometry, live-model rendering, fallback behaviour and flight regression tests were rechecked. Local raw Lighthouse reports and compact timings are in ignored `tmp/audit-lighthouse-*.json` and `tmp/audit-performance-summary.json`. They are not production telemetry. Lighthouse's optional agentic-browsing category was 50 and is not included in the three 100 scores; its llms.txt/ARD suggestions were not implemented. Lab TBT is not field INP.
 
 ## Security and hosting findings
 
@@ -75,9 +77,11 @@ Local raw Lighthouse reports and compact timings are in ignored `tmp/audit-light
 3. Home's mobile performance remains below target. The artistic entry, large high-detail model and Three.js cost still require device profiling. Optimisations that alter shaders, textures, model topology or cinematic timing need visual review; none were silently substituted.
 4. Firefox/WebKit, physical low-end Android, native UPI app handoff/payment, real settlement, native print UI, social-network crawler previews and multi-device GPU context restoration were not executed. Browser automation available for this audit was Chromium. Do not treat these as passed.
 5. Sponsor/media partner slots and missing organiser schedules/venues remain intentional placeholders. No official event facts were invented or altered. Earlier Robo War weight ambiguity remains an organiser question.
-6. Archived models dragon.glb (3,343,772 bytes), ryu-original.glb (18,558,168), ryu-rigged.glb (11,251,048) are not referenced by active src runtime code. They remain available as historical/source assets and are copied to dist, but are not automatically requested. Their deletion or moving them out of public was deferred to preserve supplied material and old URLs. No claim of reduced deployment artifact size is made.
+6. Archived models crimson-flight.glb (9,502,960 bytes), dragon.glb (3,343,772 bytes), ryu-original.glb (18,558,168), ryu-rigged.glb (11,251,048) are not referenced by active src runtime code. They remain available as historical/source assets and are copied to dist, but are not automatically requested. Their deletion or moving them out of public was deferred to preserve supplied material and old URLs. No claim of reduced deployment artifact size is made.
 7. Legacy components with obsolete routes exist but are not used by App's active route graph. They were not rewritten or deleted just to improve a scan score.
 
 ## References
 
 Vite's official deployment guidance distinguishes root/custom-domain base / from repository Pages /REPO/: https://vite.dev/guide/static-deploy.html#github-pages. Three.js API reference: https://threejs.org/docs/. All test results above come from actual commands/browser observations in this audit.
+
+PR: https://github.com/adithyasai1217/supragna2k27-website/pull/2 (draft, unmerged). Newer remote model/rig/path changes were merged into the audit branch; they are not audit modifications relative to current main.
