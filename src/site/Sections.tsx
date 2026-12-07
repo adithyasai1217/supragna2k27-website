@@ -6,42 +6,45 @@ import EventDetails from '../components/EventDetails';
 import { navContext } from '../navigationContext';
 import { DOCUMENT_EVENT_GROUPS } from '../data/documentEvents';
 
-export function CentralEventsGrid() {
+export function CentralEventsGrid({ compact = false }: { compact?: boolean }) {
   const go = useGo();
   const { goToPage } = useContext(navContext);
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<{ event: (typeof DOCUMENT_EVENT_GROUPS)[number]['events'][number]['event']; registrationHref: string } | null>(null);
   const [query, setQuery] = useState('');
   const openEvent = (entry: NonNullable<typeof selected>) => { setSelected(entry); dialog.current?.showModal(); };
+  const groups = DOCUMENT_EVENT_GROUPS.map(group => ({
+    group,
+    entries: group.events.filter(({ event }) => `${group.name} ${group.id} ${event.name} ${event.about}`.toLowerCase().includes(query.trim().toLowerCase())),
+  })).filter(({ entries }) => entries.length);
+  const CardTitle = compact ? 'h3' : 'h4';
+  const card = (entry: NonNullable<typeof selected>, group: (typeof DOCUMENT_EVENT_GROUPS)[number], index: number) => {
+    const { event: e, registrationHref: href } = entry;
+    return <li key={e.id}>
+      <a className="frame ce-card" href={siteHref(href)} aria-haspopup="dialog" onClick={event => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); openEvent(entry); }
+        else go(href)(event);
+      }}>
+        <span className="kanji ce-kanji" aria-hidden="true">{group.kanji}</span>
+        <span className="ce-num">{String(index + 1).padStart(2, '0')}</span>
+        {compact && <span className="ce-category fineprint">{group.name}</span>}
+        <CardTitle className="h-md">{e.name}</CardTitle>
+        <p>{e.about}</p>
+        <span className="ce-go">Rules &amp; details <span aria-hidden="true">→</span></span>
+      </a>
+    </li>;
+  };
   return (
     <>
     <label className="ce-search sc-search"><span className="fineprint">Find an event</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search event names, schools or departments" /></label>
-    {DOCUMENT_EVENT_GROUPS.map(group => {
-      const entries = group.events.filter(({ event }) => `${group.name} ${group.id} ${event.name} ${event.about}`.toLowerCase().includes(query.trim().toLowerCase()));
-      if (!entries.length) return null;
-      return <div className="ce-group" key={group.id}>
+    {compact ? <ul className="ce-grid ce-grid-compact">
+      {groups.map(({ group, entries }, i) => card(entries[0], group, i))}
+    </ul> : groups.map(({ group, entries }) => <div className="ce-group" key={group.id}>
       <h3 className="h-md ce-group-title">{group.name} <span className="fineprint">· {entries.length} events</span></h3>
       <ul className="ce-grid">
-      {entries.map((entry, i) => {
-        const { event: e, registrationHref: href } = entry;
-        return (
-          <li key={e.id}>
-            <a className="frame ce-card" href={siteHref(href)} aria-haspopup="dialog" onClick={event => {
-              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); openEvent(entry); }
-              else go(href)(event);
-            }}>
-              <span className="kanji ce-kanji" aria-hidden="true">{group.kanji}</span>
-              <span className="ce-num">{String(i + 1).padStart(2, '0')}</span>
-              <h4 className="h-md">{e.name}</h4>
-              <p>{e.about}</p>
-              <span className="ce-go">Rules &amp; details <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-        );
-      })}
-      </ul></div>;
-    })}
-    {!DOCUMENT_EVENT_GROUPS.some(group => group.events.some(({ event }) => `${group.name} ${group.id} ${event.name} ${event.about}`.toLowerCase().includes(query.trim().toLowerCase()))) && <p role="status">No events match “{query}”. Try another name or department.</p>}
+      {entries.map((entry, i) => card(entry, group, i))}
+      </ul></div>)}
+    {!groups.length && <p role="status">No events match “{query}”. Try another name or department.</p>}
     <dialog ref={dialog} className="sc-dialog" aria-label={selected ? `${selected.event.name} rules and details` : 'Event rules and details'} onClose={() => setSelected(null)} onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
       {selected && <div className="sc-dialog-in sc-central-details">
         <header className="sc-dialog-head"><div><span className="eyebrow">Festival competition</span><h2 className="h-lg">{selected.event.name}</h2></div><button className="sc-close" onClick={() => dialog.current?.close()} aria-label="Close">×</button></header>
