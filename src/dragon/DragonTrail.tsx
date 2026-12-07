@@ -6,6 +6,7 @@ import { Breath } from './breath';
 import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
 import { schoolFlightLane } from './schoolFlightLane';
+import { mobileBodyWidth, mobileFlightLane } from './mobileFlight';
 import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry, aboutCommitteeLane, aboutSchoolExitLane, aboutSchoolExit, aboutScrollStops } from './aboutFlight';
 
 /**
@@ -46,7 +47,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       vw = cv.clientWidth; vh = cv.clientHeight;
       dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.5 : 2);
       cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
-      W = variant === 'about' ? aboutBodyWidth(vw) : Math.max(68, Math.min(144, vw * 0.105));
+      W = vw <= 760 ? mobileBodyWidth(vw) : variant === 'about' ? aboutBodyWidth(vw) : Math.max(68, Math.min(144, vw * 0.105));
       d3.resize(vw, vh, Math.min(dpr, 1.75));
       L = d3.lengthFor(W);
       const sy = window.scrollY;
@@ -108,6 +109,9 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
             a.y = footer.top + sy + footer.height * 0.4;
           }
         }
+        if (vw <= 760 && !el.classList.contains('h-dragon-rest')) {
+          a.x = mobileFlightLane(a.y, vw, vh);
+        }
         if (i === 0) {
           if (variant === 'about') {
             ctrl.push(...aboutLeadIn(a, L, vh, W, el.hasAttribute('data-dragon-hero')));
@@ -117,7 +121,15 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         }
         if (i > 0) {
           const p = ctrl[ctrl.length - 1];
-          if (variant === 'about' && (el.hasAttribute('data-dragon-committee') || el.hasAttribute('data-dragon-footer'))) {
+          if (vw <= 760) {
+            // Intermediate stations keep long single-column sections from becoming a straight chute.
+            const gap = a.y - p.y;
+            const stations = Math.min(64, Math.ceil(gap / Math.max(180, vh * 0.24)));
+            if (gap > W * 4) for (let station = 1; station < stations; station++) {
+              const y = p.y + gap * station / stations;
+              ctrl.push({ x: mobileFlightLane(y, vw, vh), y });
+            }
+          } else if (variant === 'about' && (el.hasAttribute('data-dragon-committee') || el.hasAttribute('data-dragon-footer'))) {
             if (lastSchool && els[i - 1] === lastSchool) {
               profileAnchor = Math.max(0, ctrl.length - 2);
               ctrl.push(...aboutSchoolExit(p, a));

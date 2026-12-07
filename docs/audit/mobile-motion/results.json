@@ -1,0 +1,131 @@
+[
+  {
+    "name": "chromium",
+    "emulation": true,
+    "errors": [],
+    "samples": [
+      {
+        "y": 0,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 900,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 1800,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 2500,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 1800,
+        "overflow": false,
+        "ready": "ready"
+      }
+    ],
+    "gate": {
+      "opacity": 1,
+      "progress": 0.333
+    },
+    "transition": {
+      "frames": 29,
+      "min": 0.033,
+      "max": 0.967,
+      "largestStep": 0.03400000000000003
+    },
+    "passed": true
+  },
+  {
+    "name": "firefox",
+    "emulation": true,
+    "errors": [],
+    "samples": [
+      {
+        "y": 0,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 900,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 1800,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 2500,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 1800,
+        "overflow": false,
+        "ready": "ready"
+      }
+    ],
+    "gate": {
+      "opacity": 1,
+      "progress": 0.322
+    },
+    "transition": {
+      "frames": 32,
+      "min": 0.033,
+      "max": 0.99,
+      "largestStep": 0.03400000000000003
+    },
+    "passed": true
+  },
+  {
+    "name": "webkit",
+    "emulation": true,
+    "errors": [],
+    "samples": [
+      {
+        "y": 0,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 900,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 1800,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 2500,
+        "overflow": false,
+        "ready": "ready"
+      },
+      {
+        "y": 1800,
+        "overflow": false,
+        "ready": "ready"
+      }
+    ],
+    "gate": {
+      "opacity": 1,
+      "progress": 0.333
+    },
+    "transition": {
+      "frames": 29,
+      "min": 0.033,
+      "max": 0.967,
+      "largestStep": 0.03400000000000003
+    },
+    "passed": true
+  }
+]

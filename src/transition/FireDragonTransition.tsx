@@ -3,6 +3,7 @@ import { Dragon3D } from '../dragon/dragon3d';
 import { Breath } from '../dragon/breath';
 import { transitionFlight } from './flight';
 import { createFire } from './fire';
+import { mobileFlightStep, mobileTransitionWidth } from '../dragon/mobileFlight';
 import './transition.css';
 
 type Phase = 'idle' | 'closing' | 'waiting' | 'opening';
@@ -27,14 +28,14 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
   const fireCv = useRef<HTMLCanvasElement>(null);
   const dragonCv = useRef<HTMLCanvasElement>(null);
   const glCv = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ phase, start: performance.now(), done: false });
+  const state = useRef({ phase, start: performance.now(), elapsed: 0, done: false });
   const cb = useRef({ onClosed, onOpened });
   cb.current = { onClosed, onOpened };
   const key = (targetPageRef.current ?? '').split('?')[0].replace(/^\/|\/$/g, '');
   const [kanji, label] = TITLES[key] ?? ['道', 'SUPRAGNA'];
 
   useEffect(() => {
-    state.current = { phase, start: performance.now(), done: false };
+    state.current = { phase, start: performance.now(), elapsed: 0, done: false };
     root.current?.setAttribute('data-phase', phase);
   }, [phase]);
 
@@ -44,6 +45,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
     const d3 = Dragon3D.tryFor(glCv.current!);
     let vw = 0, vh = 0, dpr = 1, W = 66, body = 0;
     let flight: ReturnType<typeof transitionFlight> | null = null;
+    let prepared = false;
     let breath = new Breath();
     const resize = () => {
       const width = dc.clientWidth, height = dc.clientHeight;
@@ -53,9 +55,10 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
       fc.width = Math.max(1, Math.round(vw * 0.5)); fc.height = Math.max(1, Math.round(vh * 0.5));
       dc.width = Math.round(vw * dpr); dc.height = Math.round(vh * dpr);
       d3?.resize(vw, vh, Math.min(dpr, 1.5));
-      W = Math.max(66, Math.min(144, vw * 0.095));
+      W = vw <= 760 ? mobileTransitionWidth(vw) : Math.max(66, Math.min(144, vw * 0.095));
       body = d3?.lengthFor(W) ?? W * 16;
       flight = transitionFlight(vw, vh, body, W * 3);
+      root.current?.setAttribute('data-flight-ready', vw <= 760 && !prepared ? 'false' : 'true');
       breath = new Breath();
     };
     resize();
@@ -69,8 +72,28 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
     const frame = (now: number) => {
       const st = state.current;
       const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+      const phone = vw <= 760;
+      if (phone && !prepared && flight && (st.phase === 'waiting' || st.phase === 'opening')) {
+        if (d3?.ready) {
+          // Upload/compile the exact model outside the viewport, behind the fire cover.
+          d3.setSpine(flight.path.spine(flight.start - body, flight.start, W * 0.22).map(p => ({ ...p, z: 0 })));
+          d3.render();
+          prepared = true;
+        } else if (!d3 || ['failed', 'lost', 'unavailable'].includes(glCv.current?.dataset.dragonState ?? '')) prepared = true;
+        if (prepared) root.current?.setAttribute('data-flight-ready', 'true');
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+        // Closing/fire rendering must still run while an uncached model downloads.
+        if (prepared || st.phase === 'opening') return;
+        cancelAnimationFrame(raf);
+      }
+      if (phone && st.phase === 'opening') st.elapsed += mobileFlightStep(now - last);
       last = now;
-      const x = st.phase === 'closing' ? Math.min(1, (now - st.start) / CLOSE_MS) : st.phase === 'opening' ? Math.min(1, (now - st.start) / OPEN_MS) : 1;
+      const x = st.phase === 'closing' ? Math.min(1, (now - st.start) / CLOSE_MS) : st.phase === 'opening' ? Math.min(1, (phone ? st.elapsed : now - st.start) / OPEN_MS) : 1;
+      if (phone && st.phase === 'opening') {
+        root.current?.setAttribute('data-flight-progress', x.toFixed(3));
+        root.current?.style.setProperty('--flight-progress', String(x));
+      }
       const h = st.phase === 'closing' ? -0.3 + ease(x) * 1.8 : 1.5;
       let wipe = -1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
