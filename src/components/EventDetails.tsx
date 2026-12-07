@@ -21,7 +21,7 @@ export default function EventDetails({ event: e, onRegister }: { event: Competit
       <div><dt>When</dt><dd>{e.schedule}</dd></div>
       <div><dt>Where</dt><dd>{e.venue}</dd></div>
       <div><dt>Team</dt><dd>{e.teamSize}</dd></div>
-      {(e.eligibility || e.sourceDocument) && <div><dt>Eligibility</dt><dd>{e.eligibility || 'To be announced'}</dd></div>}
+      {(e.eligibility || e.sourceDocument) && <div><dt>Eligibility</dt><dd>{e.eligibility || 'Open to all students'}</dd></div>}
       {e.format && <div><dt>Event type</dt><dd>{e.format}</dd></div>}
       {e.awards && <div><dt>Awards</dt><dd>{e.awards}</dd></div>}
     </dl>

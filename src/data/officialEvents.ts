@@ -14,10 +14,10 @@ const faculty = (name: string, contact = '') => ({ name, contact, role: 'Faculty
 const student = (name: string, contact: string) => ({ name, contact, role: 'Student coordinator' });
 const event = (sourceDocument: string, id: string, name: string, about: string, details: Partial<CompetitionEvent> = {}): CompetitionEvent => ({
   id, name, about, sourceDocument, category: 'Technical', tagline: '',
-  prizePool: TBA, schedule: TBA, venue: TBA, teamSize: TBA, rules: [], coordinators: [], ...details,
+  prizePool: TBA, schedule: TBA, venue: TBA, teamSize: TBA, eligibility: 'Open to all students', rules: [], coordinators: [], ...details,
 });
 
-/** Only facts supplied in the seven organiser documents. Missing facts stay unconfirmed. */
+/** Supplied document facts, with the organiser's open-to-all default for unspecified eligibility. */
 export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { events: CompetitionEvent[] }> = {
   mba: {
     name: 'Business Management',

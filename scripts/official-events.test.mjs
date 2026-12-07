@@ -33,6 +33,7 @@ test('document-specific eligibility, timing and contest limits remain intact', (
   assert.equal(departments.eee.events[2].awards,'First prize only');
   assert.equal(departments.eie.events[0].coordinators[0].contact,'7661004666');
   assert.equal(departments.ce.events[2].eligibility,'Civil, Mechanical and Electrical students');
+  for(const e of [...departments.me.events,...departments.eie.events,central['robo-war']])assert.equal(e.eligibility,'Open to all students');
 });
 
 test('official replacements retain departments and leave unrelated events unchanged', () => {

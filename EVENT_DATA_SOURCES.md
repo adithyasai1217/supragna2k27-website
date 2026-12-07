@@ -19,6 +19,10 @@ team limits remain "To be announced". No new fee or registration condition has
 been inferred from these documents. Coordinator phone links use the digits in
 the source, with the Indian country code added for dialling.
 
+Following the organiser's subsequent instruction, events without a supplied
+eligibility restriction now say "Open to all students". Explicit eligibility
+requirements from the documents remain unchanged.
+
 The Mechanical document lists Lathe War after its initial four-event index;
 all five department events are included. Robo War is placed in central events,
 not duplicated as a Mechanical department event. Likewise, the ECE attachment
