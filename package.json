@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "node scripts/security-check.mjs && tsc -b && vite build && node scripts/route-shells.mjs && node scripts/check.mjs",
+    "build": "node scripts/security-check.mjs && tsc -b && vite build && node scripts/production-assets.mjs && node scripts/route-shells.mjs && node scripts/check.mjs",
     "security:check": "node scripts/security-check.mjs",
     "test:security": "node --test scripts/security-check.test.mjs",
     "test:payments": "node --experimental-strip-types --test scripts/payment-security.test.mjs",

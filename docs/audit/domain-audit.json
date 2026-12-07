@@ -1,0 +1,212 @@
+{
+  "/pages": {
+    "status": 200,
+    "data": {
+      "url": "https://api.github.com/repos/adithyasai1217/supragna2k27-website/pages",
+      "status": "built",
+      "cname": null,
+      "custom_404": false,
+      "html_url": "https://adithyasai1217.github.io/supragna2k27-website/",
+      "build_type": "workflow",
+      "source": {
+        "branch": "main",
+        "path": "/"
+      },
+      "public": true,
+      "protected_domain_state": null,
+      "pending_domain_unverified_at": null,
+      "https_enforced": true
+    }
+  },
+  "/actions/variables": {
+    "status": 200,
+    "data": {
+      "variables": [],
+      "total_count": 0
+    }
+  },
+  "supragna2k27.in:NS": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "supragna2k27.in.",
+        "type": 2
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 64.78.204.1."
+  },
+  "supragna2k27.in:A": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "supragna2k27.in.",
+        "type": 1
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 64.96.1.1."
+  },
+  "supragna2k27.in:AAAA": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "supragna2k27.in.",
+        "type": 28
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 64.78.205.1."
+  },
+  "supragna2k27.in:CNAME": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "supragna2k27.in.",
+        "type": 5
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 2620:171:813:1534:8::1."
+  },
+  "www.supragna2k27.in:NS": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "www.supragna2k27.in.",
+        "type": 2
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 64.96.1.1."
+  },
+  "www.supragna2k27.in:A": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "www.supragna2k27.in.",
+        "type": 1
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 64.96.1.1."
+  },
+  "www.supragna2k27.in:AAAA": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "www.supragna2k27.in.",
+        "type": 28
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 2620:57:4001::1."
+  },
+  "www.supragna2k27.in:CNAME": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "www.supragna2k27.in.",
+        "type": 5
+      }
+    ],
+    "Authority": [
+      {
+        "name": "in.",
+        "type": 6,
+        "TTL": 300,
+        "data": "ns.trs-dns.com. trs-ops.tucows.com. 1796651752 1800 900 604800 300"
+      }
+    ],
+    "Comment": "Response from 2620:171:813:1534:8::1."
+  }
+}

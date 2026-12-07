@@ -1,0 +1,128 @@
+{
+  "largeAssets": [
+    {
+      "path": "public/models/ryu-original.glb",
+      "bytes": 18558168,
+      "references": []
+    },
+    {
+      "path": "public/models/red-chinese-dragon.glb",
+      "bytes": 11267536,
+      "references": [
+        "src/dragon/dragon3d.ts"
+      ]
+    },
+    {
+      "path": "public/models/ryu-rigged.glb",
+      "bytes": 11251048,
+      "references": []
+    },
+    {
+      "path": "public/models/crimson-flight.glb",
+      "bytes": 9502960,
+      "references": []
+    },
+    {
+      "path": "public/images/samurai_dragon_bg.png",
+      "bytes": 3526753,
+      "references": [
+        "src/components/SupragnaBackground.tsx"
+      ]
+    },
+    {
+      "path": "public/sounds/bg-music2.mp3",
+      "bytes": 3463930,
+      "references": [
+        "src/home/Home.tsx",
+        "src/Supragna2K27Home.tsx"
+      ]
+    },
+    {
+      "path": "public/models/dragon.glb",
+      "bytes": 3343772,
+      "references": []
+    },
+    {
+      "path": "public/images/scroll_registration.png",
+      "bytes": 3022868,
+      "references": []
+    },
+    {
+      "path": "public/videos/ink-spread-2.gif",
+      "bytes": 2936181,
+      "references": [
+        "src/pages/landing/Landing.module.scss"
+      ]
+    },
+    {
+      "path": "public/images/supragna_dragon_logo.png",
+      "bytes": 2596012,
+      "references": []
+    },
+    {
+      "path": "public/images/department_frame.png",
+      "bytes": 2462813,
+      "references": [
+        "src/components/DepartmentCard.tsx"
+      ]
+    },
+    {
+      "path": "public/svgs/events/music.svg",
+      "bytes": 2400482,
+      "references": []
+    },
+    {
+      "path": "public/images/japanese-v2/logo.png",
+      "bytes": 2361045,
+      "references": []
+    },
+    {
+      "path": "public/images/registration_bg.png",
+      "bytes": 1923320,
+      "references": []
+    },
+    {
+      "path": "public/videos/dragon-reveal.gif",
+      "bytes": 1687984,
+      "references": [
+        "src/pages/components/mainHam/mainHam.module.scss",
+        "src/pages/components/mainHam/mainHam.tsx"
+      ]
+    },
+    {
+      "path": "public/images/landing/tree1.webp",
+      "bytes": 1604582,
+      "references": [
+        "src/pages/landing/Landing.tsx",
+        "src/pages/landingRevamp/LandingRevamp.tsx"
+      ]
+    },
+    {
+      "path": "public/images/japanese-v2/dragon.png",
+      "bytes": 1371695,
+      "references": []
+    },
+    {
+      "path": "public/images/scroll_mid.png",
+      "bytes": 1356388,
+      "references": []
+    },
+    {
+      "path": "public/images/scroll_top.png",
+      "bytes": 1242947,
+      "references": []
+    },
+    {
+      "path": "public/svgs/landing/crumpled-black-paper-texture.svg",
+      "bytes": 1108021,
+      "references": [
+        "src/pages/components/mainHam/mainHam.module.scss"
+      ]
+    }
+  ],
+  "deploymentBytes": {
+    "main": 125419851,
+    "previous": 125468200,
+    "optimized": 83268832
+  }
+}

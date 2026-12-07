@@ -1,0 +1,473 @@
+{
+  "introReady": 5583,
+  "clickToModelReadyMs": 87649.79999999702,
+  "tasks": [
+    {
+      "start": 444.5,
+      "duration": 60
+    },
+    {
+      "start": 1758.1000000014901,
+      "duration": 537
+    },
+    {
+      "start": 2337.2000000029802,
+      "duration": 406
+    },
+    {
+      "start": 3419.7000000029802,
+      "duration": 73
+    },
+    {
+      "start": 3492.89999999851,
+      "duration": 51
+    },
+    {
+      "start": 3547.7000000029802,
+      "duration": 82
+    },
+    {
+      "start": 3729.60000000149,
+      "duration": 67
+    },
+    {
+      "start": 3870,
+      "duration": 51
+    },
+    {
+      "start": 3924,
+      "duration": 132
+    },
+    {
+      "start": 4065.7000000029802,
+      "duration": 173
+    },
+    {
+      "start": 4259.89999999851,
+      "duration": 197
+    },
+    {
+      "start": 4476,
+      "duration": 253
+    },
+    {
+      "start": 4731.89999999851,
+      "duration": 266
+    },
+    {
+      "start": 5029,
+      "duration": 244
+    },
+    {
+      "start": 5318.70000000298,
+      "duration": 244
+    },
+    {
+      "start": 6037.89999999851,
+      "duration": 409
+    },
+    {
+      "start": 6460.89999999851,
+      "duration": 300
+    },
+    {
+      "start": 6861.10000000149,
+      "duration": 579
+    },
+    {
+      "start": 7490.5,
+      "duration": 471
+    },
+    {
+      "start": 8146.30000000447,
+      "duration": 123
+    },
+    {
+      "start": 8269.39999999851,
+      "duration": 181
+    },
+    {
+      "start": 8517.5,
+      "duration": 66
+    },
+    {
+      "start": 8585.80000000447,
+      "duration": 81
+    },
+    {
+      "start": 8705.39999999851,
+      "duration": 200
+    },
+    {
+      "start": 9056.5,
+      "duration": 848
+    },
+    {
+      "start": 9905.10000000149,
+      "duration": 2659
+    },
+    {
+      "start": 12677.20000000298,
+      "duration": 73
+    },
+    {
+      "start": 13992.70000000298,
+      "duration": 52
+    },
+    {
+      "start": 17885.89999999851,
+      "duration": 54
+    },
+    {
+      "start": 18263.60000000149,
+      "duration": 55
+    },
+    {
+      "start": 23318.5,
+      "duration": 58
+    },
+    {
+      "start": 23399.10000000149,
+      "duration": 60
+    },
+    {
+      "start": 23460.10000000149,
+      "duration": 63
+    },
+    {
+      "start": 23551,
+      "duration": 51
+    },
+    {
+      "start": 23641.10000000149,
+      "duration": 74
+    },
+    {
+      "start": 23775,
+      "duration": 59
+    },
+    {
+      "start": 23861.39999999851,
+      "duration": 59
+    },
+    {
+      "start": 24497.30000000447,
+      "duration": 97
+    },
+    {
+      "start": 24688.89999999851,
+      "duration": 64
+    },
+    {
+      "start": 24840.10000000149,
+      "duration": 54
+    },
+    {
+      "start": 25956.30000000447,
+      "duration": 65
+    },
+    {
+      "start": 26616,
+      "duration": 72
+    },
+    {
+      "start": 26930.89999999851,
+      "duration": 86
+    },
+    {
+      "start": 27071.80000000447,
+      "duration": 62
+    },
+    {
+      "start": 27339.5,
+      "duration": 76
+    },
+    {
+      "start": 27472.10000000149,
+      "duration": 55
+    },
+    {
+      "start": 27533.30000000447,
+      "duration": 68
+    },
+    {
+      "start": 27618.39999999851,
+      "duration": 52
+    },
+    {
+      "start": 27915.70000000298,
+      "duration": 61
+    },
+    {
+      "start": 28290.30000000447,
+      "duration": 60
+    },
+    {
+      "start": 28382.5,
+      "duration": 94
+    },
+    {
+      "start": 28811.39999999851,
+      "duration": 74
+    },
+    {
+      "start": 28906.20000000298,
+      "duration": 61
+    },
+    {
+      "start": 29129,
+      "duration": 53
+    },
+    {
+      "start": 29211.80000000447,
+      "duration": 63
+    },
+    {
+      "start": 29308.80000000447,
+      "duration": 101
+    },
+    {
+      "start": 29553.80000000447,
+      "duration": 52
+    },
+    {
+      "start": 29643.5,
+      "duration": 62
+    },
+    {
+      "start": 29819,
+      "duration": 62
+    },
+    {
+      "start": 29904.70000000298,
+      "duration": 89
+    },
+    {
+      "start": 30012.10000000149,
+      "duration": 52
+    },
+    {
+      "start": 30065.5,
+      "duration": 61
+    },
+    {
+      "start": 30845.80000000447,
+      "duration": 57
+    },
+    {
+      "start": 30998.30000000447,
+      "duration": 92
+    },
+    {
+      "start": 31116.30000000447,
+      "duration": 79
+    },
+    {
+      "start": 31292,
+      "duration": 74
+    },
+    {
+      "start": 31397.30000000447,
+      "duration": 53
+    },
+    {
+      "start": 31493.20000000298,
+      "duration": 73
+    },
+    {
+      "start": 31591.80000000447,
+      "duration": 50
+    },
+    {
+      "start": 31664.39999999851,
+      "duration": 86
+    },
+    {
+      "start": 31858.5,
+      "duration": 76
+    },
+    {
+      "start": 32042.5,
+      "duration": 77
+    },
+    {
+      "start": 32232,
+      "duration": 57
+    },
+    {
+      "start": 32310.70000000298,
+      "duration": 113
+    },
+    {
+      "start": 32512.60000000149,
+      "duration": 65
+    },
+    {
+      "start": 34920.80000000447,
+      "duration": 56
+    },
+    {
+      "start": 38871.39999999851,
+      "duration": 62
+    },
+    {
+      "start": 40844.5,
+      "duration": 56
+    },
+    {
+      "start": 45694.70000000298,
+      "duration": 52
+    },
+    {
+      "start": 51916.89999999851,
+      "duration": 73
+    },
+    {
+      "start": 52717.70000000298,
+      "duration": 76
+    },
+    {
+      "start": 57927.30000000447,
+      "duration": 89
+    },
+    {
+      "start": 58054.10000000149,
+      "duration": 95
+    },
+    {
+      "start": 58850.60000000149,
+      "duration": 59
+    },
+    {
+      "start": 59114,
+      "duration": 66
+    },
+    {
+      "start": 59232.30000000447,
+      "duration": 70
+    },
+    {
+      "start": 59422.5,
+      "duration": 60
+    },
+    {
+      "start": 59728.80000000447,
+      "duration": 53
+    },
+    {
+      "start": 60133.5,
+      "duration": 75
+    },
+    {
+      "start": 60209.80000000447,
+      "duration": 72
+    },
+    {
+      "start": 66825.10000000149,
+      "duration": 50
+    },
+    {
+      "start": 66891.80000000447,
+      "duration": 50
+    },
+    {
+      "start": 75448.30000000447,
+      "duration": 70
+    },
+    {
+      "start": 77010.30000000447,
+      "duration": 63
+    },
+    {
+      "start": 77958.70000000298,
+      "duration": 55
+    },
+    {
+      "start": 78339.5,
+      "duration": 52
+    },
+    {
+      "start": 78509,
+      "duration": 53
+    },
+    {
+      "start": 79516.60000000149,
+      "duration": 58
+    },
+    {
+      "start": 79586.89999999851,
+      "duration": 53
+    },
+    {
+      "start": 79840.10000000149,
+      "duration": 74
+    },
+    {
+      "start": 81269.60000000149,
+      "duration": 64
+    },
+    {
+      "start": 81574.80000000447,
+      "duration": 387
+    },
+    {
+      "start": 82016.70000000298,
+      "duration": 556
+    },
+    {
+      "start": 82573.60000000149,
+      "duration": 56
+    },
+    {
+      "start": 82992.10000000149,
+      "duration": 122
+    },
+    {
+      "start": 83114.60000000149,
+      "duration": 64
+    },
+    {
+      "start": 83184.89999999851,
+      "duration": 88
+    },
+    {
+      "start": 83392.60000000149,
+      "duration": 50
+    },
+    {
+      "start": 83501,
+      "duration": 50
+    },
+    {
+      "start": 83991.20000000298,
+      "duration": 177
+    },
+    {
+      "start": 84171.10000000149,
+      "duration": 51
+    },
+    {
+      "start": 84225.60000000149,
+      "duration": 56
+    },
+    {
+      "start": 84404.89999999851,
+      "duration": 345
+    },
+    {
+      "start": 84751.30000000447,
+      "duration": 6393
+    },
+    {
+      "start": 91166,
+      "duration": 1022
+    },
+    {
+      "start": 92199,
+      "duration": 1055
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:5184/models/red-chinese-dragon.glb?v=face-6"
+  ]
+}

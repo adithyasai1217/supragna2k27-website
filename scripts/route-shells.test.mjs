@@ -16,6 +16,8 @@ test('each public route has crawler metadata and retains prefixed production ass
       assert(html.includes('<title data-static-metadata>'));
       assert(html.includes('/supragna2k27-website/assets/app.js'));
       assert(!html.includes('content="old"'));
+      assert.equal(html.includes('rel="preload" as="image"'), route === '');
+      if (!route) assert(html.includes('/supragna2k27-website/images/intro/torii.webp'));
     }
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

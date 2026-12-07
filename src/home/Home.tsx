@@ -1,8 +1,8 @@
 import PageMetadata from '../site/PageMetadata';
-import { lazy, Suspense, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import bgMusic from '/sounds/bg-music2.mp3';
-import DragonTrail from '../dragon/DragonTrail';
+import DragonTrail from '../dragon/LazyDragonTrail';
 import SiteNav from '../site/SiteNav';
 import { useGo, siteHref } from '../site/nav';
 import SiteFooter from '../site/SiteFooter';
@@ -12,14 +12,15 @@ import { SakuraCanvas } from '../components/SakuraCanvas';
 import { FEES, FEST } from '../data/festival';
 import { DOCUMENT_EVENT_COUNT } from '../data/documentEvents';
 import './home.css';
+import Intro from '../intro/Intro';
 
-const Intro = lazy(() => import('../intro/Intro'));
 let introDone = false; // ponytail: once per page load; storage is banned by scripts/check.mjs
 
 export default function Home() {
   const go = useGo();
   const inApp = !!(useLocation().state as { startAnimation?: boolean } | null)?.startAnimation;
   const [intro, setIntro] = useState(!introDone && !inApp);
+  const [entering, setEntering] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
 
@@ -38,18 +39,17 @@ export default function Home() {
         <meta name="description" content="SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada. 19 & 20 February 2027. Seven central events and competitions across five schools." />
       </PageMetadata>
       {intro && (
-        <Suspense fallback={<div className="page-loading" role="status">SUPRAGNA 2K27</div>}>
           <Intro onEnter={() => {
+            setEntering(true);
             introDone = true; toggleMusic(true);
             // Begin loading during the gate exit, never animate a hidden dragon behind the intro.
             void import('../dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {});
           }} onDone={() => setIntro(false)} />
-        </Suspense>
       )}
-      <div inert={intro}>
+      <div inert={intro} style={intro && !entering ? { visibility: 'hidden' } : undefined}>
       <audio ref={el => { audio.current = el; if (el) el.volume = 0.2; }} src={bgMusic} preload="none" loop />
       <div className="sp-ground" aria-hidden="true" />
-      <SakuraCanvas />
+      <SakuraCanvas paused={intro && !entering} />
       {!intro && <DragonTrail />}
       <SiteNav />
 
@@ -67,7 +67,10 @@ export default function Home() {
           <div className="wrap h-hero-in" data-enter>
             <p className="eyebrow">Siddhartha Academy of Higher Education presents</p>
             <h1 className="h-crest">
-              <img src="/images/japanese-v2/logo.webp" width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority="high" />
+              <img src="/images/japanese-v2/logo.webp"
+                srcSet={`${siteHref('/images/japanese-v2/logo-620.webp')} 620w, ${siteHref('/images/japanese-v2/logo.webp')} 1774w`}
+                sizes="(max-width: 760px) min(620px, calc(100vw - 40px)), (max-width: 1265px) 49vw, 620px"
+                width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority={intro && !entering ? 'low' : 'high'} />
             </h1>
             <div className="h-date">
               <span>19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</span>

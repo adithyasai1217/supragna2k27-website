@@ -1,6 +1,6 @@
 import PageMetadata from '../site/PageMetadata';
 import PageShell from '../site/PageShell';
-import DragonTrail from '../dragon/DragonTrail';
+import DragonTrail from '../dragon/LazyDragonTrail';
 import { CentralEventsGrid } from '../site/Sections';
 import { useGo, siteHref } from '../site/nav';
 import { SCHOOLS } from '../data/festival';

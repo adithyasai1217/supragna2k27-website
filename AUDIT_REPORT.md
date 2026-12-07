@@ -1,93 +1,120 @@
-# SUPRAGNA 2K27 audit and fixes
+# SUPRAGNA 2K27 production audit
 
-Date: 7 December 2026 (Asia/Calcutta). Initial local base: e41abe9. Final remote base incorporated: f9ec178 (newer dragon/model work). Branch: codex/production-audit-fixes.
+Updated 7 December 2026, Asia/Calcutta. Branch: `codex/production-audit-fixes`. Review: [PR #2](https://github.com/adithyasai1217/supragna2k27-website/pull/2).
 
-## Review status
+## Status and boundaries
 
-Targeted fixes are ready for review. This is not an assertion that every device or production hosting configuration is verified. Main has not been modified or deployed by this audit. No backend, authentication, database or payment service was introduced. Official event data, dates, fees, bank/UPI details, dragon GLB, rig, authored animation and flight paths were preserved.
+This continues the existing audit and document-backed event update. It supersedes the earlier measurements and browser limitations in this file. No merge, production deployment, DNS, Pages setting, domain ownership or backend change was performed. The production website does not contain these pending PR changes yet.
 
-## Confirmed issues and changes
+The active red Chinese dragon GLB, original textures, rig, animation clips, jaw/eye mechanisms, claws, fangs, authored flight paths and normal transition timing are unchanged by this optimization. Official event facts, dates, fees and bank/UPI information remain unchanged. All original creative assets remain in the repository. Static payment summaries remain unverified and invalid for entry until organiser bank reconciliation.
 
-Locations refer to this branch; line numbers identify the relevant implementation entry point.
+## Measured performance
 
-| Severity | Confirmed issue / root cause | Fix / affected location |
-|---|---|---|
-| High | WebGLRenderer construction could throw from an active effect and disrupt the page. Model-load failures had no visual fallback. | Nullable renderer creation, themed static dragon/gate fallback and independent transition completion. `src/dragon/dragon3d.ts:22`, `src/dragon/DragonTrail.tsx:33`, `src/intro/Intro.tsx:36`, `src/transition/FireDragonTransition.tsx:44`. Unsupported WebGL and a failed model request were exercised in local test harnesses. |
-| High (performance) | Home animated and loaded the active dragon behind the opaque entry overlay. The intro also cloned a model it never displayed. | Mount the flight canvas only after entry, begin the shared model request during the gate exit, and instantiate the intro renderer without a dragon. `src/home/Home.tsx:41`, `src/intro/Intro.tsx:37`, `src/dragon/dragon3d.ts:79`. Normal flight quality and path math unchanged. |
-| Medium | Valid event-specific registration URLs were ignored, losing the user's context; arbitrary IDs were indistinguishable from valid links. | Resolve IDs against the actual school/department/event data, show an event-of-interest hint, reject mismatched IDs as a general-registration warning. This does not claim an event booking. `src/data/registrationContext.ts:5`, `src/pages/registration/Registration.tsx:29`. |
-| Medium | Editing and resubmitting a summary generated a different random reference, making reconciliation confusing. | Retain one CSPRNG reference for that mounted form and ignore submission after completion. `src/pages/registration/Registration.tsx:42`. Refresh/new tabs still create new references by design; no cross-device idempotency is claimed. |
-| Medium | Changing the URL's pass parameter on an already-mounted registration page did not update selection. | Synchronise an actual URL pass change and return to editable state. `src/pages/registration/Registration.tsx:43`. Fees remain Rs. 300 / Rs. 500. |
-| Medium | Phone validation discarded all non-digits, so letters embedded in an otherwise valid number were accepted. Inputs lacked required semantics and length bounds. | Reject invalid characters before normalisation; retain supported +91/0/formatting conventions. Add required and bounded inputs. `src/data/registrationConfig.ts:71`, `src/pages/registration/Registration.tsx:83`. |
-| Medium | Payment summary copy said access to all events even though some events have eligibility restrictions. | On-page and downloaded summaries explicitly retain event eligibility conditions and unverified/no-entry warnings. `src/pages/registration/Registration.tsx:166`, `src/pages/registration/ticket.ts:83`. |
-| Medium | Long words could exceed the PNG drawing area; names/college text was truncated to a fixed number of lines. | Character-wrap overlong words and size the canvas for all resulting lines. `src/pages/registration/ticket.ts:14`. |
-| Medium | The Arts & Commerce register button overflowed at 320px because its label could not shrink/wrap. | Bound width and allow wrapping. `src/components/school.css:62`. Rechecked: button right edge 292px within 320px viewport; document width 305px. |
-| Medium | Direct GitHub Pages /contact returned HTTP 404, relying on a React fallback. Static HTML lacked a page title/description/canonical and sharing metadata was always Home. | Generate 13 real route entry files with page titles, descriptions and canonical/social URLs, then let React own active metadata. Normalise trailing-slash canonicals. `scripts/route-shells.mjs:3`, `src/site/PageMetadata.tsx:10`, `src/UseCanonicalUrl.tsx:8`. Local root and repository-prefix builds tested. Production deployment remains pending approval. |
-| Medium | GitHub Pages build always used the repository prefix, incompatible with a root custom-domain deployment. | Add explicit SITE_BASE override to Vite and the Pages workflow. Empty defaults preserve existing repository Pages. `vite.config.ts:7`, `.github/workflows/pages.yml`. Set repository variable SITE_BASE to / only when custom-domain hosting is configured. No DNS or Pages settings changed. |
-| Medium | Intro props/textures were not disposed on cleanup. Fire shader compilation/link failure leaked allocated resources. | Dispose intro geometry/material/maps; delete fire shader/program objects on failure, release buffer/program on detach, avoid drawing lost contexts. `src/intro/Intro.tsx:99`, `src/transition/fire.ts:54`. Regression tests cover failure and cleanup. |
-| Medium | The renderer did not guard context loss, and motion preference changes were only read at mount. | Pause GPU render during loss/hidden document; restore canvas on recovery; subscribe/unsubscribe to reduced-motion changes; stop the trail frame work in hidden tabs. `src/dragon/dragon3d.ts:50`, `src/dragon/DragonTrail.tsx`. Native GPU restoration across devices remains unverified. |
-| Low | No keyboard skip link, unnamed event dialogs, and background controls remained keyboard-accessible behind the intro. | Add skip link/focusable main, dialog names, and inert background while entry dialog is open. `src/site/SiteNav.tsx:25`, `src/site/PageShell.tsx:13`, `src/site/Sections.tsx:35`, `src/components/SchoolDepartmentsPage.tsx:92`, `src/home/Home.tsx:50`. |
-| Low | Invalid favicon MIME type; no festival structured data. | Correct image/png type and add Event microdata using the existing official festival dates. `index.html:6`, `src/home/Home.tsx:61`. |
+Production preview, same Windows machine and installed Chrome, Lighthouse 13.7.0. Mobile uses Lighthouse's default simulated slow-mobile network and 4x CPU multiplier; desktop uses its desktop preset. Baselines are single runs; candidate values are medians of three runs per mode, measured sequentially without concurrent browser workloads. Comparisons use detached worktrees, not changes to main.
 
-## Validation executed
+| Version | Mode | Performance | LCP ms | TBT ms | CLS | Initial transfer bytes |
+|---|---|---:|---:|---:|---:|---:|
+| Main `f9ec178` | Mobile | 43 | 6761 | 5416 | 0 | 12,285,437 |
+| Main `f9ec178` | Desktop | 66 | 1308 | 1056 | 0.009574 | 12,285,437 |
+| Previous audit `7161402` | Mobile | 47 | 6692 | 2037 | 0 | 1,018,798 |
+| Previous audit `7161402` | Desktop | 75 | 1174 | 531 | 0.009574 | 1,018,798 |
+| Optimized candidate, three-run median | Mobile | 100 | 757 | 43 | 0 | 921,094 |
+| Optimized candidate, three-run median | Desktop | 100 | 667 | 0 | 0.000149 | 634,238 |
+| Final confirmation, lower machine benchmark | Mobile | 72 | 787 | 1931 | 0 | 921,231 |
+| Final confirmation, lower machine benchmark | Desktop | 79 | 739 | 458 | 0.000149 | 634,375 |
 
-- `npm ci`: successful after stopping the workspace's running Vite/esbuild process, which initially locked esbuild.exe. Existing lockfile used; no dependency upgrades.
-- `npm audit --audit-level=low`: zero known vulnerabilities across 314 installed packages at audit time.
-- `npx tsc -b`, `npm run lint`, default production build: passed.
-- Repository-prefix production build with GITHUB_PAGES=true: passed, including CSP/static/security checks. SITE_BASE=/ is the same root asset configuration exercised by the default build; custom-domain DNS remains unverified.
-- `node --experimental-strip-types --test scripts/*.test.mjs`: 35 tests passed, zero failed after incorporating remote main. Initial baseline had 28; newer main added the red-dragon regression suite. Added coverage: all real event contexts/mismatches, phone formats, route shells, fire resources and long summary text.
-- Existing lead-in, school-row and transition flight regression scripts: passed at their configured nine/six/six viewport sets. Existing sculpt, bone weights, jaw, pupils, tongue, tail and About flight tests also passed. No model or flight path files changed.
-- Browser matrix: Home, registration, Events, all five schools, About, Contact, Sponsors, Media Partners and Brochure at widths 320, 375, 390, 430, 768, 1024, 1440, 1920. Initial 104-case overflow matrix found one Arts & Commerce failure; fixed and rechecked at 320px. Final summary text also checked at 320px. No broken images were observed in that matrix. This is a geometry/interaction check, not proof that every rendered pixel is perfect.
-- Browser workflow: empty form errors; one-day selection/day requirement; Rs. 300 QR/app reference; edit/resubmit preserves reference; Rs. 500 QR/app request; PNG download and visual inspection; event hint; named school dialog and Escape; entry dialog inert background; primary Contact transition; back, forward and refresh; repository-prefixed nav links and refresh. Normal-page console checks returned no errors.
-- Failure harnesses (ignored tmp files): all WebGL contexts unavailable; GLB request returns 404; reduced-motion query enabled. Gate/dragon fallbacks appeared, content remained accessible, navigation completed, reduced-motion navigation had no transition overlay. Expected renderer/network errors in failure harnesses are not counted as clean normal-page consoles.
-- Lighthouse 13.7.0: mobile lab audits of local production preview, default simulated 4x CPU / slow mobile network. Scores and timings below. No real Android hardware or field INP measurement was available.
+After the final reduced-motion CSS and failed-module fallback changes, one confirmation run per mode measured mobile **72** (LCP 787ms, TBT 1931ms, CLS 0) and desktop **79** (LCP 739ms, TBT 458ms, CLS 0.000149). These lower scores are retained, not discarded. Lighthouse's machine benchmark index fell from about 3020 in the earlier candidate run to 587.5 in the mobile confirmation, suggesting substantial host performance variation; this is evidence of a confounder, not proof of its entire cause. Initial LCP remains below target, but the final confirmation does **not** establish the performance-score/TBT targets across slower conditions. Do not advertise a guaranteed 100 score. The three-run candidate medians and all final confirmations are separately recorded.
 
-## Performance measurements
+Accessibility, best practices and SEO were 100 in these runs. The separate optional agentic-browsing category was 50; its llms.txt/agent-description recommendations were not implemented. Full numeric run metadata and final confirmation are in [audit-performance-summary.json](audit-performance-summary.json). Baselines precede the 29-event catalogue follow-up; the optimized build includes it, so this is an end-to-end comparison, not an isolated experiment for each individual change.
 
-The Home before/after pair below was measured before incorporating the newer remote dragon. It isolates hidden-dragon deferral at that earlier stage; it is not a measurement of the final model or every change relative to current main. Final-current measurements are recorded separately below. Single runs on this machine are indicative and variable. The intro is still present; these numbers do not describe the post-entry dragon flight workload.
+**These are initial navigation/intro measurements, not a claim that the full dragon is interactive in 757ms.** Lighthouse does not count canvas drawing as LCP and does not press Enter. The gate rise/exit, entry interaction and full dragon remain. Previously Home also loaded behind the opaque intro; it is now visibility-hidden until entry begins, then revealed during the same exit. Transfer varies with DPR and responsive logo selection. Actual slow-device post-entry measurements are documented below.
 
-| Metric | Home before deferral | Home after deferral | Registration audit |
-|---|---:|---:|---:|
-| Performance score | 38 | 47 | 96 |
-| Accessibility / best practices / SEO | 100 / 100 / 100 | 100 / 100 / 100 | 100 / 100 / 100 |
-| FCP | 0.8s | 0.8s | 0.8s |
-| LCP | 53.2s | 6.6s | 2.8s |
-| Total blocking time | 11,270ms | 1,990ms | 40ms |
-| CLS | 0 | 0 | 0 |
-| Speed Index | 7.2s | 4.1s | 2.0s |
-| Initial transfer | 10,520,669 bytes | 1,017,545 bytes | See local evidence |
+The main application chunk is approximately 270.88 kB raw / 85.86 kB gzip; the separately loaded Three.js/dragon chunk is 685.72 kB raw / 175.01 kB gzip. The latter still triggers Vite's >500 kB warning. Code splitting avoids this cost on the entry screen, but does not eliminate it when the dragon is needed. No artistic shader, texture-resolution, DPR or model-quality downgrade was made to hide this cost.
 
-**Final after remote integration:** Home performance 46, LCP 6.7s, TBT 2,350ms, CLS 0, initial transfer about 995 KiB; registration performance 96, LCP 2.8s, TBT 30ms, CLS 0. Both had accessibility/best-practices/SEO 100; no failed network requests in those two Lighthouse runs. Optional agentic-browsing remained 50. These are local mobile lab runs, not field measurements.
+## Confirmed issues and implemented fixes
 
-The initial audited main JS chunk was about 270.6 kB raw / 85.8 kB gzip and its lazy Three.js/dragon chunk about 683.6 kB raw / 174.3 kB gzip. Initial local GLB was crimson-flight.glb (9,502,960 bytes). Final remote main now uses red-chinese-dragon.glb (11,267,536 bytes, about 10.75 MiB), which this audit preserves byte-for-byte. No mesh decimation, texture degradation or visual-quality reduction was performed. Unused-JavaScript and large-chunk warnings remain; lowering them safely needs further profiling of the cinematic experience.
+| Finding | Change and reason |
+|---|---|
+| Entry screen imported Three.js, created a WebGL renderer and PMREM environment for flat sun/glow/gate planes | `src/intro/Intro.tsx` and new `src/intro/stage.ts` use Canvas2D with the equivalent original projection, gate dimensions, sun/glow parameters and timing. Projection regression checks old math at five viewports and multiple rise/exit times. The original gate vector is preserved for the page transition zoom. |
+| SVG turbulence had expensive first rasterization even after removing Three.js | Bake the original gate and background noise at their existing raster sizes. `scripts/bake-intro-assets.mjs`, `scripts/assets/*`, `public/images/intro/*`, `src/styles/theme.css`. Visible pixels match native SVG raster exactly; invisible RGB in fully transparent pixels may differ. SHA manifests guard the sources and results. |
+| Home paint/petals competed with the opaque intro | `src/home/Home.tsx` hides only the covered Home subtree until entry starts and pauses its Sakura canvas. `inert` is retained. The logo's priority rises when entry starts. Content appears during the original fade; no additional click or wait is introduced. |
+| Home/About/Events content depended on fetching the renderer module | `src/dragon/LazyDragonTrail.tsx` separates page content from decorative 3D loading, with a static fallback only on a failed renderer download. `src/App.tsx` / `src/transition/FallbackTransition.tsx` allow navigation to complete if the transition dependency fails. Normal cinematic rendering is unchanged. |
+| GPU frames submitted for an empty/not-ready dragon | `src/dragon/dragon3d.ts` skips empty GPU renders and clears once after a visible actor hides. It adds testable ready/lost/failure state without changing pose/path math or the shared model-request cache. |
+| Petals continued after live motion-preference changes and did needless hidden-document work | `src/components/SakuraCanvas.tsx` subscribes to reduced motion/visibility, cancels/clears appropriately and resumes one loop. Fine-pointer intro pulse also now obeys reduced motion. Normal petal density, shapes and motion are preserved. |
+| Small displays fetched only the full logo; favicon used a large artwork source | `scripts/optimize-responsive-images.mjs`, responsive 620px logo and 64px favicon. The original 1774px logo remains the high-density option; no original image is overwritten. Home-only gate preload in `scripts/route-shells.mjs` respects deployment base. |
+| Four archived, non-runtime GLBs inflated every deployment | `scripts/production-assets.mjs` excludes only their output copies after build, guarded against runtime references. Sources remain untouched. Opt in with `INCLUDE_ARCHIVED_ASSETS=true` for historical URLs. |
+| Editing after payment could invite another transfer | Registration adds an explicit instruction to retain the original reference/UTR and ask an organiser before changing the pass or paying again. Fees and payment logic are unchanged. |
+| Apache policy repeated a directive | Removed only the duplicate Permissions-Policy line. This does not make Apache configuration effective on GitHub Pages. |
 
-The initial matrix and historical performance pair predate remote integration; after integration, Home/About geometry, live-model rendering, fallback behaviour and flight regression tests were rechecked. Local raw Lighthouse reports and compact timings are in ignored `tmp/audit-lighthouse-*.json` and `tmp/audit-performance-summary.json`. They are not production telemetry. Lighthouse's optional agentic-browsing category was 50 and is not included in the three 100 scores; its llms.txt/ARD suggestions were not implemented. Lab TBT is not field INP.
+### Visual comparison
 
-## Security and hosting findings
+The entry screen was compared to the previous audit build at 390x844 after the rise settled. Mean absolute channel delta: 0.833/255; 8,045 of 329,160 pixels exceeded a 15-channel delta. Screenshots were visually inspected: gate shape, scale, sun, typography and spacing retained; minor browser raster/glow/antialiasing differences remain. This is not a claim of identical pixels on every GPU.
 
-- The existing private-credential/source-map checks pass. No new secret, backend configuration or third-party script was introduced. Public bank/UPI/contact data remains intentionally public for manual payment; hiding it in JavaScript cannot make it secret.
-- Existing CSP remains unchanged, including no executable inline script or unsafe-eval allowance. React style-attribute and local WASM exceptions remain narrowly scoped. Existing noreferrer/noopener protections are retained.
-- Actual GitHub Pages /contact response included HSTS but returned 404 and did not include the repository's configured response CSP, frame protection, nosniff or Permissions-Policy headers. `_headers` and `.htaccess` cannot configure GitHub Pages. HTML meta CSP remains active. Model cache policy was added to `_headers` for hosts that support it; it does not change GitHub's caching policy.
-- Custom domain https://supragna2k27.in/ and /contact failed DNS resolution here; an independent web fetch also could not access it. This is an environment-observed blocker, not proof of worldwide outage. Its TLS, headers, routing and cache behaviour cannot be certified.
-- Static payment summaries remain forgeable and are never admission passes. UPI fields can be edited in the payer app. Organiser settlement reconciliation is mandatory. See PAYMENT_ARCHITECTURE_RECOMMENDATION.md for a separately documented future design, not an implemented backend.
+[Before](docs/audit/previous-intro.png) / [optimized](docs/audit/optimized-intro.png). The original SVG and model are preserved; only the entry renderer implementation and reusable rasterization changed. No current renderer should be described as a new or simplified dragon.
 
-## Remaining work / approval boundaries
+## Asset investigation
 
-1. Review and approve this PR before merging or deploying. Main is unchanged.
-2. Verify custom-domain DNS/hosting ownership and configure SITE_BASE=/ only for a root deployment. For response security headers, use an appropriately configured CDN/static host; no migration or DNS change was made.
-3. Home's mobile performance remains below target. The artistic entry, large high-detail model and Three.js cost still require device profiling. Optimisations that alter shaders, textures, model topology or cinematic timing need visual review; none were silently substituted.
-4. Firefox/WebKit, physical low-end Android, native UPI app handoff/payment, real settlement, native print UI, social-network crawler previews and multi-device GPU context restoration were not executed. Browser automation available for this audit was Chromium. Do not treat these as passed.
-5. Sponsor/media partner slots and missing organiser schedules/venues remain intentional placeholders. No official event facts were invented or altered. Earlier Robo War weight ambiguity remains an organiser question.
-6. Archived models crimson-flight.glb (9,502,960 bytes), dragon.glb (3,343,772 bytes), ryu-original.glb (18,558,168), ryu-rigged.glb (11,251,048) are not referenced by active src runtime code. They remain available as historical/source assets and are copied to dist, but are not automatically requested. Their deletion or moving them out of public was deferred to preserve supplied material and old URLs. No claim of reduced deployment artifact size is made.
-7. Legacy components with obsolete routes exist but are not used by App's active route graph. They were not rewritten or deleted just to improve a scan score.
+Deployment bytes: main 125,419,851; previous audit 125,468,200; optimized approximately 83.27 million. Most reduction is 42,655,948 bytes of archived model output, not a reduction in the active dragon download. See [asset inventory](docs/audit/asset-inventory.json).
 
-## References
+| Archived model, still in public/source | Bytes excluded from default dist |
+|---|---:|
+| crimson-flight.glb | 9,502,960 |
+| dragon.glb | 3,343,772 |
+| ryu-original.glb | 18,558,168 |
+| ryu-rigged.glb | 11,251,048 |
 
-Vite's official deployment guidance distinguishes root/custom-domain base / from repository Pages /REPO/: https://vite.dev/guide/static-deploy.html#github-pages. Three.js API reference: https://threejs.org/docs/. All test results above come from actual commands/browser observations in this audit.
+No active src runtime reference uses these models; model regression tests still read the preserved files. After a future deployment their historical model URLs will stop serving unless the opt-in is used. No permanent source deletion occurred. Other large retired art and legacy-component assets were conservatively retained; a text reference is not proof of an active route dependency.
 
-PR: https://github.com/adithyasai1217/supragna2k27-website/pull/2 (draft, unmerged). Newer remote model/rig/path changes were merged into the audit branch; they are not audit modifications relative to current main.
+The active `red-chinese-dragon.glb` is 11,267,536 bytes and already uses meshopt compression, quantization and WebP textures. Its three images are 4096x4096, 4096x4096 and 2048x2048. Whole-file gzip: 10,676,811 bytes; Brotli q6: 10,664,908 bytes, only about 5% saving. A second lossy compression or lower-resolution texture/model derivative was not substituted. Decoded RGBA textures alone are approximately 144 MiB before mipmaps and other GPU resources.
 
-## Event catalogue follow-up (7 December 2026)
+## Browser, interaction and failure verification
 
-At the owner's explicit request, the Home/Events competition section now displays the 29 events from all seven supplied documents instead of the earlier seven-card central list. Groups retain central/school/department identities, and every card opens the existing source-backed details. Registration links retain the matching school, department and event ID. A search supports names, department codes and descriptions. No source event rules, prices or payment details were rewritten.
+Actual headless Playwright engines installed and launched: Chromium 159.0.8154.6, Firefox 159.0, WebKit 27.2. WebKit is a Playwright engine build, not proof of branded Safari behavior on Apple hardware. Pixel 7 and iPhone 13 profiles are emulation, not physical devices.
 
-This content follow-up is additional to the audit measurements above; those Lighthouse results describe the earlier audit commit, not a new performance measurement of the expanded catalogue. Added a catalogue regression covering all 29 unique events, all seven sources and valid registration contexts. Browser checked 29 cards, Business Management search, Corporate Chanakya details and registration context, empty search results/reset and overflow at 320/390/768/1440px.
+The production suite checks all 13 active pages at widths 320, 375, 390, 430, 768, 1024, 1440 and 1920 in all three engines: 312 geometry cases. It checks horizontal overflow, missing images, school dialogs and Escape, all 29 event cards, Management search/details, registration context, empty-form errors, one-day/day selection, 300/500 UPI amount, stable edit/resubmit reference, PNG download, primary navigation, history and refresh. Native `WEBGL_lose_context` loss/restoration, WebGL unavailable, model 404 and reduced-motion navigation were exercised. The browser report distinguishes expected fault-test errors from normal-page errors.
+
+A WebKit screenshot helper attempts to inject an inline stylesheet which the strict CSP blocks. That warning is classified only during the screenshot call; CSP was not weakened. Normal-page console errors and failed network requests are reported separately. The first final WebKit run completed 26 functional cases but logged one access-control diagnostic when the harness abandoned an in-flight GLB during hard navigation. That run is retained in the evidence. A focused final WebKit rerun awaited model readiness before hard navigation: 26 cases passed with no console errors or failed responses. Earlier harness timing/target mistakes were also corrected; this does not claim that interrupted requests never produce browser diagnostics.
+
+Final Chromium, Firefox and focused WebKit runs each passed 26 cases, including renderer/core-chunk failures. Android and iPhone emulation also passed. Final results and any supplemental checks are recorded in [browser results](docs/audit/browser-results.json). These are geometry and workflow tests, not a guarantee that every rendered angle or external app works perfectly. Native UPI handoff/settlement, physical low-end devices, native print dialogs, social crawler rendering and field INP remain untested.
+
+### Slow mobile and CPU simulation
+
+A separate Chromium Pixel 7 emulation applies actual CDP network throttling (200,000 bytes/s download, 150ms latency) and 4x CPU slowdown. An initial cold run measured 7.63 seconds until the intro text was fully opaque and approximately 87.21 seconds from Enter to decoded/cloned model-ready signal, with a maximum observed post-entry main-thread task around 6.68 seconds. This signal is not proof that every GPU upload/first frame has completed. Download, high-resolution texture decode/upload and shader setup remain expensive; the timing is from software/headless emulation, not physical hardware or a field percentile.
+
+The diagnostic run subsequently reached Contact and About without another GLB request, then hit a harness mistake querying Home-only petals on About. Its partial timing is retained as such. A subsequent throttled run measured 5.58 seconds to opaque intro text and 87.65 seconds to model-ready; Contact/About/Home navigation and single-request checks passed, then failed a fixed 350ms canvas-clear assertion under load (the final signal-based run below confirms delayed completion). That failure is not represented as a complete pass. A focused no-WebGL motion test passed clear, pause and resume in Chromium, Firefox and WebKit (see [motion-results.json](docs/audit/motion-results.json)); expected GLB failure was injected there to isolate the petals. The corrected signal-based final run completed successfully: intro text fully opaque in 10.33s, Enter to model-ready 88.51s, one GLB request through Contact/About/Home navigation, maximum observed post-entry task 5.787s, and successful petal clear/pause/resume. Reduced-motion clear took 3.942s under this load, so a functional pass does not imply immediate responsiveness on slow hardware. See [slow-device-results.json](docs/audit/slow-device-results.json); earlier partial evidence is retained in [slow-device-partial.json](docs/audit/slow-device-partial.json). The slow cold-load limitation is real even though initial Lighthouse targets pass. Further material/texture/model quality changes would require a separately reviewed artistic trade-off. No spinner-only or static-dragon substitute was used in successful normal rendering.
+
+## Registration and static security
+
+The existing regression suites continue to cover CSPRNG references, 300/500 amounts and QR decoding, mismatched event IDs, phone/email/form validation, invalid characters, long names and summaries. In each browser the form was edited and resubmitted with the original reference retained. The on-page summary and downloaded PNG retain explicit PAYMENT NOT VERIFIED / NOT VALID FOR ENTRY wording and source event eligibility conditions.
+
+A static site cannot authenticate a summary, verify settlement, enforce UPI request amounts, stop an edited screenshot, or provide authoritative multi-tab/cross-device idempotency. Organisers must match the actual bank credit, correct recipient, amount, reference/UTR and attendee, then maintain a controlled approval/admission register. See [PAYMENT_ARCHITECTURE_RECOMMENDATION.md](PAYMENT_ARCHITECTURE_RECOMMENDATION.md). No secrets, server signing keys, Firebase, authentication, database or gateway were added. Public banking/contact fields are intentionally public. Client-side cryptography is not represented as payment verification.
+
+`npm ci` succeeded with the existing lockfile. `npm audit --audit-level=low` reported zero known vulnerabilities among 314 installed packages. Build-time source/public/dist scans continue to block private credentials and published source maps. Zero known audit advisories does not establish absence of all vulnerabilities.
+
+## Domain and headers
+
+`supragna2k27.in` and `www` returned public DNS NXDOMAIN (Google DNS and Cloudflare/Windows resolver checks). GitHub's Pages API reported `cname: null`, workflow deployment, HTTPS enabled at the repository URL; Actions variables were empty, so SITE_BASE is unset. There is no source CNAME file; for this Actions deployment, configuring Pages is required and simply adding a CNAME file is not a fix. The custom domain fails before HTTP/TLS, not because of a React route or a local browser-only failure. Domain ownership/registration status is not inferred from NXDOMAIN.
+
+The repository URL responded HTTPS 200 and supplied HSTS max-age=31556952. Response CSP, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy were absent. Supported HTML meta CSP and strict-origin-when-cross-origin referrer policy remain. `_headers` and `.htaccess` are not enforced by GitHub Pages; frame-ancestors cannot be supplied through meta. A CDN/compatible static host is required for the missing response policies. No ineffective substitute or weakened CSP was introduced.
+
+Canonical/social URLs deliberately still target the intended `https://supragna2k27.in` domain, so they currently point at an unresolved host. This SEO limitation remains until the owner either configures that domain or approves a permanent switch of public URLs to repository Pages. Root, repository-prefix (GITHUB_PAGES=true), and explicit custom-root (GITHUB_PAGES=true, SITE_BASE=/) builds passed. Chromium checked all 13 generated route files for HTTP 200 in each Pages variant, deployment-prefixed local assets, registration refresh and Home navigation/art loading; no failed asset responses were observed. Evidence: [base-build-results.json](docs/audit/base-build-results.json). Root/repository base support is in code; local success cannot prove live custom-domain TLS, assets, redirects or direct routes before DNS/Pages setup. Existing live direct-route behavior is not changed until PR deployment.
+
+Exact manual steps, approval boundaries and official GitHub instructions: [DEPLOYMENT_RECOMMENDATIONS.md](DEPLOYMENT_RECOMMENDATIONS.md). No domain, hosting, merge or deployment action was taken.
+
+## Reproduction and evidence
+
+- `npm ci`, `npm audit --audit-level=low`, `npm run lint`, `npx tsc -b`, `npm run build`.
+- `node --experimental-strip-types --test scripts/*.test.mjs`: 39 passing tests, zero failures at this revision; final lint and credential scans also passed.
+- `node scripts/test_dragon_lead_in.mjs`, `node scripts/test_school_row_path.mjs`, `node scripts/test_transition_flight.mjs`: nine/six/six viewport sets passed.
+- CI now includes the new intro projection, raster manifest and archive-exclusion tests plus the existing model/flight suites. Original creative assets are still available to those tests.
+- For optional browser QA, install Playwright outside the production dependencies, install its three engines, set PLAYWRIGHT_MODULE to the absolute/local module entry, optionally PLAYWRIGHT_BROWSERS_PATH, and run `node scripts/browser-audit.mjs` against a root production preview at 5184. AUDIT_BASE_URL and AUDIT_OUTPUT override its target/output. `scripts/slow-device-audit.mjs` runs the separate slow-device case at 5184. `scripts/motion-preference-audit.mjs` isolates live petal clear/pause/resume in all three engines, deliberately failing WebGL/model loading so GPU work does not obscure that check. AUDIT_ENGINES=webkit selects a focused engine rerun in the main suite (without device emulation). These scripts do not deploy or send payments.
+- `scripts/bake-intro-assets.mjs` regenerates exact-size raster assets with native Chromium and sharp; `scripts/optimize-responsive-images.mjs` regenerates the responsive logo/favicon. Source/output manifest tests catch accidental source mismatch.
+- Compact performance, browser, DNS and asset evidence is committed under `docs/audit/`; full local Lighthouse traces and browser screenshots are in ignored tmp. Evidence is dated, not a promise of future hosting state or future scores.
+
+## Remaining approval-dependent work
+
+1. Review PR #2 before merge/deployment. Production remains unchanged by this continuation.
+2. Configure/verify the custom domain and later test its certificate, redirects, real route responses and assets. Approve CDN/host changes if response security headers are required.
+3. Review high-detail dragon cold-load performance on physical Android/iPhone hardware. The unchanged large model/textures remain a significant slow-network/GPU bottleneck. Adaptive quality was not added because a measured, visually validated quality floor is not established.
+4. Actual UPI settlement and entry authenticity require organiser reconciliation or a separately approved backend. Do not issue verified admission solely from browser summaries.
+5. Intentional sponsor/media placeholders, missing organiser schedules/venues and earlier Robo War weight ambiguity remain organiser content questions. No facts were invented to fill them.

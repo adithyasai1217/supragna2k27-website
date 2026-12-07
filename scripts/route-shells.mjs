@@ -11,11 +11,13 @@ export const ROUTE_TITLES = {
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 export async function writeRouteShells(directory = 'dist') {
   const template = await readFile(`${directory}/index.html`, 'utf8');
+  const assetBase = template.match(/<script[^>]*src="([^"]*)assets\//)?.[1] || '/';
   const description = 'SUPRAGNA 2K27, 19 & 20 February 2027, Siddhartha Academy of Higher Education, Vijayawada. Seven central events and competitions across five schools.';
   for (const [route, label] of Object.entries(ROUTE_TITLES)) {
     const title = route ? `${label} | SUPRAGNA 2K27` : label;
     const url = `https://supragna2k27.in/${route}`;
-    const head = `<title data-static-metadata>${escape(title)}</title><meta data-static-metadata name="description" content="${escape(description)}"><link rel="canonical" href="${url}">`;
+    const preload = route ? '' : `<link rel="preload" as="image" href="${assetBase}images/intro/torii.webp" fetchpriority="high">`;
+    const head = `${preload}<title data-static-metadata>${escape(title)}</title><meta data-static-metadata name="description" content="${escape(description)}"><link rel="canonical" href="${url}">`;
     const html = template.replace('</head>', `${head}</head>`)
       .replace(/(<meta property="og:title" content=")[^"]*/, `$1${escape(title)}`)
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)

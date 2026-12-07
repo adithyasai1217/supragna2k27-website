@@ -21,7 +21,7 @@ export const headReach = (width: number) => width * 3;
 export class Dragon3D {
   static tryFor(canvas: HTMLCanvasElement) {
     try { return Dragon3D.for(canvas); }
-    catch { return null; }
+    catch { canvas.dataset.dragonState = 'unavailable'; return null; }
   }
   static for(canvas: HTMLCanvasElement, loadModel = true) {
     let dragon = instances.get(canvas);
@@ -46,20 +46,24 @@ export class Dragon3D {
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private environment: THREE.WebGLRenderTarget;
   private contextLost = false;
+  private renderedVisible = false;
   private motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   private onMotionChange = () => { this.reduced = this.motionQuery.matches; };
   private onContextLost = (event: Event) => {
     event.preventDefault(); this.contextLost = true;
+    this.renderer.domElement.dataset.dragonState = 'lost';
     this.renderer.domElement.style.visibility = 'hidden';
     this.renderer.domElement.dispatchEvent(new Event('dragonerror'));
   };
   private onContextRestored = () => {
     this.contextLost = false; this.lastFrame = performance.now();
+    this.renderer.domElement.dataset.dragonState = this.ready ? 'ready' : 'loading';
     this.renderer.domElement.style.visibility = '';
     this.renderer.domElement.dispatchEvent(new Event('dragonready'));
   };
 
   constructor(canvas: HTMLCanvasElement, loadModel = true) {
+    canvas.dataset.dragonState = 'loading';
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     canvas.addEventListener('webglcontextlost', this.onContextLost);
     canvas.addEventListener('webglcontextrestored', this.onContextRestored);
@@ -83,8 +87,9 @@ export class Dragon3D {
       this.scene.add(this.actor);
       this.pose = new RyuPose(this.actor, source.animations);
       this.ready = true;
+      canvas.dataset.dragonState = 'ready';
       canvas.dispatchEvent(new Event('dragonready'));
-    }).catch(() => canvas.dispatchEvent(new Event('dragonerror')));
+    }).catch(() => { canvas.dataset.dragonState = 'failed'; canvas.dispatchEvent(new Event('dragonerror')); });
   }
   // Longer spine spacing restores the original sweeping silhouette without enlarging the skull again.
   lengthFor(width: number) { return width * (RYU.neck - RYU.tail) / RYU.width * RYU.lengthScale; }
@@ -128,11 +133,17 @@ export class Dragon3D {
   }
   render() {
     if (this.disposed || this.contextLost || document.hidden) return;
+    if (!this.ready || !this.visible || this.points.length < 2) {
+      if (this.renderedVisible) this.renderer.clear();
+      this.renderedVisible = false;
+      return;
+    }
     const now = performance.now(), dt = Math.min(0.1, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
     if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight, this.profileStart);
     this.renderer.render(this.scene, this.camera);
+    this.renderedVisible = true;
   }
   release() {
     const canvas = this.renderer.domElement;

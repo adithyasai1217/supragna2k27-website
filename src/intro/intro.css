@@ -1,7 +1,7 @@
 .in { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: radial-gradient(90vmax 70vmax at 50% 44%, #2a0a0d 0%, #120506 55%, #070203 100%); transition: opacity 500ms var(--ease-out) 1000ms; }
 .in::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: 0.5; mix-blend-mode: overlay; pointer-events: none; }
 .in-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.in-no-gl::before { content: ''; position: absolute; inset: 8% 15% 35%; background: url('/images/torii.svg') center / contain no-repeat, radial-gradient(circle, #b3121f 0 36%, transparent 37%); }
+.in-no-gl::before { content: ''; position: absolute; inset: 8% 15% 35%; background: url('/images/intro/torii.webp') center / contain no-repeat, radial-gradient(circle, #b3121f 0 36%, transparent 37%); }
 .in-vertical { position: absolute; left: max(24px, 5vw); top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: 0.5em; font-size: 18px; color: var(--gold); opacity: 0.8; }
 .in-copy { position: absolute; left: 0; right: 0; bottom: max(28px, 4vh); display: grid; justify-items: center; gap: 10px; text-align: center; z-index: 2; }
 .in-copy > * { animation: sp-rise 1s var(--ease-out) both; }
@@ -34,4 +34,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .in, .in.is-leaving { transition: opacity 250ms; }
+  .in-copy > *, .in-seal { animation: none !important; }
   }

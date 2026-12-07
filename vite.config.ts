@@ -23,7 +23,7 @@ export default defineConfig({
       // Public asset strings in Three.js and JSX are not rewritten by Vite's HTML/CSS handling.
       return {
         code: code.replace(/(["'`])\/(images|models|fonts|sounds|videos|svgs|assets)\//g, `$1${base}$2/`)
-          .replace(/(["'`])\/(logo2?\.png)/g, `$1${base}$2`),
+          .replace(/(["'`])\/(logo2?\.png|favicon\.png)/g, `$1${base}$2`),
         map: null,
       };
     },

@@ -1,4 +1,4 @@
-import DragonTrail from './DragonTrail';
+import DragonTrail from './LazyDragonTrail';
 import './aboutDragon.css';
 
 /** Scroll-linked flight scaled for the About layout. */

@@ -1,0 +1,22 @@
+[
+  {
+    "build": "tmp/production-repo",
+    "prefix": "/supragna2k27-website/",
+    "routeShells": 13,
+    "directHttp200": true,
+    "registrationRefresh": true,
+    "homeNavAndAssets": true,
+    "canonical": "intended custom domain (currently NXDOMAIN)",
+    "failed": []
+  },
+  {
+    "build": "tmp/production-custom-root",
+    "prefix": "/",
+    "routeShells": 13,
+    "directHttp200": true,
+    "registrationRefresh": true,
+    "homeNavAndAssets": true,
+    "canonical": "intended custom domain (currently NXDOMAIN)",
+    "failed": []
+  }
+]

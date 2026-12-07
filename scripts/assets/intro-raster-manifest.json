@@ -1,0 +1,22 @@
+[
+  {
+    "target": "public/images/intro/torii.webp",
+    "width": 1000,
+    "height": 1300,
+    "bytes": 161054,
+    "sourceSha256": "cba00c504be5f05ba4628e9d15107b46e5ddec32f98823628de975214cd08b64",
+    "assetSha256": "b05ed10144ec878c8f3ad8d9f96c5119064ccf46ef1a61ca03e17ff4ef5d9501",
+    "visibleRgbaIdentical": true,
+    "invisibleRGBChanges": 849273
+  },
+  {
+    "target": "public/images/intro/grain.png",
+    "width": 160,
+    "height": 160,
+    "bytes": 25240,
+    "sourceSha256": "dbc60cc3ca6de36ed0d5dcbdc17dc357076fdb7fd19c11f8c4eaedbacdeeb7f2",
+    "assetSha256": "01b1d108c43703832a76c0494c018c4ef1182a20697fd62eda8b2184dfe0f26f",
+    "visibleRgbaIdentical": true,
+    "invisibleRGBChanges": 0
+  }
+]

@@ -100,6 +100,7 @@ export default function Registration() {
               Pay Rs. {fee.price} by UPI below and put <strong>{done}</strong> in the payment note. Your details aren’t sent
               from this site, so show this summary and the UPI transaction reference to an organiser for bank verification.
             </p>
+            <p className="fineprint">Already paid? Keep your original reference and UPI transaction ID. Ask an organiser before changing your pass or paying again.</p>
             <div className="rg-actions no-print">
               <button className="btn" onClick={download} disabled={dl === 'busy'}>{dl === 'busy' ? 'Preparing…' : 'Download summary'}</button>
               <button className="btn ghost" onClick={() => window.print()}>Print</button>
