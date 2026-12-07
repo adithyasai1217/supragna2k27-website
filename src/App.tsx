@@ -100,6 +100,7 @@ export default function App() {
   const isPreloading = false;
   const nextRoute = useRef<string | null>(null);
   const handingOff = useRef(false);
+  const navigationRequest = useRef(0);
 
   const revealDestination = useCallback((route: string) => {
     if (!handingOff.current || route !== nextRoute.current) return;
@@ -141,9 +142,10 @@ export default function App() {
     setDoorPLPercentageLoaded(0);
   }, [navigate, routeError]);
 
-  const goToPage = (path: string) => {
+  const goToPage = (path: string, { transition = false }: { transition?: boolean } = {}) => {
     const cleanPath = path.split("?")[0];
     if (doorPhase !== "idle") return;
+    const request = ++navigationRequest.current;
     if (location.pathname === cleanPath) {
       if (path.includes("?") && location.search !== path.slice(path.indexOf("?"))) {
         navigate(path);
@@ -152,10 +154,16 @@ export default function App() {
     }
     setRouteError(false);
     void preloadRoute(path).catch(() => {});
-    nextRoute.current = path;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      void preloadRoute(path).then(() => { startTransition(() => navigate(path)); window.scrollTo(0, 0); }).catch(() => setRouteError(true));
-    } else setDoorPhase("closing");
+    if (!transition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void preloadRoute(path).then(() => {
+        if (request !== navigationRequest.current) return;
+        startTransition(() => navigate(path, { state: { startAnimation: true } }));
+        window.scrollTo(0, 0);
+      }).catch(() => { if (request === navigationRequest.current) setRouteError(true); });
+    } else {
+      nextRoute.current = path;
+      setDoorPhase("closing");
+    }
   };
 
   return (

@@ -6,7 +6,8 @@ import './site.css';
 const LINKS = [...NAV_LINKS, { href: '/register', label: 'Register', kanji: '登' }];
 
 export default function SiteNav() {
-  const go = useGo();
+  const go = useGo(true);
+  const goDirect = useGo();
   const { pathname } = useLocation();
   const [solid, setSolid] = useState(false);
 
@@ -20,7 +21,7 @@ export default function SiteNav() {
   return (
     <header className={`sn ${solid ? 'is-solid' : ''}`}>
       <div className="sn-in">
-        <a href={siteHref('/')} className="sn-crest" onClick={go('/')} aria-label="SUPRAGNA 2K27 home">
+        <a href={siteHref('/')} className="sn-crest" onClick={goDirect('/')} aria-label="SUPRAGNA 2K27 home">
           <span className="sn-word">SUPRAGNA</span>
           <span className="sn-year">2K27</span>
         </a>
