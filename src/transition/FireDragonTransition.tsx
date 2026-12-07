@@ -78,7 +78,9 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
       if (st.phase === 'opening' && flight) {
         const { path, start, end } = flight;
         // The tail must reach the off-screen exit before the page can change.
-        const head = start + x * (end - start);
+        // Ease into the crossing and carry speed through the visible section.
+        const progress = x + 0.28 * x * (1 - x) * (2 * x - 1);
+        const head = start + progress * (end - start);
         const spine = path.spine(head - body, head, W * 0.22);
         const hx = spine[spine.length - 1].x;
         wipe = hx / vw - 0.04;

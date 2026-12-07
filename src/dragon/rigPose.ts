@@ -41,6 +41,8 @@ export class RyuPose {
   private frame = new THREE.Matrix4();
   private inverse = new THREE.Matrix4();
   private tangent = new THREE.Vector3();
+  private leadingTangent = new THREE.Vector3();
+  private trailingTangent = new THREE.Vector3();
   private normal = new THREE.Vector3();
   private side = new THREE.Vector3();
   private position = new THREE.Vector3();
@@ -147,10 +149,12 @@ export class RyuPose {
       const opening = reduced ? -0.20 : flight ? 0.24 : -0.26 + this.jawOpen(false) * 0.73;
       this.jawRotation.setFromAxisAngle(this.jawAxis, opening);
       this.jaw.quaternion.copy(this.jawRest).multiply(this.jawRotation);
-      const cadence = this.time * Math.PI * 2 / (flight ? 1.15 : 3.75);
+      const cadence = this.time * Math.PI * 2 / (flight ? 1.25 : 3.75);
       for (const joint of this.detailJoints) {
         const amplitude = reduced ? 0 : joint.strength * (flight ? 1.4 : 0.7);
-        this.detailRotation.setFromAxisAngle(joint.axis, amplitude * Math.sin(cadence + joint.phase));
+        const phase = cadence + joint.phase;
+        const stroke = Math.sin(phase) + 0.23 * Math.sin(2 * phase - 0.65);
+        this.detailRotation.setFromAxisAngle(joint.axis, amplitude * stroke);
         joint.bone.quaternion.copy(joint.rest).multiply(this.detailRotation);
       }
     } else if (flight && this.jaw) {
@@ -169,6 +173,16 @@ export class RyuPose {
         const point = this.curve.getPointAt(u);
         const tangent = this.curve.getTangentAt(u).normalize();
         const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
+        if (this.redDragon) {
+          // The neck leads. Delayed bends grow toward the tail, with a slower
+          // recovery after each stroke and a small lift through the chest.
+          const trail = 1 - u;
+          const phase = this.time * Math.PI * 2 / (flight ? 1.25 : 3.4) - trail * Math.PI * 2.15;
+          const envelope = trail ** 1.15 * (flight ? 1.08 : 0.56) + Math.sin(Math.PI * u) * 0.12;
+          const sweep = Math.sin(phase) + 0.17 * Math.sin(2 * phase - 0.7);
+          point.z += Math.cos(phase) * width * envelope * 0.14;
+          return point.addScaledVector(lateral, sweep * width * envelope);
+        }
         const envelope = flight ? Math.sin(Math.PI * u) ** 1.4 * 0.36 + (1 - u) ** 3 * 1.25 : Math.sin(Math.PI * u) ** 1.4 * 0.42;
         // During the short crossing, propagate motion from neck to tail and
         // keep the trailing endpoint alive instead of pinning its wave to zero.
@@ -186,6 +200,7 @@ export class RyuPose {
       // Contract the complete silhouette, rather than trimming a curved route
       // and pulling the curled plume towards the face. Keep the head anchored.
       this.basis(u);
+      if (this.redDragon && !reduced) this.bankIntoTurn(u);
       this.position.lerp(this.routeHead, 1 - displaySize);
       // Small radial expansion produces breathing without changing spine length.
       const breath = reduced ? 1 : 1 + 0.012 * Math.sin(this.time * Math.PI * 2 / 3.75 + u * 0.7);
@@ -208,10 +223,18 @@ export class RyuPose {
       item.bone.updateMatrixWorld(true);
     }
     this.actor.updateMatrixWorld(true);
-    this.basis(1);
     // Anchor fire to the animated skull, rather than an estimate along the path.
     this.mouthPoint.copy(this.mouthLocal).applyMatrix4(this.head!.matrixWorld);
     this.mouthDirection.copy(this.forwardLocal).transformDirection(this.head!.matrixWorld);
+  }
+
+  private bankIntoTurn(u: number) {
+    this.curve.getTangentAt(Math.max(0, u - 0.035), this.trailingTangent);
+    this.curve.getTangentAt(Math.min(1, u + 0.035), this.leadingTangent);
+    const turn = this.trailingTangent.x * this.leadingTangent.y - this.trailingTangent.y * this.leadingTangent.x;
+    const bank = -0.23 * Math.tanh(turn * 1.8);
+    this.normal.applyAxisAngle(this.tangent, bank);
+    this.side.crossVectors(this.normal, this.tangent).normalize();
   }
 
   private basis(u: number) {

@@ -18,6 +18,13 @@ const tuft = asset.scene.getObjectByName('TuftCenter03');
 const neck = asset.scene.getObjectByName('Neck02');
 const jaw = asset.scene.getObjectByName('Jaw');
 const foreleg = asset.scene.getObjectByName('ForeLowerL');
+const tail = asset.scene.getObjectByName('Tail09');
+const irises = [];
+asset.scene.traverse(node => {
+  if (node.isSkinnedMesh && node.material.name === 'Golden Amber Iris') irises.push(node);
+});
+assert.equal(irises.length, 2, 'Both golden irises must be exported');
+assert(irises.every(iris => iris.geometry.hasAttribute('color')), 'Preserve the iris and pupil colors');
 const paths = [
   [{ x: 0, y: 400, z: 0 }, { x: 1200, y: 400, z: 0 }],
   [{ x: 0, y: 650, z: 0 }, { x: 800, y: 650, z: 0 },
@@ -35,10 +42,13 @@ for (const path of paths) {
   const maneRotation = mane.quaternion.clone();
   const tuftRotation = tuft.quaternion.clone();
   const legRotation = foreleg.quaternion.clone();
+  const tailPosition = tail.getWorldPosition(new Vector3());
   rig.update(path, 90, .65, false, true);
   assert(mane.quaternion.angleTo(maneRotation) > .01);
   assert(tuft.quaternion.angleTo(tuftRotation) > .01);
   assert(foreleg.quaternion.angleTo(legRotation) > .01);
+  assert(tail.getWorldPosition(new Vector3()).distanceTo(tailPosition) > 10);
+  assert(neck.getWorldPosition(new Vector3()).distanceTo(new Vector3(end.x, -end.y, end.z)) < 15);
   const paused = mane.quaternion.clone();
   rig.update(path, 90, .65, true, true);
   assert(mane.quaternion.angleTo(paused) < .0001);
@@ -50,7 +60,9 @@ const preview = await loadGeometry(await readFile('public/models/red-chinese-dra
 const breath = new RyuPose(preview.scene, preview.animations);
 const breathJaw = preview.scene.getObjectByName(jaw.name);
 let skin;
-preview.scene.traverse(node => { if (node.isSkinnedMesh) skin = node; });
+preview.scene.traverse(node => {
+  if (node.isSkinnedMesh && node.geometry.attributes.position.count > (skin?.geometry.attributes.position.count ?? 0)) skin = node;
+});
 const joint = skin.skeleton.bones.indexOf(breathJaw);
 assert(joint >= 0, 'The jaw must be bound to the skin');
 const { skinIndex, skinWeight } = skin.geometry.attributes;
