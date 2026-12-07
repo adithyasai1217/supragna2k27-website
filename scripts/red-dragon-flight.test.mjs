@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { Vector3 } from 'three';
+import { Quaternion, Vector3 } from 'three';
 import { loadGeometry } from './crimson-test-loader.mjs';
 import { RyuPose } from '../src/dragon/rigPose.ts';
+import { aboutSchoolExit, aboutSchoolExitLane } from '../src/dragon/aboutFlight.ts';
+import { Path, ctrlLength } from '../src/dragon/path.ts';
 
 // Node can exercise the rig without decoding the embedded WebP images.
 globalThis.self = globalThis;
@@ -145,3 +147,35 @@ for (const name of ['ForeToe02L', 'HindToe03R', 'ForePawL', 'HindPawR']) {
   assert(motion.at(-1) < .001, `${name} must release at the end of its stroke`);
 }
 breath.dispose();
+
+// Replay the desktop About turn from the leftmost school into Patrons.
+const about = await loadGeometry(await readFile('public/models/red-chinese-dragon.glb'));
+const skull = about.scene.getObjectByName('Head');
+const dorsal = new Vector3(0, 1, 0).transformDirection(skull.matrixWorld.clone().invert());
+const aboutPose = new RyuPose(about.scene, about.animations);
+for (const viewport of [1024, 1280, 1644, 2062]) {
+  const width = Math.min(144, viewport * .105);
+  const medallion = viewport * .20;
+  const school = { x: medallion + width * .60, y: 1250 };
+  const committee = { x: aboutSchoolExitLane(medallion, viewport * .14 + width, width), y: 1790 };
+  const path = new Path([
+    { x: viewport * .75, y: 1240 }, { x: viewport * .43, y: 1230 }, school,
+    ...aboutSchoolExit(school, committee), committee, { x: committee.x, y: 2240 },
+  ]);
+  const profileDistance = ctrlLength(path, 1);
+  const length = width * 15.9;
+  let previous;
+  for (let head = ctrlLength(path, 2) - width; head <= path.length; head += width * .09) {
+    const points = path.glide(head - length, head, width * .24, width * 2.5).map(p => ({ ...p, z: 0 }));
+    aboutPose.update(points, width, 0, true, false, (profileDistance - head + length) / length);
+    const rotation = new Quaternion();
+    skull.getWorldQuaternion(rotation);
+    if (previous) assert(rotation.angleTo(previous) < .16, `The skull snaps during the About descent at ${viewport}px`);
+    previous = rotation;
+    if (head > ctrlLength(path, 3)) {
+      assert(Math.abs(dorsal.clone().transformDirection(skull.matrixWorld).z) < .40, 'The head should stay mostly side-on through Patrons');
+      assert(skull.getWorldPosition(new Vector3()).x > width * .25, 'Keep the skull clear of the left viewport edge');
+    }
+  }
+}
+aboutPose.dispose();

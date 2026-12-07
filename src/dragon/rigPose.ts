@@ -13,6 +13,9 @@ function swimAmplitude(u: number) {
   return 0.58 * Math.sin(Math.PI * trail) + 0.86 * trail ** 1.65;
 }
 
+const turnProfile = (start: number | undefined, u: number) =>
+  start === undefined ? 0 : THREE.MathUtils.smoothstep(u, start - 0.10, start + 0.12);
+
 /** Layout and route updates can briefly supply an empty or collapsed spine. */
 export function usableSpine(points: readonly RigPoint[], width?: number) {
   if (points.length < 2 || (width !== undefined && (!Number.isFinite(width) || width <= 0))) return false;
@@ -53,6 +56,7 @@ export class RyuPose {
   private ahead = new THREE.Vector3();
   private behind = new THREE.Vector3();
   private normal = new THREE.Vector3();
+  private profileNormal = new THREE.Vector3();
   private side = new THREE.Vector3();
   private position = new THREE.Vector3();
   private routeHead = new THREE.Vector3();
@@ -147,7 +151,7 @@ export class RyuPose {
     for (const clip of clips) this.mixer.clipAction(clip).play();
   }
 
-  update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false) {
+  update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false, profileStart?: number) {
     if (!usableSpine(points, width)) return;
     const displaySize = this.native || this.redDragon ? RYU.crimsonSize : 1;
     this.scale = width * displaySize / (this.native || this.redDragon ? 0.14 : RYU.width);
@@ -192,7 +196,7 @@ export class RyuPose {
         const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
         if (this.redDragon) {
           const phase = swimPhase(swimClock, u);
-          const amplitude = width * swimAmplitude(u) * (flight ? 1.04 : 0.79);
+          const amplitude = width * swimAmplitude(u) * (flight ? 1.04 : 0.79) * (1 - turnProfile(profileStart, u) * 0.32);
           // Put the depth stroke a quarter cycle behind the lateral stroke.
           point.z += Math.cos(phase) * amplitude * 0.30;
           return point.addScaledVector(lateral, Math.sin(phase) * amplitude);
@@ -214,10 +218,11 @@ export class RyuPose {
       const u = THREE.MathUtils.clamp((item.z - RYU.tail) / (RYU.neck - RYU.tail), 0, 1);
       // Contract the complete silhouette, rather than trimming a curved route
       // and pulling the curled plume towards the face. Keep the head anchored.
-      this.basis(u, evenlySampled);
+      const profile = turnProfile(profileStart, u);
+      this.basis(u, evenlySampled, profile);
       if (evenlySampled) {
         const phase = swimPhase(swimClock, u);
-        this.normal.applyAxisAngle(this.tangent, -Math.cos(phase) * swimAmplitude(u) * 0.18);
+        this.normal.applyAxisAngle(this.tangent, -Math.cos(phase) * swimAmplitude(u) * 0.18 * (1 - profile * 0.55));
         this.side.crossVectors(this.normal, this.tangent).normalize();
       }
       this.position.lerp(this.routeHead, 1 - displaySize);
@@ -248,7 +253,7 @@ export class RyuPose {
     this.mouthDirection.copy(this.forwardLocal).transformDirection(this.head!.matrixWorld);
   }
 
-  private basis(u: number, evenlySampled: boolean) {
+  private basis(u: number, evenlySampled: boolean, profile: number) {
     if (evenlySampled) {
       // The wave was sampled at equal distances on the route. Keeping those
       // samples fixed prevents the paws and spine from sliding along each bend.
@@ -277,7 +282,15 @@ export class RyuPose {
     this.normal.addScaledVector(this.tangent, -this.normal.dot(this.tangent)).normalize();
     // Show the side of the head and paws through steep climbs and dives.
     // The roll grows continuously from zero on horizontal runs.
-    if (this.redDragon) this.normal.applyAxisAngle(this.tangent, 0.72 * hy ** 3);
+    if (this.redDragon) {
+      this.normal.applyAxisAngle(this.tangent, 0.72 * hy ** 3);
+      if (profile > 0 && headingLength > 0.0001) {
+        // This descent follows a left-hand turn in the screen plane. Keep
+        // the belly and back in profile instead of rolling toward the camera.
+        this.profileNormal.set(hy, -hx, 0);
+        this.normal.lerp(this.profileNormal, profile).normalize();
+      }
+    }
     this.side.crossVectors(this.normal, this.tangent).normalize();
   }
 
