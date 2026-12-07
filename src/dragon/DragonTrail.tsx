@@ -5,6 +5,7 @@ import { Path, ctrlLength } from './path';
 import { Breath } from './breath';
 import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
+import { schoolFlightLane } from './schoolFlightLane';
 import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry, aboutCommitteeLane, aboutScrollStops } from './aboutFlight';
 
 /**
@@ -75,9 +76,9 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
             a.y = section.top + sy + section.height * 0.62;
           }
         }
-        // A single flowing lane on phones leaves room for the rig's head and limbs.
-        // Chasing each alternating medallion folded the larger body into itself.
-        if (vw <= 760 && el.closest('.sch-path')) a.x = vw * 0.82;
+        if (el.closest('.ev-rows') || (vw <= 760 && el.closest('.sch-path'))) {
+          a.x = schoolFlightLane(a, vw).x;
+        }
         if (variant === 'about' && (el.hasAttribute('data-dragon-committee') || el.hasAttribute('data-dragon-footer'))) {
           const section = el.closest('section')!.getBoundingClientRect();
           const wrap = el.closest('section')!.querySelector('.wrap')!.getBoundingClientRect();
@@ -91,6 +92,8 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         if (i === 0) {
           if (variant === 'about') {
             ctrl.push(...aboutLeadIn(a, L, vh, W, el.hasAttribute('data-dragon-hero')));
+          } else if (el.classList.contains('ev-anchor')) {
+            ctrl.push({ x: a.x + W * 4, y: a.y - L }, { x: a.x + W * 2, y: a.y - L * 0.45 });
           } else ctrl.push(...dragonLeadIn(vw, vh, W, a));
         }
         if (i > 0) {
@@ -104,11 +107,6 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
             ctrl.push(...aboutSchoolEntry(p, a, title ? title.top + sy : a.y - vh * 0.4, W, vw));
           } else if (i === 1 && els[0].classList.contains('h-dragon-rest')) {
             ctrl.push(...heroDeparture(vh, W, p, a));
-          } else if (Math.abs(a.y - p.y) > 220) {
-            const swing = (i % 2 ? 1 : -1) * vw * 0.32;
-            ctrl.push({ x: clampX((p.x + a.x) / 2 + swing), y: (p.y + a.y) / 2 });
-          } else {
-            ctrl.push({ x: (p.x + a.x) / 2, y: (p.y + a.y) / 2 + (i % 2 ? -1 : 1) * Math.min(70, vh * 0.08) });
           }
         }
         anchorIdx.push(ctrl.length);
@@ -171,23 +169,12 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       ctx.clearRect(0, 0, vw, vh);
       if (path) {
         const sy = window.scrollY;
-        const step = W * 0.2;
-        const spine = path.spine(s - L, s, step).map(p => ({ x: p.x, y: p.y - sy }));
-        const n = spine.length;
-        // smooth out kinks from the path's control points so the long 3D body reads as one fluid curve
-        for (let pass = 0; pass < 5; pass++) {
-          const r = Math.max(2, Math.round(n / 16));
-          const src = spine.map(p => ({ ...p }));
-          for (let i = 1; i < n - 1; i++) {
-            let x = 0, y = 0, c = 0;
-            for (let k = -r; k <= r; k++) { const j = Math.min(n - 1, Math.max(0, i + k)); x += src[j].x; y += src[j].y; c++; }
-            spine[i] = { x: x / c, y: y / c };
-          }
-        }
+        const spine = path.glide(s - L, s, W * 0.24, W * 2.5)
+          .map(p => ({ x: p.x, y: p.y - sy, z: 0 }));
         const minY = Math.min(...spine.map(p => p.y)), maxY = Math.max(...spine.map(p => p.y));
         const onStage = maxY > -W * 4 && minY < vh + W * 4;
         L = d3.lengthFor(W);
-        if (onStage && d3.ready) d3.setSpine(spine.map(p => ({ ...p, z: 0 })), W);
+        if (onStage && d3.ready) d3.setSpine(spine, W);
         else d3.visible = false;
         d3.render();
         const mouth = d3.mouth(W);

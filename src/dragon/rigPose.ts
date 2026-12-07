@@ -251,8 +251,11 @@ export class RyuPose {
     const headingLength = Math.hypot(this.tangent.x, this.tangent.y);
     const hx = headingLength > 0.0001 ? this.tangent.x / headingLength : 1;
     const hy = headingLength > 0.0001 ? this.tangent.y / headingLength : 0;
-    this.normal.set(-hy * hx, hx * hx, Math.abs(hy));
+    this.normal.set(-hy * hx, hx * hx, this.redDragon ? hy * hy : Math.abs(hy));
     this.normal.addScaledVector(this.tangent, -this.normal.dot(this.tangent)).normalize();
+    // Show the side of the head and paws through steep climbs and dives.
+    // The roll grows continuously from zero on horizontal runs.
+    if (this.redDragon) this.normal.applyAxisAngle(this.tangent, 0.72 * hy ** 3);
     this.side.crossVectors(this.normal, this.tangent).normalize();
   }
 

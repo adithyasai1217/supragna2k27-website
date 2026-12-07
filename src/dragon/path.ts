@@ -49,6 +49,23 @@ export class Path {
     for (let i = 0; i <= count; i++) out.push(this.at(s0 + ((s1 - s0) * i) / count));
     return out;
   }
+
+  /** Round corners in route space so the same bend travels from head to tail. */
+  glide(s0: number, s1: number, step: number, radius: number): Pt[] {
+    const count = Math.max(8, Math.ceil((s1 - s0) / step));
+    return Array.from({ length: count + 1 }, (_, i) => {
+      const distance = s0 + (s1 - s0) * i / count;
+      const near = this.at(distance - radius * 0.5);
+      const far = this.at(distance + radius * 0.5);
+      const before = this.at(distance - radius);
+      const after = this.at(distance + radius);
+      const center = this.at(distance);
+      return {
+        x: (before.x + 4 * near.x + 6 * center.x + 4 * far.x + after.x) / 16,
+        y: (before.y + 4 * near.y + 6 * center.y + 4 * far.y + after.y) / 16,
+      };
+    });
+  }
 }
 
 /** Arc length at control point i (each segment holds `perSeg` samples). */
