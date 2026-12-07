@@ -59,7 +59,7 @@
 
 .sc-tools .sc-switch-top { flex-basis: 100%; margin-top: 0; padding-top: 0; border-top: 0; }
 
-.sc-switch-top > .sc-register { margin-left: auto; flex-shrink: 0; }
+.sc-switch-top > .sc-register { margin-left: auto; flex-shrink: 0; max-width: 100%; white-space: normal; text-align: center; }
 @media (max-width: 760px) { .sc-switch-top > .sc-register { margin-left: 0; } }
 
 .sc-rule-block { display: grid; gap: 14px; width: 100%; }

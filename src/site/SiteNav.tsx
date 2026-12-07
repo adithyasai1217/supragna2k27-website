@@ -20,6 +20,7 @@ export default function SiteNav() {
 
   return (
     <header className={`sn ${solid ? 'is-solid' : ''}`}>
+      <a className="skip-link" href="#main">Skip to content</a>
       <div className="sn-in">
         <a href={siteHref('/')} className="sn-crest" onClick={goDirect('/')} aria-label="SUPRAGNA 2K27 home">
           <span className="sn-word">SUPRAGNA</span>

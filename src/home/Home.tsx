@@ -38,18 +38,28 @@ export default function Home() {
       </PageMetadata>
       {intro && (
         <Suspense fallback={<div className="page-loading" role="status">SUPRAGNA 2K27</div>}>
-          <Intro onEnter={() => { introDone = true; toggleMusic(true); }} onDone={() => setIntro(false)} />
+          <Intro onEnter={() => {
+            introDone = true; toggleMusic(true);
+            // Begin loading during the gate exit, never animate a hidden dragon behind the intro.
+            void import('../dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {});
+          }} onDone={() => setIntro(false)} />
         </Suspense>
       )}
+      <div inert={intro}>
       <audio ref={el => { audio.current = el; if (el) el.volume = 0.2; }} src={bgMusic} preload="none" loop />
       <div className="sp-ground" aria-hidden="true" />
       <SakuraCanvas />
-      <DragonTrail />
+      {!intro && <DragonTrail />}
       <SiteNav />
 
-      <main className="sp-page home" id="main">
+      <main className="sp-page home" id="main" tabIndex={-1}>
         {/* HERO */}
-        <section className="h-hero">
+        <section className="h-hero" itemScope itemType="https://schema.org/Event">
+          <meta itemProp="name" content="SUPRAGNA 2K27" />
+          <meta itemProp="startDate" content="2027-02-19" />
+          <meta itemProp="endDate" content="2027-02-20" />
+          <meta itemProp="location" content="Siddhartha Academy of Higher Education, Vijayawada" />
+          <meta itemProp="url" content="https://supragna2k27.in/" />
           <div className="sun h-hero-sun" aria-hidden="true" />
           <SakuraBranch className="h-branch" />
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />
@@ -154,6 +164,7 @@ export default function Home() {
         <span className="h-sound-bars" aria-hidden="true"><i /><i /><i /></span>
         <span className="fineprint">{playing ? 'Sound on' : 'Sound off'}</span>
       </button>
+      </div>
     </>
   );
 }

@@ -89,7 +89,7 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
         </div>
       </section>
 
-      <dialog ref={dlg} className="sc-dialog" onClose={() => setDept(null)} onClick={e => { if (e.target === dlg.current) dlg.current.close(); }}>
+      <dialog ref={dlg} className="sc-dialog" aria-label={dept ? `${dept.name} competitions` : 'Department competitions'} onClose={() => setDept(null)} onClick={e => { if (e.target === dlg.current) dlg.current.close(); }}>
         {dept && (
           <div className="sc-dialog-in">
             <header className="sc-dialog-head">

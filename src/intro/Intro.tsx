@@ -33,7 +33,9 @@ export default function Intro({ onEnter, onDone }: { onEnter: () => void; onDone
 
   useEffect(() => {
     const c = gl.current!;
-    const d3 = Dragon3D.for(c);
+    let d3: Dragon3D;
+    try { d3 = Dragon3D.for(c, false); }
+    catch { c.parentElement?.classList.add('in-no-gl'); return; }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // stage props live in the same 3D scene as the dragon, so depth decides what is in front
@@ -94,6 +96,13 @@ export default function Intro({ onEnter, onDone }: { onEnter: () => void; onDone
     return () => {
       cancelAnimationFrame(raf);
       d3.scene.remove(props);
+      props.traverse(node => {
+        if (node instanceof THREE.Mesh) {
+          node.geometry.dispose();
+          const material = node.material as THREE.MeshBasicMaterial;
+          material.map?.dispose(); material.dispose();
+        }
+      });
       d3.release();
     };
   }, []);

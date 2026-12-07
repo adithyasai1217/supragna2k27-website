@@ -19,9 +19,13 @@ export function loadDragon() {
 export const headReach = (width: number) => width * 3;
 
 export class Dragon3D {
-  static for(canvas: HTMLCanvasElement) {
+  static tryFor(canvas: HTMLCanvasElement) {
+    try { return Dragon3D.for(canvas); }
+    catch { return null; }
+  }
+  static for(canvas: HTMLCanvasElement, loadModel = true) {
     let dragon = instances.get(canvas);
-    if (!dragon) instances.set(canvas, dragon = new Dragon3D(canvas));
+    if (!dragon) instances.set(canvas, dragon = new Dragon3D(canvas, loadModel));
     return dragon;
   }
   readonly renderer: THREE.WebGLRenderer;
@@ -40,9 +44,25 @@ export class Dragon3D {
   private lastFrame = performance.now();
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private environment: THREE.WebGLRenderTarget;
+  private contextLost = false;
+  private motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  private onMotionChange = () => { this.reduced = this.motionQuery.matches; };
+  private onContextLost = (event: Event) => {
+    event.preventDefault(); this.contextLost = true;
+    this.renderer.domElement.style.visibility = 'hidden';
+    this.renderer.domElement.dispatchEvent(new Event('dragonerror'));
+  };
+  private onContextRestored = () => {
+    this.contextLost = false; this.lastFrame = performance.now();
+    this.renderer.domElement.style.visibility = '';
+    this.renderer.domElement.dispatchEvent(new Event('dragonready'));
+  };
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement, loadModel = true) {
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    canvas.addEventListener('webglcontextlost', this.onContextLost);
+    canvas.addEventListener('webglcontextrestored', this.onContextRestored);
+    this.motionQuery.addEventListener('change', this.onMotionChange);
     this.renderer.setClearColor(0, 0);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     const pmrem = new THREE.PMREMGenerator(this.renderer), room = new RoomEnvironment();
@@ -55,14 +75,15 @@ export class Dragon3D {
     key.position.set(-0.5, 1, 2); this.scene.add(key);
     const fill = new THREE.DirectionalLight(0xffffff, 0.7);
     fill.position.set(1, -0.3, 1); this.scene.add(fill);
-    void loadDragon().then(source => {
+    if (loadModel) void loadDragon().then(source => {
       if (this.disposed) return;
       this.actor = clone(source.scene);
       this.actor.traverse(node => { if (node instanceof THREE.Mesh) node.frustumCulled = false; });
       this.scene.add(this.actor);
       this.pose = new RyuPose(this.actor, source.animations);
       this.ready = true;
-    }).catch(error => console.error('The rigged dragon could not load.', error));
+      canvas.dispatchEvent(new Event('dragonready'));
+    }).catch(() => canvas.dispatchEvent(new Event('dragonerror')));
   }
   // Longer spine spacing restores the original sweeping silhouette without enlarging the skull again.
   lengthFor(width: number) { return width * (RYU.neck - RYU.tail) / RYU.width * RYU.lengthScale; }
@@ -104,6 +125,7 @@ export class Dragon3D {
     return { x, y, dir: Math.atan2((1 - ahead.y) * this.vh / 2 - y, (ahead.x + 1) * this.vw / 2 - x), k: this.width * RYU.crimsonSize / 40 };
   }
   render() {
+    if (this.disposed || this.contextLost || document.hidden) return;
     const now = performance.now(), dt = Math.min(0.1, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
@@ -115,6 +137,9 @@ export class Dragon3D {
     setTimeout(() => {
       if (canvas.isConnected) return;
       this.disposed = true; instances.delete(canvas); this.pose?.dispose();
+      canvas.removeEventListener('webglcontextlost', this.onContextLost);
+      canvas.removeEventListener('webglcontextrestored', this.onContextRestored);
+      this.motionQuery.removeEventListener('change', this.onMotionChange);
       this.actor?.traverse(node => { if (node instanceof THREE.SkinnedMesh) node.skeleton.dispose(); });
       // Geometry, materials and source textures remain shared between routes.
       this.environment.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();

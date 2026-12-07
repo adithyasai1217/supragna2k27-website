@@ -32,7 +32,7 @@ export function CentralEventsGrid() {
         );
       })}
     </ul>
-    <dialog ref={dialog} className="sc-dialog" onClose={() => setSelected(null)} onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+    <dialog ref={dialog} className="sc-dialog" aria-label={selected ? `${selected.name} rules and details` : 'Event rules and details'} onClose={() => setSelected(null)} onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
       {selected && <div className="sc-dialog-in sc-central-details">
         <header className="sc-dialog-head"><div><span className="eyebrow">Central event</span><h2 className="h-lg">{selected.name}</h2></div><button className="sc-close" onClick={() => dialog.current?.close()} aria-label="Close">×</button></header>
         <EventDetails event={selected} onRegister={() => { dialog.current?.close(); goToPage?.(`/register?school=central&event=${selected.id}`); }} />

@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import { META_CSP } from './src/security/policy';
 
 const pages = process.env.GITHUB_PAGES === 'true';
-const base = pages ? '/supragna2k27-website/' : '/';
+// Repository Pages needs its prefix; a Pages custom domain needs '/'.
+const base = process.env.SITE_BASE || (pages ? '/supragna2k27-website/' : '/');
 
 // https://vite.dev/config/
 export default defineConfig({

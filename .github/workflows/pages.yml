@@ -29,6 +29,7 @@ jobs:
       - run: npm run test:static-security
       - run: node --experimental-strip-types --test scripts/navigation.test.mjs
       - run: node --experimental-strip-types --test scripts/official-events.test.mjs
+      - run: node --experimental-strip-types --test scripts/registration-context.test.mjs scripts/route-shells.test.mjs scripts/fire-resources.test.mjs scripts/summary-layout.test.mjs
       - name: Check dragon paths
         run: |
           node --test scripts/crimson-dragon.test.mjs
@@ -44,6 +45,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
+          SITE_BASE: ${{ vars.SITE_BASE }}
       - name: Support direct links to React pages
         run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5

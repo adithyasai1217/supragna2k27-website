@@ -1,6 +1,6 @@
 /** Download an explicitly unverified payment summary. This cannot issue an admission pass. */
 
-import { UPI_ID } from '../../data/payment';
+import { UPI_ID } from '../../data/payment.ts';
 
 export type TicketData = { reference: string; name: string; college: string; pass: string; valid: string; fee: number };
 
@@ -11,10 +11,18 @@ export function qrPath(m: boolean[][]): string {
   return d;
 }
 
-function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[] {
+export function wrap(ctx: Pick<CanvasRenderingContext2D, 'measureText'>, text: string, max: number): string[] {
   const lines: string[] = [];
   let line = '';
   for (const word of text.split(/\s+/)) {
+    if (ctx.measureText(word).width > max) {
+      if (line) { lines.push(line); line = ''; }
+      for (const character of word) {
+        if (line && ctx.measureText(line + character).width > max) { lines.push(line); line = ''; }
+        line += character;
+      }
+      continue;
+    }
     const next = line ? `${line} ${word}` : word;
     if (ctx.measureText(next).width <= max || !line) line = next;
     else { lines.push(line); line = word; }
@@ -36,9 +44,9 @@ export async function downloadTicket(t: TicketData): Promise<void> {
 
   // Measure first so long names and references fit within the summary.
   ctx.font = `700 92px ${head}`;
-  const nameLines = wrap(ctx, t.name.toUpperCase(), W - P * 2 - 120).slice(0, 3);
+  const nameLines = wrap(ctx, t.name.toUpperCase(), W - P * 2 - 120);
   ctx.font = `36px ${body}`;
-  const collegeLines = wrap(ctx, t.college, W - P * 2).slice(0, 2);
+  const collegeLines = wrap(ctx, t.college, W - P * 2);
   const H = 330 + nameLines.length * 96 + collegeLines.length * 46 + 24 + 70 + 4 * 70 + 280;
   cv.height = H; // resets the context state, nothing is drawn yet
 
@@ -71,7 +79,7 @@ export async function downloadTicket(t: TicketData): Promise<void> {
   y += 24;
   ctx.fillStyle = 'rgba(217,164,65,0.5)'; ctx.fillRect(P, y, W - P * 2, 2);
   y += 70;
-  const rows: [string, string][] = [['Access', 'All events'], ['Pass', t.pass], ['Fee', `Rs. ${t.fee}/-`], ['Reference', t.reference]];
+  const rows: [string, string][] = [['Access', 'Subject to event eligibility'], ['Pass', t.pass], ['Fee', `Rs. ${t.fee}/-`], ['Reference', t.reference]];
   for (const [k, v] of rows) {
     ctx.textAlign = 'left'; ctx.fillStyle = '#bfa98c'; ctx.font = `500 26px ${head}`; ctx.fillText(k.toUpperCase(), P, y);
     if (k === 'Reference') {

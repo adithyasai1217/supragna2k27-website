@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Pt } from './draw';
 import { Dragon3D, loadDragon } from './dragon3d';
 import { Path, ctrlLength } from './path';
@@ -16,11 +16,13 @@ import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry, aboutCommitteeLane, abou
 export default function DragonTrail({ variant = 'default' }: { variant?: 'default' | 'about' }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const glRef = useRef<HTMLCanvasElement>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const cv = ref.current!;
     const ctx = cv.getContext('2d')!;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduce = motion.matches;
     const PER = 24;
     let vw = 0, vh = 0, dpr = 1, W = 40, L = 1000;
     let path: Path | null = null;
@@ -28,7 +30,13 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     let trig: number[] = [], sAt: number[] = [];
     let s = NaN, t = 0, last = performance.now(), raf = 0, disposed = false;
     const breath = new Breath();
-    const d3 = Dragon3D.for(glRef.current!);
+    const d3 = Dragon3D.tryFor(glRef.current!);
+    // Decoration must never prevent navigation, reading or registration.
+    if (!d3) { setFailed(true); return; }
+    const gl = glRef.current!;
+    const onError = () => setFailed(true), onReady = () => setFailed(false);
+    gl.addEventListener('dragonerror', onError);
+    gl.addEventListener('dragonready', onReady);
 
     const build = () => {
       const previousTarget = path ? target() : NaN;
@@ -156,7 +164,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
 
     const frame = (now: number) => {
       raf = 0;
-      if (disposed) return;
+      if (disposed || document.hidden) return;
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       if (!reduce) t += dt;
@@ -192,6 +200,10 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (!reduce) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const onMotion = () => { reduce = motion.matches; last = performance.now(); kick(); };
+    const onVisibility = () => { if (!document.hidden) { last = performance.now(); kick(); } };
+    motion.addEventListener('change', onMotion);
+    document.addEventListener('visibilitychange', onVisibility);
 
     const ro = new ResizeObserver(() => { build(); kick(); });
     ro.observe(document.body);
@@ -206,11 +218,16 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       d3.release();
       ro.disconnect();
       window.removeEventListener('scroll', kick);
+      motion.removeEventListener('change', onMotion);
+      document.removeEventListener('visibilitychange', onVisibility);
+      gl.removeEventListener('dragonerror', onError);
+      gl.removeEventListener('dragonready', onReady);
     };
   }, [variant]);
 
   return (
     <>
+      {failed && <img className="dragon-fallback" src={`${import.meta.env.BASE_URL}images/dragon-head.webp`} alt="" aria-hidden="true" />}
       <canvas ref={glRef} className="dragon-canvas" aria-hidden="true" />
       <canvas ref={ref} className="dragon-canvas dragon-breath-canvas" aria-hidden="true" />
     </>

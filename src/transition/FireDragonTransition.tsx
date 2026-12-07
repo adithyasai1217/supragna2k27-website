@@ -41,7 +41,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
   useEffect(() => {
     const fc = fireCv.current!, dc = dragonCv.current!;
     const ctx = dc.getContext('2d')!;
-    const d3 = Dragon3D.for(glCv.current!);
+    const d3 = Dragon3D.tryFor(glCv.current!);
     let vw = 0, vh = 0, dpr = 1, W = 66, body = 0;
     let flight: ReturnType<typeof transitionFlight> | null = null;
     let breath = new Breath();
@@ -52,9 +52,9 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
       vw = width; vh = height; dpr = ratio;
       fc.width = Math.max(1, Math.round(vw * 0.5)); fc.height = Math.max(1, Math.round(vh * 0.5));
       dc.width = Math.round(vw * dpr); dc.height = Math.round(vh * dpr);
-      d3.resize(vw, vh, Math.min(dpr, 1.5));
+      d3?.resize(vw, vh, Math.min(dpr, 1.5));
       W = Math.max(66, Math.min(144, vw * 0.095));
-      body = d3.lengthFor(W);
+      body = d3?.lengthFor(W) ?? W * 16;
       flight = transitionFlight(vw, vh, body, W * 3);
       breath = new Breath();
     };
@@ -82,9 +82,9 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
         const spine = path.spine(head - body, head, W * 0.22);
         const hx = spine[spine.length - 1].x;
         wipe = hx / vw - 0.04;
-        d3.setSpine(spine.map(p => ({ ...p, z: 0 })));
-        d3.render();
-        const mouth = d3.mouth(W);
+        d3?.setSpine(spine.map(p => ({ ...p, z: 0 })));
+        d3?.render();
+        const mouth = d3?.mouth(W) ?? null;
         breath.update(dt, t, mouth, W, 'fire');
         breath.draw(ctx, mouth, W);
       }
@@ -93,12 +93,12 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
       if (x >= 1 && !st.done) {
         st.done = true;
         if (st.phase === 'closing') cb.current.onClosed?.();
-        if (st.phase === 'opening') { d3.visible = false; d3.render(); cb.current.onOpened?.(); return; }
+        if (st.phase === 'opening') { if (d3) { d3.visible = false; d3.render(); } cb.current.onOpened?.(); return; }
       }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); observer.disconnect(); fire?.dispose(); d3.release(); };
+    return () => { cancelAnimationFrame(raf); observer.disconnect(); fire?.dispose(); d3?.release(); };
   }, []);
 
   return (
