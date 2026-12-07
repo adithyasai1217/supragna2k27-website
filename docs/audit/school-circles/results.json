@@ -1,0 +1,30 @@
+[
+  {
+    "browser": "chromium",
+    "width": 1440,
+    "route": "events",
+    "order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "maxCenterError": 2.2903143400632517,
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "width": 1440,
+    "route": "aboutus",
+    "order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "maxCenterError": 0.9585504396074686,
+    "passed": true
+  }
+]

@@ -22,13 +22,13 @@ const SAKURA_COLORS = [
   'rgba(251, 207, 232, 0.70)', // Light Blossom
 ];
 
-export const SakuraCanvas: React.FC = () => {
+export const SakuraCanvas: React.FC<{ paused?: boolean }> = ({ paused = false }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     // Respect user's reduced-motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (paused) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -36,7 +36,7 @@ export const SakuraCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -96,6 +96,8 @@ export const SakuraCanvas: React.FC = () => {
 
     let tick = 0;
     const render = () => {
+      animationFrameId = 0;
+      if (document.hidden || motion.matches) return;
       ctx.clearRect(0, 0, width, height);
       tick += 0.015;
 
@@ -124,17 +126,28 @@ export const SakuraCanvas: React.FC = () => {
       animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    const updateActivity = () => {
+      if (document.hidden || motion.matches) {
+        cancelAnimationFrame(animationFrameId); animationFrameId = 0;
+        ctx.clearRect(0, 0, width, height);
+      } else if (!animationFrameId) animationFrameId = requestAnimationFrame(render);
+    };
+    motion.addEventListener('change', updateActivity);
+    document.addEventListener('visibilitychange', updateActivity);
+    updateActivity();
 
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
+      motion.removeEventListener('change', updateActivity);
+      document.removeEventListener('visibilitychange', updateActivity);
     };
-  }, []);
+  }, [paused]);
 
   return (
     <canvas
       ref={canvasRef}
+      className="sakura-canvas"
       aria-hidden="true"
       style={{
         position: 'fixed',

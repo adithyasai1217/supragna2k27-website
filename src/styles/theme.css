@@ -38,7 +38,7 @@
   --gutter: clamp(20px, 5vw, 64px);
   --nav-h: 68px;
   --gold-leaf: linear-gradient(120deg, #8a5f1c 0%, #f3d27a 28%, #d9a441 52%, #fff0b8 64%, #a87423 100%);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("/images/intro/grain.png");
 }
 
 html { background: var(--ink); color-scheme: dark; scroll-behavior: auto; }
@@ -191,6 +191,9 @@ a.medallion:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 0 0 3
 }
 
 /* footer */
+.dragon-fallback { position: fixed; right: 2vw; top: calc(var(--nav-h) + 24px); width: min(34vw, 380px); opacity: .28; pointer-events: none; z-index: 0; }
+.skip-link { position: fixed; left: 16px; top: -100px; padding: 12px 18px; background: var(--crimson); color: var(--cream); z-index: 1000; }
+.skip-link:focus { top: 8px; }
 .sp-footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding: 48px 0 40px; background: rgba(13, 5, 6, 0.8); }
 .sp-footer::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-hi), var(--gold), transparent); pointer-events: none; }
 .sp-footer .row { display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; align-items: center; }

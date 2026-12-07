@@ -6,6 +6,7 @@ import PageShell from '../../site/PageShell';
 import { FEES } from '../../data/festival';
 import { SPONSOR_PHONE } from '../../data/payment';
 import { generatePassReference, isValidMobileNumber } from '../../data/registrationConfig';
+import { registrationContext } from '../../data/registrationContext';
 import { downloadTicket } from './ticket';
 import { BankDetails, UpiCard } from './PayCard';
 import './register.css';
@@ -25,9 +26,11 @@ export default function Registration() {
   const navigate = useNavigate();
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const sponsor = params.get('for') === 'sponsorship';
+  const context = useMemo(() => registrationContext(params), [params]);
   const setMode = (s: boolean) => navigate(s ? '/register?for=sponsorship' : '/register', { replace: true });
 
   const [pass, setPass] = useState<PassId>(params.get('pass') === '1-day' ? '1-day' : '2-days');
+  const requestedPass = params.get('pass') === '1-day' ? '1-day' : '2-days';
   const [day, setDay] = useState('');
   const [f, setF] = useState(EMPTY);
   const [err, setErr] = useState<Partial<Record<Field, string>>>({});
@@ -36,6 +39,8 @@ export default function Registration() {
   const [dl, setDl] = useState<'idle' | 'busy' | 'failed'>('idle');
   const [referenceError, setReferenceError] = useState('');
   const summary = useRef<HTMLDivElement>(null);
+  const paymentReference = useRef<string | null>(null);
+  useEffect(() => { setPass(requestedPass); setDone(null); }, [requestedPass]);
   useEffect(() => { if (done) summary.current?.focus(); }, [done]);
 
   const fee = FEES.find(x => x.id === pass)!;
@@ -50,6 +55,7 @@ export default function Registration() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (done) return;
     setReferenceError('');
     const next: Partial<Record<Field, string>> = {};
     if (pass === '1-day' && !day) next.day = 'Choose which day your pass is for.';
@@ -64,14 +70,17 @@ export default function Registration() {
       return;
     }
     // ponytail: 'central' only picks the CEN prefix; the pass is not tied to any track.
-    try { setDone(generatePassReference('central')); }
+    try {
+      paymentReference.current ??= generatePassReference('central');
+      setDone(paymentReference.current);
+    }
     catch (failure) { setReferenceError(failure instanceof Error ? failure.message : 'Could not securely create the payment reference. Please try again.'); }
   };
 
   const field = (k: keyof typeof EMPTY, label: string, type = 'text', extra: Record<string, string> = {}) => (
     <div className="rg-field">
       <label htmlFor={`rg-${k}`}>{label}</label>
-      <input id={`rg-${k}`} type={type} value={f[k]} aria-invalid={!!err[k]} aria-describedby={err[k] ? `rg-${k}-e` : undefined}
+      <input id={`rg-${k}`} type={type} value={f[k]} required maxLength={k === 'mobile' ? 20 : k === 'email' ? 254 : 160} aria-invalid={!!err[k]} aria-describedby={err[k] ? `rg-${k}-e` : undefined}
         onChange={e => setF({ ...f, [k]: e.target.value })} {...extra} />
       {err[k] && <p id={`rg-${k}-e`} className="rg-err">{err[k]}</p>}
     </div>
@@ -80,6 +89,8 @@ export default function Registration() {
   const registration = (
     <div className="wrap rg-grid">
       <div className="rg-main">
+        {context.name && <p className="fineprint">Event of interest: <strong>{context.name}</strong>. This summary does not reserve a place; check the event’s eligibility and rules.</p>}
+        {context.invalid && <p className="rg-err" role="alert">The event link is not recognised. This is a general festival payment summary; confirm your event with an organiser before paying.</p>}
         {done ? (
           <div ref={summary} className="frame rg-done" role="status" tabIndex={-1} style={{ scrollMarginTop: 'calc(var(--nav-h) + 20px)' }}>
             <span className="tag">Payment summary ready</span>
@@ -89,6 +100,7 @@ export default function Registration() {
               Pay Rs. {fee.price} by UPI below and put <strong>{done}</strong> in the payment note. Your details aren’t sent
               from this site, so show this summary and the UPI transaction reference to an organiser for bank verification.
             </p>
+            <p className="fineprint">Already paid? Keep your original reference and UPI transaction ID. Ask an organiser before changing your pass or paying again.</p>
             <div className="rg-actions no-print">
               <button className="btn" onClick={download} disabled={dl === 'busy'}>{dl === 'busy' ? 'Preparing…' : 'Download summary'}</button>
               <button className="btn ghost" onClick={() => window.print()}>Print</button>
@@ -152,7 +164,7 @@ export default function Registration() {
         <p className="rg-ticket-college">{f.college.trim() || 'Your college'}</p>
         <hr className="rule" />
         <dl>
-          <div><dt>Access</dt><dd>All events</dd></div>
+          <div><dt>Access</dt><dd>Subject to event eligibility</dd></div>
           <div><dt>Pass</dt><dd>{fee.label}</dd></div>
           <div><dt>Fee</dt><dd className="rg-fee">Rs. {fee.price}/-</dd></div>
           {done && <div><dt>Reference</dt><dd>{done}</dd></div>}
@@ -187,7 +199,7 @@ export default function Registration() {
       title={sponsor ? <>Become a <span className="gold">sponsor</span></> : <>Get your <span className="gold">pass</span></>}
       lede={sponsor
         ? 'Put your brand in front of the festival. Talk to the team, then pay by UPI or bank transfer.'
-        : 'Rs. 300 for one day or Rs. 500 for both days. One pass covers every central event and school competition on the days it is valid. No need to pick events.'}>
+        : 'Rs. 300 for one day or Rs. 500 for both days. One pass covers central events and school competitions on the days it is valid. Each event’s eligibility and team limits still apply.'}>
       <PageMetadata>
         <title>{`${sponsor ? 'Sponsorship' : 'Register'} | SUPRAGNA 2K27`}</title>
         <meta name="description" content="Register for SUPRAGNA 2K27, 19 & 20 February 2027. Rs. 300 for one day, Rs. 500 for two days. Sponsorship by UPI or bank transfer." />

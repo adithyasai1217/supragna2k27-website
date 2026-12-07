@@ -1,0 +1,1106 @@
+{
+  "emulation": "Pixel 7, not a physical device",
+  "cpuSlowdown": 4,
+  "network": {
+    "downloadBytesPerSecond": 200000,
+    "latencyMs": 150
+  },
+  "introFullyOpaqueMs": 10331,
+  "clickToModelReadyMs": 88512.29999999702,
+  "modelRequests": 1,
+  "maxPostEntryLongTaskMs": 5787,
+  "reducedClearMs": 3942,
+  "sakuraDynamicReducedMotion": true,
+  "sakuraResumes": true,
+  "spaNavigationPassed": true,
+  "longTasks": [
+    {
+      "start": 467,
+      "duration": 90
+    },
+    {
+      "start": 1821.3999999985099,
+      "duration": 768
+    },
+    {
+      "start": 2621.60000000149,
+      "duration": 490
+    },
+    {
+      "start": 5014.5,
+      "duration": 115
+    },
+    {
+      "start": 7645.80000000447,
+      "duration": 60
+    },
+    {
+      "start": 7706.39999999851,
+      "duration": 647
+    },
+    {
+      "start": 8454.30000000447,
+      "duration": 379
+    },
+    {
+      "start": 8887.39999999851,
+      "duration": 366
+    },
+    {
+      "start": 9618.5,
+      "duration": 344
+    },
+    {
+      "start": 9975.80000000447,
+      "duration": 292
+    },
+    {
+      "start": 10869.80000000447,
+      "duration": 73
+    },
+    {
+      "start": 10943.39999999851,
+      "duration": 478
+    },
+    {
+      "start": 11429.5,
+      "duration": 269
+    },
+    {
+      "start": 11760.80000000447,
+      "duration": 503
+    },
+    {
+      "start": 12322.60000000149,
+      "duration": 425
+    },
+    {
+      "start": 12791.60000000149,
+      "duration": 549
+    },
+    {
+      "start": 13363.70000000298,
+      "duration": 127
+    },
+    {
+      "start": 13492.89999999851,
+      "duration": 201
+    },
+    {
+      "start": 13711.10000000149,
+      "duration": 69
+    },
+    {
+      "start": 13804.30000000447,
+      "duration": 142
+    },
+    {
+      "start": 13964.5,
+      "duration": 153
+    },
+    {
+      "start": 14248.89999999851,
+      "duration": 668
+    },
+    {
+      "start": 14917.89999999851,
+      "duration": 2745
+    },
+    {
+      "start": 17944.80000000447,
+      "duration": 54
+    },
+    {
+      "start": 18013.80000000447,
+      "duration": 56
+    },
+    {
+      "start": 21359.80000000447,
+      "duration": 68
+    },
+    {
+      "start": 21454.5,
+      "duration": 66
+    },
+    {
+      "start": 21693.39999999851,
+      "duration": 61
+    },
+    {
+      "start": 21773.80000000447,
+      "duration": 53
+    },
+    {
+      "start": 22161.39999999851,
+      "duration": 50
+    },
+    {
+      "start": 22465.20000000298,
+      "duration": 65
+    },
+    {
+      "start": 27746.70000000298,
+      "duration": 50
+    },
+    {
+      "start": 28337.70000000298,
+      "duration": 51
+    },
+    {
+      "start": 29347.60000000149,
+      "duration": 51
+    },
+    {
+      "start": 31195.39999999851,
+      "duration": 56
+    },
+    {
+      "start": 31292.39999999851,
+      "duration": 70
+    },
+    {
+      "start": 31445.39999999851,
+      "duration": 51
+    },
+    {
+      "start": 31513.20000000298,
+      "duration": 61
+    },
+    {
+      "start": 31599,
+      "duration": 59
+    },
+    {
+      "start": 31672.30000000447,
+      "duration": 50
+    },
+    {
+      "start": 31745.70000000298,
+      "duration": 64
+    },
+    {
+      "start": 31865.10000000149,
+      "duration": 71
+    },
+    {
+      "start": 31956,
+      "duration": 74
+    },
+    {
+      "start": 32050.80000000447,
+      "duration": 76
+    },
+    {
+      "start": 32166.5,
+      "duration": 54
+    },
+    {
+      "start": 32240.30000000447,
+      "duration": 64
+    },
+    {
+      "start": 32320.39999999851,
+      "duration": 66
+    },
+    {
+      "start": 32420.89999999851,
+      "duration": 52
+    },
+    {
+      "start": 32546.5,
+      "duration": 52
+    },
+    {
+      "start": 32618.5,
+      "duration": 66
+    },
+    {
+      "start": 32765.30000000447,
+      "duration": 56
+    },
+    {
+      "start": 32917.10000000149,
+      "duration": 71
+    },
+    {
+      "start": 33025.39999999851,
+      "duration": 57
+    },
+    {
+      "start": 33106,
+      "duration": 50
+    },
+    {
+      "start": 33239.10000000149,
+      "duration": 52
+    },
+    {
+      "start": 33376.5,
+      "duration": 63
+    },
+    {
+      "start": 33459.60000000149,
+      "duration": 55
+    },
+    {
+      "start": 33540.5,
+      "duration": 80
+    },
+    {
+      "start": 33668.80000000447,
+      "duration": 85
+    },
+    {
+      "start": 33774.80000000447,
+      "duration": 59
+    },
+    {
+      "start": 33868.70000000298,
+      "duration": 68
+    },
+    {
+      "start": 33977.10000000149,
+      "duration": 61
+    },
+    {
+      "start": 34067.70000000298,
+      "duration": 66
+    },
+    {
+      "start": 34147.89999999851,
+      "duration": 64
+    },
+    {
+      "start": 34335.10000000149,
+      "duration": 83
+    },
+    {
+      "start": 34894.30000000447,
+      "duration": 50
+    },
+    {
+      "start": 35310,
+      "duration": 56
+    },
+    {
+      "start": 35591.5,
+      "duration": 56
+    },
+    {
+      "start": 35666,
+      "duration": 56
+    },
+    {
+      "start": 35810,
+      "duration": 60
+    },
+    {
+      "start": 35899.10000000149,
+      "duration": 54
+    },
+    {
+      "start": 36042.89999999851,
+      "duration": 54
+    },
+    {
+      "start": 36513.5,
+      "duration": 55
+    },
+    {
+      "start": 36583.89999999851,
+      "duration": 65
+    },
+    {
+      "start": 36794.30000000447,
+      "duration": 59
+    },
+    {
+      "start": 37116,
+      "duration": 62
+    },
+    {
+      "start": 37242.60000000149,
+      "duration": 50
+    },
+    {
+      "start": 37309.10000000149,
+      "duration": 53
+    },
+    {
+      "start": 37426.5,
+      "duration": 58
+    },
+    {
+      "start": 37498.39999999851,
+      "duration": 62
+    },
+    {
+      "start": 37566,
+      "duration": 69
+    },
+    {
+      "start": 37926.5,
+      "duration": 58
+    },
+    {
+      "start": 37993.39999999851,
+      "duration": 77
+    },
+    {
+      "start": 38532.89999999851,
+      "duration": 63
+    },
+    {
+      "start": 38627.39999999851,
+      "duration": 60
+    },
+    {
+      "start": 38967.20000000298,
+      "duration": 77
+    },
+    {
+      "start": 39247.89999999851,
+      "duration": 59
+    },
+    {
+      "start": 39790.60000000149,
+      "duration": 51
+    },
+    {
+      "start": 39932.60000000149,
+      "duration": 54
+    },
+    {
+      "start": 43358,
+      "duration": 58
+    },
+    {
+      "start": 43439.30000000447,
+      "duration": 52
+    },
+    {
+      "start": 44870,
+      "duration": 88
+    },
+    {
+      "start": 47655.5,
+      "duration": 68
+    },
+    {
+      "start": 47894.10000000149,
+      "duration": 50
+    },
+    {
+      "start": 48521.70000000298,
+      "duration": 52
+    },
+    {
+      "start": 48996.60000000149,
+      "duration": 57
+    },
+    {
+      "start": 49125.20000000298,
+      "duration": 50
+    },
+    {
+      "start": 49185,
+      "duration": 60
+    },
+    {
+      "start": 50324.89999999851,
+      "duration": 60
+    },
+    {
+      "start": 50473,
+      "duration": 62
+    },
+    {
+      "start": 50827,
+      "duration": 67
+    },
+    {
+      "start": 50915,
+      "duration": 81
+    },
+    {
+      "start": 51025.80000000447,
+      "duration": 65
+    },
+    {
+      "start": 51104.60000000149,
+      "duration": 72
+    },
+    {
+      "start": 51180.60000000149,
+      "duration": 63
+    },
+    {
+      "start": 51286,
+      "duration": 58
+    },
+    {
+      "start": 51368.30000000447,
+      "duration": 74
+    },
+    {
+      "start": 51462.39999999851,
+      "duration": 64
+    },
+    {
+      "start": 52688.30000000447,
+      "duration": 54
+    },
+    {
+      "start": 52756,
+      "duration": 71
+    },
+    {
+      "start": 53059.5,
+      "duration": 81
+    },
+    {
+      "start": 53633.39999999851,
+      "duration": 56
+    },
+    {
+      "start": 53704.20000000298,
+      "duration": 56
+    },
+    {
+      "start": 54023.60000000149,
+      "duration": 52
+    },
+    {
+      "start": 54143.80000000447,
+      "duration": 50
+    },
+    {
+      "start": 54262,
+      "duration": 51
+    },
+    {
+      "start": 54506.39999999851,
+      "duration": 63
+    },
+    {
+      "start": 54620.5,
+      "duration": 60
+    },
+    {
+      "start": 54859.89999999851,
+      "duration": 64
+    },
+    {
+      "start": 54934.5,
+      "duration": 62
+    },
+    {
+      "start": 55007.70000000298,
+      "duration": 51
+    },
+    {
+      "start": 55255,
+      "duration": 54
+    },
+    {
+      "start": 55324.70000000298,
+      "duration": 58
+    },
+    {
+      "start": 55401.30000000447,
+      "duration": 63
+    },
+    {
+      "start": 55777.20000000298,
+      "duration": 52
+    },
+    {
+      "start": 56171.10000000149,
+      "duration": 51
+    },
+    {
+      "start": 56319.80000000447,
+      "duration": 56
+    },
+    {
+      "start": 56565.80000000447,
+      "duration": 52
+    },
+    {
+      "start": 56834.20000000298,
+      "duration": 80
+    },
+    {
+      "start": 57055.70000000298,
+      "duration": 78
+    },
+    {
+      "start": 57284.80000000447,
+      "duration": 55
+    },
+    {
+      "start": 57348.89999999851,
+      "duration": 56
+    },
+    {
+      "start": 57423.80000000447,
+      "duration": 62
+    },
+    {
+      "start": 57551.39999999851,
+      "duration": 60
+    },
+    {
+      "start": 57623.39999999851,
+      "duration": 51
+    },
+    {
+      "start": 57783.80000000447,
+      "duration": 56
+    },
+    {
+      "start": 57992.30000000447,
+      "duration": 80
+    },
+    {
+      "start": 58073.89999999851,
+      "duration": 58
+    },
+    {
+      "start": 58172.20000000298,
+      "duration": 68
+    },
+    {
+      "start": 58252.60000000149,
+      "duration": 57
+    },
+    {
+      "start": 58562,
+      "duration": 57
+    },
+    {
+      "start": 59001.30000000447,
+      "duration": 53
+    },
+    {
+      "start": 59067.39999999851,
+      "duration": 59
+    },
+    {
+      "start": 59142.10000000149,
+      "duration": 64
+    },
+    {
+      "start": 59227.60000000149,
+      "duration": 62
+    },
+    {
+      "start": 59347.80000000447,
+      "duration": 56
+    },
+    {
+      "start": 59422.30000000447,
+      "duration": 52
+    },
+    {
+      "start": 59926.89999999851,
+      "duration": 62
+    },
+    {
+      "start": 59997.89999999851,
+      "duration": 51
+    },
+    {
+      "start": 60642.60000000149,
+      "duration": 66
+    },
+    {
+      "start": 60724.10000000149,
+      "duration": 56
+    },
+    {
+      "start": 60809,
+      "duration": 58
+    },
+    {
+      "start": 60892.39999999851,
+      "duration": 56
+    },
+    {
+      "start": 60980.89999999851,
+      "duration": 56
+    },
+    {
+      "start": 62487.70000000298,
+      "duration": 50
+    },
+    {
+      "start": 62554.5,
+      "duration": 58
+    },
+    {
+      "start": 66460.10000000149,
+      "duration": 51
+    },
+    {
+      "start": 67243.89999999851,
+      "duration": 69
+    },
+    {
+      "start": 67350.20000000298,
+      "duration": 54
+    },
+    {
+      "start": 67430.70000000298,
+      "duration": 50
+    },
+    {
+      "start": 67734.20000000298,
+      "duration": 68
+    },
+    {
+      "start": 67967.70000000298,
+      "duration": 54
+    },
+    {
+      "start": 68577.20000000298,
+      "duration": 57
+    },
+    {
+      "start": 68651.39999999851,
+      "duration": 67
+    },
+    {
+      "start": 69566,
+      "duration": 52
+    },
+    {
+      "start": 69682.5,
+      "duration": 63
+    },
+    {
+      "start": 69760.80000000447,
+      "duration": 75
+    },
+    {
+      "start": 69868.80000000447,
+      "duration": 54
+    },
+    {
+      "start": 69944.5,
+      "duration": 76
+    },
+    {
+      "start": 70035.39999999851,
+      "duration": 56
+    },
+    {
+      "start": 70516.70000000298,
+      "duration": 50
+    },
+    {
+      "start": 70901.39999999851,
+      "duration": 58
+    },
+    {
+      "start": 70960.30000000447,
+      "duration": 66
+    },
+    {
+      "start": 71307.60000000149,
+      "duration": 77
+    },
+    {
+      "start": 71405,
+      "duration": 61
+    },
+    {
+      "start": 71474.20000000298,
+      "duration": 52
+    },
+    {
+      "start": 71536.30000000447,
+      "duration": 59
+    },
+    {
+      "start": 71638.30000000447,
+      "duration": 79
+    },
+    {
+      "start": 71763.39999999851,
+      "duration": 67
+    },
+    {
+      "start": 71851.5,
+      "duration": 56
+    },
+    {
+      "start": 71930.39999999851,
+      "duration": 63
+    },
+    {
+      "start": 72200.80000000447,
+      "duration": 58
+    },
+    {
+      "start": 72352.10000000149,
+      "duration": 50
+    },
+    {
+      "start": 72421.10000000149,
+      "duration": 50
+    },
+    {
+      "start": 72493,
+      "duration": 61
+    },
+    {
+      "start": 72570.80000000447,
+      "duration": 72
+    },
+    {
+      "start": 72675.60000000149,
+      "duration": 59
+    },
+    {
+      "start": 72757.89999999851,
+      "duration": 56
+    },
+    {
+      "start": 72838.5,
+      "duration": 57
+    },
+    {
+      "start": 72932.30000000447,
+      "duration": 67
+    },
+    {
+      "start": 73017.80000000447,
+      "duration": 55
+    },
+    {
+      "start": 73222.39999999851,
+      "duration": 65
+    },
+    {
+      "start": 73307,
+      "duration": 61
+    },
+    {
+      "start": 73404.20000000298,
+      "duration": 69
+    },
+    {
+      "start": 73506.39999999851,
+      "duration": 63
+    },
+    {
+      "start": 73594,
+      "duration": 82
+    },
+    {
+      "start": 73689.89999999851,
+      "duration": 69
+    },
+    {
+      "start": 73775.20000000298,
+      "duration": 70
+    },
+    {
+      "start": 73941.39999999851,
+      "duration": 68
+    },
+    {
+      "start": 74024.5,
+      "duration": 60
+    },
+    {
+      "start": 74300.60000000149,
+      "duration": 73
+    },
+    {
+      "start": 74408,
+      "duration": 60
+    },
+    {
+      "start": 74548,
+      "duration": 62
+    },
+    {
+      "start": 74628.30000000447,
+      "duration": 56
+    },
+    {
+      "start": 74718.10000000149,
+      "duration": 67
+    },
+    {
+      "start": 74813.30000000447,
+      "duration": 58
+    },
+    {
+      "start": 74905,
+      "duration": 68
+    },
+    {
+      "start": 74991.10000000149,
+      "duration": 56
+    },
+    {
+      "start": 75059.39999999851,
+      "duration": 65
+    },
+    {
+      "start": 75143.10000000149,
+      "duration": 69
+    },
+    {
+      "start": 75255.30000000447,
+      "duration": 60
+    },
+    {
+      "start": 75330.60000000149,
+      "duration": 75
+    },
+    {
+      "start": 75438.10000000149,
+      "duration": 56
+    },
+    {
+      "start": 75522.80000000447,
+      "duration": 51
+    },
+    {
+      "start": 75594.89999999851,
+      "duration": 65
+    },
+    {
+      "start": 75678,
+      "duration": 64
+    },
+    {
+      "start": 75840.20000000298,
+      "duration": 66
+    },
+    {
+      "start": 75929.10000000149,
+      "duration": 57
+    },
+    {
+      "start": 76008.39999999851,
+      "duration": 56
+    },
+    {
+      "start": 76585.70000000298,
+      "duration": 57
+    },
+    {
+      "start": 78511.39999999851,
+      "duration": 71
+    },
+    {
+      "start": 78833.60000000149,
+      "duration": 78
+    },
+    {
+      "start": 80012,
+      "duration": 55
+    },
+    {
+      "start": 80280.80000000447,
+      "duration": 50
+    },
+    {
+      "start": 81742.30000000447,
+      "duration": 71
+    },
+    {
+      "start": 81838,
+      "duration": 58
+    },
+    {
+      "start": 82044.89999999851,
+      "duration": 78
+    },
+    {
+      "start": 82307.30000000447,
+      "duration": 50
+    },
+    {
+      "start": 82370.80000000447,
+      "duration": 57
+    },
+    {
+      "start": 82635.89999999851,
+      "duration": 70
+    },
+    {
+      "start": 82843.39999999851,
+      "duration": 89
+    },
+    {
+      "start": 83455.10000000149,
+      "duration": 56
+    },
+    {
+      "start": 83709,
+      "duration": 77
+    },
+    {
+      "start": 83820.60000000149,
+      "duration": 52
+    },
+    {
+      "start": 83889.80000000447,
+      "duration": 72
+    },
+    {
+      "start": 83977.80000000447,
+      "duration": 66
+    },
+    {
+      "start": 84129.30000000447,
+      "duration": 54
+    },
+    {
+      "start": 84264.10000000149,
+      "duration": 82
+    },
+    {
+      "start": 84409.20000000298,
+      "duration": 50
+    },
+    {
+      "start": 84608.5,
+      "duration": 49
+    },
+    {
+      "start": 84734.70000000298,
+      "duration": 62
+    },
+    {
+      "start": 84813,
+      "duration": 58
+    },
+    {
+      "start": 84889.89999999851,
+      "duration": 54
+    },
+    {
+      "start": 85293.39999999851,
+      "duration": 69
+    },
+    {
+      "start": 85377.30000000447,
+      "duration": 63
+    },
+    {
+      "start": 85448.89999999851,
+      "duration": 54
+    },
+    {
+      "start": 85563.60000000149,
+      "duration": 53
+    },
+    {
+      "start": 85644.5,
+      "duration": 55
+    },
+    {
+      "start": 85785.80000000447,
+      "duration": 58
+    },
+    {
+      "start": 85861.20000000298,
+      "duration": 57
+    },
+    {
+      "start": 85987.10000000149,
+      "duration": 53
+    },
+    {
+      "start": 86229,
+      "duration": 61
+    },
+    {
+      "start": 86322.30000000447,
+      "duration": 73
+    },
+    {
+      "start": 86448.70000000298,
+      "duration": 65
+    },
+    {
+      "start": 86535.20000000298,
+      "duration": 57
+    },
+    {
+      "start": 86621.60000000149,
+      "duration": 53
+    },
+    {
+      "start": 86677.80000000447,
+      "duration": 825
+    },
+    {
+      "start": 87503.20000000298,
+      "duration": 80
+    },
+    {
+      "start": 87610.30000000447,
+      "duration": 1137
+    },
+    {
+      "start": 88754.10000000149,
+      "duration": 78
+    },
+    {
+      "start": 89087.70000000298,
+      "duration": 74
+    },
+    {
+      "start": 89162.5,
+      "duration": 64
+    },
+    {
+      "start": 89229.89999999851,
+      "duration": 67
+    },
+    {
+      "start": 89353.30000000447,
+      "duration": 68
+    },
+    {
+      "start": 89760.80000000447,
+      "duration": 51
+    },
+    {
+      "start": 90082.70000000298,
+      "duration": 52
+    },
+    {
+      "start": 90136.70000000298,
+      "duration": 272
+    },
+    {
+      "start": 90422,
+      "duration": 52
+    },
+    {
+      "start": 90583.80000000447,
+      "duration": 198
+    },
+    {
+      "start": 90782.60000000149,
+      "duration": 5787
+    },
+    {
+      "start": 96607.5,
+      "duration": 1179
+    },
+    {
+      "start": 97818.20000000298,
+      "duration": 1039
+    }
+  ]
+}

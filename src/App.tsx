@@ -1,4 +1,5 @@
 import PageMetadata from './site/PageMetadata';
+import FallbackTransition from './transition/FallbackTransition';
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useRef, useLayoutEffect, lazy, Suspense, useCallback, startTransition } from "react";
 
@@ -10,7 +11,7 @@ function RouteReady({ route, onReady }: { route: string; onReady: (route: string
 
 const Homepage = lazy(() => import("./home/Home"));
 const Registration = lazy(() => import("./pages/registration/Registration"));
-const PageTransition = lazy(() => import("./transition/FireDragonTransition"));
+const PageTransition = lazy(() => import("./transition/FireDragonTransition").catch(() => ({ default: FallbackTransition })));
 const AboutUs = lazy(() => import("./pages/aboutus/AboutUs"));
 const Contact = lazy(() => import("./pages/contact/ContactPage"));
 const ComingSoon = lazy(() => import("./pages/comingSoon/ComingSoon"));

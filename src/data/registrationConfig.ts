@@ -1,6 +1,6 @@
 import type { CompetitionEvent, DepartmentItem } from './engineeringDepartments';
-import { schoolsConfigMap, type SchoolId } from './schoolsData';
-import { createPaymentReference } from './paymentReference';
+import { schoolsConfigMap, type SchoolId } from './schoolsData.ts';
+import { createPaymentReference } from './paymentReference.ts';
 
 export interface RegistrationSelection {
   schoolId: SchoolId;
@@ -65,6 +65,7 @@ export function normalizeDigits(phone: string): string {
 }
 
 export function isValidMobileNumber(phone: string): boolean {
+  if (!/^\+?[\d\s()-]+$/.test(phone.trim())) return false;
   const digits = normalizeDigits(phone);
   // Accepts 10-digit Indian mobile numbers (with optional leading 0 or +91 prefix)
   const core = digits.length === 12 && digits.startsWith('91')

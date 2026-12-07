@@ -4,6 +4,20 @@ import { OFFICIAL_DEPARTMENTS as departments, OFFICIAL_CENTRAL_EVENTS as central
 import { engineeringDepartmentsData } from '../src/data/engineeringDepartments.ts';
 import { scienceDepartmentsData, managementDepartmentsData } from '../src/data/schoolsData.ts';
 import { CENTRAL_EVENTS } from '../src/data/festival.ts';
+import { DOCUMENT_EVENT_GROUPS, DOCUMENT_EVENT_COUNT } from '../src/data/documentEvents.ts';
+import { registrationContext } from '../src/data/registrationContext.ts';
+
+test('the public catalogue contains all 29 document events with valid registration context', () => {
+  const entries = DOCUMENT_EVENT_GROUPS.flatMap(group => group.events);
+  assert.equal(DOCUMENT_EVENT_COUNT, 29);
+  assert.equal(new Set(entries.map(({event}) => event.id)).size, 29);
+  assert.equal(new Set(entries.map(({event}) => event.sourceDocument)).size, 7);
+  for (const {event, registrationHref} of entries) {
+    assert(event.sourceDocument);
+    assert.equal(registrationContext(new URLSearchParams(registrationHref.split('?')[1])).invalid, false);
+  }
+  assert(!entries.some(({event}) => event.id === 'e-revive'));
+});
 
 test('all seven supplied documents are represented with complete event lists', () => {
   const expected = { mba: ['Corporate Chanakya', 'What’s Your Worth', 'Market Mania', 'Next-Gen Manager', 'Inter-Premier League (IPL) - Auction Arena', 'Chitralahari'], mca: ['MedhaX', 'Debug Quest', 'Code Storm', 'StartUp Spark'], ce: ['Bridge It', 'Seismic Table', 'Auto CAD', 'CIVIL QUEST'], eee: ['Circuit Warriors', 'IOT Race to Innovation', 'The Mystery Quest', 'Lens & Legends'], eie: ['CIRCUITRIX', 'REVERSE X', 'TECH RUSH', 'REEL ROULETTE'], me: ['Technical Quiz', '2D Drafting (AutoCAD)', 'Screw It', 'JAM (Just A Minute)', 'Lathe War'] };

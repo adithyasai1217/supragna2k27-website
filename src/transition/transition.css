@@ -14,6 +14,12 @@ body:has(.tx[data-phase="opening"]) .dragon-canvas { visibility: hidden; }
 .tx[data-phase="closing"] .tx-gate { animation: tx-gate-arrive 250ms ease-out 350ms both; }
 /* pass through the gate as the dragon sweeps */
 .tx[data-phase="opening"] .tx-gate { animation: tx-gate-zoom 1250ms cubic-bezier(0.7, 0, 0.84, 0) both; }
+@media (max-width: 760px) {
+  .tx[data-phase="waiting"], .tx[data-phase="opening"] { background: radial-gradient(ellipse at 50% 58%, #420b0d, #100405 72%); }
+  .tx[data-phase="opening"] .tx-gate { animation-play-state: paused; animation-delay: calc(-1250ms * var(--flight-progress, 0)); }
+  .tx[data-phase="opening"][data-flight-ready="false"] .tx-gate { animation: none; opacity: 1; transform: none; }
+  .tx-torii { width: min(74vw, 52vh); }
+}
 @keyframes tx-gate-arrive {
   from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: scale(1); }

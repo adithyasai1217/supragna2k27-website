@@ -1,0 +1,26 @@
+[
+  {
+    "name": "chromium",
+    "passed": true,
+    "events": [
+      true,
+      false
+    ]
+  },
+  {
+    "name": "firefox",
+    "passed": true,
+    "events": [
+      true,
+      false
+    ]
+  },
+  {
+    "name": "webkit",
+    "passed": true,
+    "events": [
+      true,
+      false
+    ]
+  }
+]

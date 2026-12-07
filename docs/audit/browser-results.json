@@ -1,0 +1,3013 @@
+{
+  "enginesAndDevices": [
+    {
+      "browser": "chromium",
+      "cases": [
+        {
+          "route": "/",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/events",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/aboutus",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/school-of-engineering",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 7,
+          "route": "/school-of-engineering"
+        },
+        {
+          "route": "/school-of-science",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 2,
+          "route": "/school-of-science"
+        },
+        {
+          "route": "/school-of-management",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-management"
+        },
+        {
+          "route": "/school-of-arts-and-commerce",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-arts-and-commerce"
+        },
+        {
+          "route": "/school-of-law",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-law"
+        },
+        {
+          "route": "/register",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/sponsors",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/mediaPartners",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/brochure",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/contact",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "registration": "300/500, form errors, context, edit reference and PNG download passed"
+        },
+        {
+          "navigation": "primary transition, history and refresh passed"
+        },
+        {
+          "contextLoss": "native loss and restoration passed"
+        },
+        {
+          "fault": "no-webgl",
+          "usable": true
+        },
+        {
+          "fault": "model-failure",
+          "usable": true
+        },
+        {
+          "fault": "renderer-chunk-failure",
+          "usable": true
+        },
+        {
+          "fault": "three-chunk-failure",
+          "usable": true
+        },
+        {
+          "fault": "reduced-motion",
+          "usable": true
+        }
+      ],
+      "errors": [],
+      "networkFailures": [],
+      "toolingWarnings": [],
+      "version": "159.0.8154.6",
+      "passed": true
+    },
+    {
+      "browser": "firefox",
+      "cases": [
+        {
+          "route": "/",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/events",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/aboutus",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/school-of-engineering",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 7,
+          "route": "/school-of-engineering"
+        },
+        {
+          "route": "/school-of-science",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 2,
+          "route": "/school-of-science"
+        },
+        {
+          "route": "/school-of-management",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-management"
+        },
+        {
+          "route": "/school-of-arts-and-commerce",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-arts-and-commerce"
+        },
+        {
+          "route": "/school-of-law",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-law"
+        },
+        {
+          "route": "/register",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/sponsors",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/mediaPartners",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/brochure",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/contact",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "registration": "300/500, form errors, context, edit reference and PNG download passed"
+        },
+        {
+          "navigation": "primary transition, history and refresh passed"
+        },
+        {
+          "contextLoss": "native loss and restoration passed"
+        },
+        {
+          "fault": "no-webgl",
+          "usable": true
+        },
+        {
+          "fault": "model-failure",
+          "usable": true
+        },
+        {
+          "fault": "renderer-chunk-failure",
+          "usable": true
+        },
+        {
+          "fault": "three-chunk-failure",
+          "usable": true
+        },
+        {
+          "fault": "reduced-motion",
+          "usable": true
+        }
+      ],
+      "errors": [],
+      "networkFailures": [],
+      "toolingWarnings": [],
+      "version": "159.0",
+      "passed": true
+    },
+    {
+      "browser": "webkit",
+      "cases": [
+        {
+          "route": "/",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/events",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/aboutus",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/school-of-engineering",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 7,
+          "route": "/school-of-engineering"
+        },
+        {
+          "route": "/school-of-science",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 2,
+          "route": "/school-of-science"
+        },
+        {
+          "route": "/school-of-management",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-management"
+        },
+        {
+          "route": "/school-of-arts-and-commerce",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-arts-and-commerce"
+        },
+        {
+          "route": "/school-of-law",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "departmentDialogs": 1,
+          "route": "/school-of-law"
+        },
+        {
+          "route": "/register",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/sponsors",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/mediaPartners",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/brochure",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "route": "/contact",
+          "sizes": [
+            {
+              "width": 320,
+              "scrollWidth": 320,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 375,
+              "scrollWidth": 375,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 390,
+              "scrollWidth": 390,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 430,
+              "scrollWidth": 430,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 768,
+              "scrollWidth": 768,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1024,
+              "scrollWidth": 1024,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1440,
+              "scrollWidth": 1440,
+              "overflow": false,
+              "missingImages": []
+            },
+            {
+              "width": 1920,
+              "scrollWidth": 1920,
+              "overflow": false,
+              "missingImages": []
+            }
+          ]
+        },
+        {
+          "registration": "300/500, form errors, context, edit reference and PNG download passed"
+        },
+        {
+          "navigation": "primary transition, history and refresh passed"
+        },
+        {
+          "contextLoss": "native loss and restoration passed"
+        },
+        {
+          "fault": "no-webgl",
+          "usable": true
+        },
+        {
+          "fault": "model-failure",
+          "usable": true
+        },
+        {
+          "fault": "renderer-chunk-failure",
+          "usable": true
+        },
+        {
+          "fault": "three-chunk-failure",
+          "usable": true
+        },
+        {
+          "fault": "reduced-motion",
+          "usable": true
+        }
+      ],
+      "errors": [],
+      "networkFailures": [],
+      "toolingWarnings": [
+        "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      ],
+      "version": "27.2",
+      "passed": true
+    },
+    {
+      "device": "android",
+      "emulation": true,
+      "passed": true
+    },
+    {
+      "device": "iphone",
+      "emulation": true,
+      "passed": true
+    }
+  ],
+  "interruptedNavigationRun": {
+    "browser": "webkit",
+    "cases": [
+      {
+        "route": "/",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "route": "/events",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "route": "/aboutus",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "route": "/school-of-engineering",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "departmentDialogs": 7,
+        "route": "/school-of-engineering"
+      },
+      {
+        "route": "/school-of-science",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "departmentDialogs": 2,
+        "route": "/school-of-science"
+      },
+      {
+        "route": "/school-of-management",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "departmentDialogs": 1,
+        "route": "/school-of-management"
+      },
+      {
+        "route": "/school-of-arts-and-commerce",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "departmentDialogs": 1,
+        "route": "/school-of-arts-and-commerce"
+      },
+      {
+        "route": "/school-of-law",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "departmentDialogs": 1,
+        "route": "/school-of-law"
+      },
+      {
+        "route": "/register",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "route": "/sponsors",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "route": "/mediaPartners",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "route": "/brochure",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "route": "/contact",
+        "sizes": [
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 375,
+            "scrollWidth": 375,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 430,
+            "scrollWidth": 430,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 768,
+            "scrollWidth": 768,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1440,
+            "scrollWidth": 1440,
+            "overflow": false,
+            "missingImages": []
+          },
+          {
+            "width": 1920,
+            "scrollWidth": 1920,
+            "overflow": false,
+            "missingImages": []
+          }
+        ]
+      },
+      {
+        "registration": "300/500, form errors, context, edit reference and PNG download passed"
+      },
+      {
+        "navigation": "primary transition, history and refresh passed"
+      },
+      {
+        "contextLoss": "native loss and restoration passed"
+      },
+      {
+        "fault": "no-webgl",
+        "usable": true
+      },
+      {
+        "fault": "model-failure",
+        "usable": true
+      },
+      {
+        "fault": "renderer-chunk-failure",
+        "usable": true
+      },
+      {
+        "fault": "three-chunk-failure",
+        "usable": true
+      },
+      {
+        "fault": "reduced-motion",
+        "usable": true
+      }
+    ],
+    "errors": [
+      "/127.0.0.1:5184/models/red-chinese-dragon.glb?v=face-6 due to access control checks."
+    ],
+    "networkFailures": [],
+    "toolingWarnings": [
+      "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    ],
+    "version": "27.2",
+    "passed": false
+  },
+  "note": "The first final WebKit run completed functional checks but logged a GLB access-control diagnostic while the harness abandoned an in-flight load. A focused final rerun awaited model readiness before hard navigation; all 26 cases passed without console/network errors. Original result is retained, not discarded."
+}

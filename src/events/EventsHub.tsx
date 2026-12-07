@@ -1,10 +1,11 @@
 import PageMetadata from '../site/PageMetadata';
 import PageShell from '../site/PageShell';
-import DragonTrail from '../dragon/DragonTrail';
+import DragonTrail from '../dragon/LazyDragonTrail';
 import { CentralEventsGrid } from '../site/Sections';
 import { useGo, siteHref } from '../site/nav';
 import { SCHOOLS } from '../data/festival';
 import { schoolsConfigMap } from '../data/schoolsData';
+import { DOCUMENT_EVENT_COUNT } from '../data/documentEvents';
 import './events.css';
 
 /** /events and /schools: central events, then each school on the dragon's path. */
@@ -15,7 +16,7 @@ export default function EventsHub() {
       kanji="祭"
       eyebrow="19 & 20 February 2027"
       title={<>Events <span className="gold">&amp; competitions</span></>}
-      lede="Seven central events and competitions run by each of the five schools. Check each event’s eligibility and rules before registering."
+      lede={`Explore ${DOCUMENT_EVENT_COUNT} updated competitions, grouped by school and department. Check each event’s eligibility and rules before registering.`}
     >
       <PageMetadata><title>Events & Competitions | SUPRAGNA 2K27</title></PageMetadata>
       <DragonTrail />
@@ -23,8 +24,8 @@ export default function EventsHub() {
       <section className="sp-section ev-central" aria-labelledby="ev-central-h">
         <div className="wrap">
           <div className="sec-head">
-            <span className="eyebrow">Central events</span>
-            <h2 id="ev-central-h" className="h-lg">Central <span className="gold">competitions</span></h2>
+            <span className="eyebrow">Updated event lineup</span>
+            <h2 id="ev-central-h" className="h-lg">Festival <span className="gold">competitions</span></h2>
           </div>
           <CentralEventsGrid />
         </div>

@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import { META_CSP } from './src/security/policy';
 
 const pages = process.env.GITHUB_PAGES === 'true';
-const base = pages ? '/supragna2k27-website/' : '/';
+// Repository Pages needs its prefix; a Pages custom domain needs '/'.
+const base = process.env.SITE_BASE || (pages ? '/supragna2k27-website/' : '/');
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -22,7 +23,7 @@ export default defineConfig({
       // Public asset strings in Three.js and JSX are not rewritten by Vite's HTML/CSS handling.
       return {
         code: code.replace(/(["'`])\/(images|models|fonts|sounds|videos|svgs|assets)\//g, `$1${base}$2/`)
-          .replace(/(["'`])\/(logo2?\.png)/g, `$1${base}$2`),
+          .replace(/(["'`])\/(logo2?\.png|favicon\.png)/g, `$1${base}$2`),
         map: null,
       };
     },

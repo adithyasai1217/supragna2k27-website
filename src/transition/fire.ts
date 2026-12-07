@@ -51,12 +51,16 @@ export function createFire(cv: HTMLCanvasElement): Fire | null {
   if (hit) return hit;
   const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
   if (!gl || gl.isContextLost()) return null;
-  const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const pr = gl.createProgram()!;
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));
-  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+  const sh = (type: number, src: string) => { const s = gl.createShader(type); if (!s) return null; gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; } return s; };
+  const pr = gl.createProgram();
+  const vertex = sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}');
+  const fragment = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!pr || !vertex || !fragment) { gl.deleteProgram(pr); gl.deleteShader(vertex); gl.deleteShader(fragment); return null; }
+  gl.attachShader(pr, vertex);
+  gl.attachShader(pr, fragment);
   gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.deleteShader(vertex); gl.deleteShader(fragment);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl.deleteProgram(pr); return null; }
   gl.useProgram(pr);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -68,13 +72,14 @@ export function createFire(cv: HTMLCanvasElement): Fire | null {
   const [ur, ut, uh, uw] = [u('r'), u('t'), u('h'), u('wipe')];
   const fire: Fire = {
     draw(t, h, wipe) {
+      if (gl.isContextLost()) return;
       gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform2f(ur, cv.width, cv.height);
       gl.uniform1f(ut, t); gl.uniform1f(uh, h); gl.uniform1f(uw, wipe);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     // release the GPU context only once the canvas has really left the page (StrictMode re-runs effects)
-    dispose() { setTimeout(() => { if (!cv.isConnected) { cache.delete(cv); gl.getExtension('WEBGL_lose_context')?.loseContext(); } }, 0); },
+    dispose() { setTimeout(() => { if (!cv.isConnected) { cache.delete(cv); gl.deleteBuffer(buf); gl.deleteProgram(pr); gl.getExtension('WEBGL_lose_context')?.loseContext(); } }, 0); },
   };
   cache.set(cv, fire);
   return fire;

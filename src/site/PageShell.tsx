@@ -10,7 +10,7 @@ export default function PageShell({ kanji, eyebrow, title, lede, children, class
     <>
       <div className="sp-ground" aria-hidden="true" />
       <SiteNav />
-      <main className={`sp-page ${className}`} id="main">
+      <main className={`sp-page ${className}`} id="main" tabIndex={-1}>
         <header className="page-band">
           <span className="ghost-kanji" aria-hidden="true">{kanji}</span>
           <div className="wrap" data-enter style={{ display: 'grid', gap: 20, position: 'relative' }}>

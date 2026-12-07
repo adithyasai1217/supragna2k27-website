@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 const useCanonicalUrl = (baseUrl: string) => {
   const location = useLocation();
   useEffect(() => {
-    const canonicalUrl = baseUrl + location.pathname;
+    const canonicalUrl = baseUrl + (location.pathname.replace(/\/+$/, '') || '/');
 
     let canonicalLink: HTMLLinkElement | null = document.querySelector(
       "link[rel='canonical']"

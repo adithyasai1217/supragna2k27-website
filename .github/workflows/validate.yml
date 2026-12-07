@@ -11,6 +11,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --audit-level=low
+      - run: npm run lint
+      - run: node --experimental-strip-types --test scripts/intro-projection.test.mjs scripts/production-assets.test.mjs scripts/raster-assets.test.mjs
+      - run: node --experimental-strip-types --test scripts/mobile-flight.test.mjs
+      - run: node --experimental-strip-types --test scripts/school-circle-flight.test.mjs
+      - run: node --experimental-strip-types --test scripts/registration-context.test.mjs scripts/route-shells.test.mjs scripts/fire-resources.test.mjs scripts/summary-layout.test.mjs scripts/payment-security.test.mjs scripts/static-security.test.mjs scripts/security-check.test.mjs
       - run: node --experimental-strip-types --test scripts/navigation.test.mjs
       - run: node --experimental-strip-types --test scripts/official-events.test.mjs
       - run: node --test scripts/crimson-dragon.test.mjs
@@ -18,4 +23,6 @@ jobs:
       - run: node --experimental-strip-types --test scripts/red-dragon-flight.test.mjs
       - run: node --experimental-strip-types --test scripts/crimson-flight.test.mjs
       - run: node --experimental-strip-types --test scripts/about-flight.test.mjs
+      - run: node --experimental-strip-types --test scripts/supplied-dragon.test.mjs scripts/rigged-dragon.test.mjs
+      - run: node scripts/test_dragon_lead_in.mjs && node scripts/test_school_row_path.mjs && node scripts/test_transition_flight.mjs
       - run: npm run build

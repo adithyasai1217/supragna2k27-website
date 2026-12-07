@@ -12,7 +12,6 @@ RewriteRule ^ index.html [L]
   Header set Strict-Transport-Security "max-age=31536000"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header set X-Frame-Options "DENY"
-  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
