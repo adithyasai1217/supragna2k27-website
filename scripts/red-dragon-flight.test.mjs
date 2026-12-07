@@ -22,11 +22,24 @@ const jaw = asset.scene.getObjectByName('Jaw');
 const foreleg = asset.scene.getObjectByName('ForeLowerL');
 const tail = asset.scene.getObjectByName('Tail09');
 const irises = [];
+const fangRows = [];
 asset.scene.traverse(node => {
   if (node.isSkinnedMesh && node.material.name === 'Golden Amber Iris') irises.push(node);
+  if (node.isSkinnedMesh && node.material.name === 'Warm Ivory Enamel') fangRows.push(node);
 });
 assert.equal(irises.length, 2, 'Both golden irises must be exported');
 assert(irises.every(iris => iris.geometry.hasAttribute('color')), 'Preserve the iris and pupil colors');
+assert.equal(fangRows.length, 2, 'Export modeled teeth on both jaws');
+const boundFangJoints = fangRows.map(row => {
+  const { skinIndex, skinWeight } = row.geometry.attributes;
+  const index = skinIndex.getX(0);
+  for (let i = 0; i < skinIndex.count; i++) {
+    assert.equal(skinIndex.getX(i), index);
+    assert(skinWeight.getX(i) > .999, 'Each fang must stay rigid with its jaw');
+  }
+  return row.skeleton.bones[index].name;
+});
+assert.deepEqual(boundFangJoints.sort(), ['Head', 'Jaw']);
 const paths = [
   [{ x: 0, y: 400, z: 0 }, { x: 1200, y: 400, z: 0 }],
   [{ x: 0, y: 650, z: 0 }, { x: 800, y: 650, z: 0 },
