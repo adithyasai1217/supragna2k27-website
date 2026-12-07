@@ -49,7 +49,32 @@ export class Path {
     for (let i = 0; i <= count; i++) out.push(this.at(s0 + ((s1 - s0) * i) / count));
     return out;
   }
+
+  /** Round corners in route space so the same bend travels from head to tail. */
+  glide(s0: number, s1: number, step: number, radius: number): Pt[] {
+    const count = Math.max(8, Math.ceil((s1 - s0) / step));
+    return Array.from({ length: count + 1 }, (_, i) => {
+      const distance = s0 + (s1 - s0) * i / count;
+      const near = this.at(distance - radius * 0.5);
+      const far = this.at(distance + radius * 0.5);
+      const before = this.at(distance - radius);
+      const after = this.at(distance + radius);
+      const center = this.at(distance);
+      return {
+        x: (before.x + 4 * near.x + 6 * center.x + 4 * far.x + after.x) / 16,
+        y: (before.y + 4 * near.y + 6 * center.y + 4 * far.y + after.y) / 16,
+      };
+    });
+  }
 }
 
 /** Arc length at control point i (each segment holds `perSeg` samples). */
 export const ctrlLength = (path: Path, i: number, perSeg = 24) => path.acc[Math.min(i * perSeg, path.acc.length - 1)] ?? 0;
+
+/** Preserve a little follow-through without letting the pose lag a viewport behind. */
+export function followScroll(current: number, target: number, dt: number, width: number) {
+  if (!Number.isFinite(current)) return target;
+  const limit = width * 0.45;
+  const remaining = (current - target) * Math.exp(-dt * 11);
+  return target + Math.max(-limit, Math.min(limit, remaining));
+}

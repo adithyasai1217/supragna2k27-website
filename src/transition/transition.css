@@ -3,6 +3,8 @@
 .tx.no-gl { background: radial-gradient(120% 90% at 50% 100%, #ff7a1a 0%, #b3121f 35%, #2a0506 75%); opacity: 0; transition: opacity 600ms; }
 .tx.no-gl[data-phase="waiting"], .tx.no-gl[data-phase="opening"] { opacity: 1; }
 .tx-fire, .tx-dragon { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The wipe can reveal the outgoing page while the crossing dragon is still visible. */
+body:has(.tx[data-phase="opening"]) .dragon-canvas { visibility: hidden; }
 .tx-gate { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none;
   opacity: 0; transform: scale(0.94); transition: opacity 320ms var(--ease-out), transform 520ms var(--ease-out); }
 .tx-torii { width: min(56vw, 52vh, 520px); height: auto; filter: drop-shadow(0 0 40px rgba(255, 110, 40, 0.55)) drop-shadow(0 30px 30px rgba(0, 0, 0, 0.6)); }

@@ -9,10 +9,10 @@ import type { Mouth } from './draw';
 export type P3 = RigPoint;
 const instances = new WeakMap<HTMLCanvasElement, Dragon3D>();
 let model: Promise<GLTF> | undefined;
-/** Refined crimson sculpt with Blender skinning and secondary mane animation. */
+/** Red Chinese Dragon with its Blender skin and hair animation. */
 export function loadDragon() {
   return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/crimson-flight.glb?v=crimson-14`)
+    .loadAsync(`${import.meta.env.BASE_URL}models/red-chinese-dragon.glb?v=face-6`)
     .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
     .catch(error => { model = undefined; throw error; });
 }
@@ -38,6 +38,7 @@ export class Dragon3D {
   private points: P3[] = [];
   private width = 40;
   private flight = false;
+  private profileStart?: number;
   private vw = 1;
   private vh = 1;
   private disposed = false;
@@ -99,7 +100,7 @@ export class Dragon3D {
     this.camera.near = distance * 0.05; this.camera.far = distance * 4;
     this.camera.lookAt(width / 2, -height / 2, 0); this.camera.updateProjectionMatrix();
   }
-  setSpine(points: P3[], bodyWidth?: number) {
+  setSpine(points: P3[], bodyWidth?: number, profileStart?: number) {
     if (!usableSpine(points, bodyWidth)) {
       this.visible = false;
       this.points = [];
@@ -107,6 +108,7 @@ export class Dragon3D {
     }
     this.visible = points.length > 1;
     this.points = points;
+    this.profileStart = profileStart;
     this.flight = bodyWidth === undefined;
     if (bodyWidth !== undefined) this.width = bodyWidth;
     else {
@@ -129,7 +131,7 @@ export class Dragon3D {
     const now = performance.now(), dt = Math.min(0.1, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
-    if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight);
+    if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight, this.profileStart);
     this.renderer.render(this.scene, this.camera);
   }
   release() {

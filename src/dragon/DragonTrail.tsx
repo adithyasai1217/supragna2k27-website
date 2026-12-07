@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Pt } from './draw';
 import { Dragon3D, loadDragon } from './dragon3d';
-import { Path, ctrlLength } from './path';
+import { Path, ctrlLength, followScroll } from './path';
 import { Breath } from './breath';
 import { dragonLeadIn, heroDeparture } from './leadIn';
 import { schoolRowPath } from './schoolRowPath';
-import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry, aboutCommitteeLane, aboutScrollStops } from './aboutFlight';
+import { schoolFlightLane } from './schoolFlightLane';
+import { aboutBodyWidth, aboutLeadIn, aboutSchoolEntry, aboutCommitteeLane, aboutSchoolExitLane, aboutSchoolExit, aboutScrollStops } from './aboutFlight';
 
 /**
  * The home page dragon. One fixed canvas behind the content.
@@ -26,6 +27,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     const PER = 24;
     let vw = 0, vh = 0, dpr = 1, W = 40, L = 1000;
     let path: Path | null = null;
+    let aboutProfileDistance: number | undefined;
     let isSchoolRow = false;
     let trig: number[] = [], sAt: number[] = [];
     let s = NaN, t = 0, last = performance.now(), raf = 0, disposed = false;
@@ -59,6 +61,10 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (!els.length) { path = null; return; }
       const ctrl: Pt[] = [];
       const anchorIdx: number[] = [];
+      let profileAnchor: number | undefined;
+      const aboutSchools = variant === 'about' && vw > 900 ? els.filter(el => el.closest('.sch-path')) : [];
+      const lastSchool = aboutSchools.at(-1);
+      const lastSchoolRect = lastSchool?.getBoundingClientRect();
       const clampX = (x: number) => Math.max(vw * 0.06, Math.min(vw * 0.94, x));
       isSchoolRow = vw > 760 && els.length > 1 && els.every(el => el.closest('.sch-path'));
       if (isSchoolRow) {
@@ -83,13 +89,19 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
             a.y = section.top + sy + section.height * 0.62;
           }
         }
-        // A single flowing lane on phones leaves room for the rig's head and limbs.
-        // Chasing each alternating medallion folded the larger body into itself.
-        if (vw <= 760 && el.closest('.sch-path')) a.x = vw * 0.82;
+        if (el.closest('.ev-rows') || (vw <= 760 && el.closest('.sch-path'))) {
+          a.x = schoolFlightLane(a, vw).x;
+        }
+        if (el === aboutSchools.at(-2)) a.y += W * 0.28;
+        if (el === lastSchool) {
+          a.x += W * 0.60;
+          a.y += W * 0.95;
+        }
         if (variant === 'about' && (el.hasAttribute('data-dragon-committee') || el.hasAttribute('data-dragon-footer'))) {
           const section = el.closest('section')!.getBoundingClientRect();
           const wrap = el.closest('section')!.querySelector('.wrap')!.getBoundingClientRect();
           a.x = aboutCommitteeLane(vw, W, wrap.left);
+          if (lastSchoolRect) a.x = aboutSchoolExitLane(lastSchoolRect.left + lastSchoolRect.width / 2, a.x, W);
           a.y = section.top + sy + section.height * Number(el.dataset.dragonCommittee ?? 1);
           if (el.hasAttribute('data-dragon-footer')) {
             const footer = document.querySelector('.sp-footer')!.getBoundingClientRect();
@@ -99,12 +111,17 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         if (i === 0) {
           if (variant === 'about') {
             ctrl.push(...aboutLeadIn(a, L, vh, W, el.hasAttribute('data-dragon-hero')));
+          } else if (el.classList.contains('ev-anchor')) {
+            ctrl.push({ x: a.x + W * 4, y: a.y - L }, { x: a.x + W * 2, y: a.y - L * 0.45 });
           } else ctrl.push(...dragonLeadIn(vw, vh, W, a));
         }
         if (i > 0) {
           const p = ctrl[ctrl.length - 1];
           if (variant === 'about' && (el.hasAttribute('data-dragon-committee') || el.hasAttribute('data-dragon-footer'))) {
-            ctrl.push({ x: a.x, y: (p.y + a.y) / 2 });
+            if (lastSchool && els[i - 1] === lastSchool) {
+              profileAnchor = Math.max(0, ctrl.length - 2);
+              ctrl.push(...aboutSchoolExit(p, a));
+            } else ctrl.push({ x: a.x, y: (p.y + a.y) / 2 });
           } else if (variant === 'about' && el.hasAttribute('data-dragon-gutter')) {
             ctrl.push({ x: a.x + W * 0.25, y: p.y + W * 2 }, { x: a.x + W * 0.15, y: a.y - W * 2 });
           } else if (variant === 'about' && el.closest('.sch-path') && els[i - 1].hasAttribute('data-dragon-gutter')) {
@@ -112,11 +129,6 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
             ctrl.push(...aboutSchoolEntry(p, a, title ? title.top + sy : a.y - vh * 0.4, W, vw));
           } else if (i === 1 && els[0].classList.contains('h-dragon-rest')) {
             ctrl.push(...heroDeparture(vh, W, p, a));
-          } else if (Math.abs(a.y - p.y) > 220) {
-            const swing = (i % 2 ? 1 : -1) * vw * 0.32;
-            ctrl.push({ x: clampX((p.x + a.x) / 2 + swing), y: (p.y + a.y) / 2 });
-          } else {
-            ctrl.push({ x: (p.x + a.x) / 2, y: (p.y + a.y) / 2 + (i % 2 ? -1 : 1) * Math.min(70, vh * 0.08) });
           }
         }
         anchorIdx.push(ctrl.length);
@@ -138,6 +150,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       } else ctrl.push({ x: clampX(lastA.x + vw * 0.2), y: lastA.y + vh * 0.6 }, { x: lastA.x - vw * 0.1, y: lastA.y + vh * 1.4 });
       }
       path = new Path(ctrl, PER);
+      aboutProfileDistance = profileAnchor === undefined ? undefined : ctrlLength(path, profileAnchor, PER);
       sAt = anchorIdx.map(i => ctrlLength(path!, i, PER));
       trig = [];
       anchorIdx.forEach((ai, i) => {
@@ -167,30 +180,25 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (disposed || document.hidden) return;
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
+      if (document.querySelector('.tx[data-phase="opening"]')) {
+        // The transition owns the screen. Avoid skinning two dragons at once.
+        if (!reduce) raf = requestAnimationFrame(frame);
+        return;
+      }
       if (!reduce) t += dt;
-      const tg = target() + (reduce ? 0 : Math.sin(t * 0.9) * 12);
-      s = reduce || !Number.isFinite(s) ? tg : s + (tg - s) * (1 - Math.exp(-dt * 5));
+      const tg = target();
+      s = reduce ? tg : followScroll(s, tg, dt, W);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
       if (path) {
         const sy = window.scrollY;
-        const step = W * 0.2;
-        const spine = path.spine(s - L, s, step).map(p => ({ x: p.x, y: p.y - sy }));
-        const n = spine.length;
-        // smooth out kinks from the path's control points so the long 3D body reads as one fluid curve
-        for (let pass = 0; pass < 5; pass++) {
-          const r = Math.max(2, Math.round(n / 16));
-          const src = spine.map(p => ({ ...p }));
-          for (let i = 1; i < n - 1; i++) {
-            let x = 0, y = 0, c = 0;
-            for (let k = -r; k <= r; k++) { const j = Math.min(n - 1, Math.max(0, i + k)); x += src[j].x; y += src[j].y; c++; }
-            spine[i] = { x: x / c, y: y / c };
-          }
-        }
+        const spine = path.glide(s - L, s, W * 0.24, W * 2.5)
+          .map(p => ({ x: p.x, y: p.y - sy, z: 0 }));
         const minY = Math.min(...spine.map(p => p.y)), maxY = Math.max(...spine.map(p => p.y));
         const onStage = maxY > -W * 4 && minY < vh + W * 4;
         L = d3.lengthFor(W);
-        if (onStage && d3.ready) d3.setSpine(spine.map(p => ({ ...p, z: 0 })), W);
+        const profileStart = aboutProfileDistance === undefined ? undefined : (aboutProfileDistance - (s - L)) / L;
+        if (onStage && d3.ready) d3.setSpine(spine, W, profileStart);
         else d3.visible = false;
         d3.render();
         const mouth = d3.mouth(W);

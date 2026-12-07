@@ -4,6 +4,19 @@ export const aboutBodyWidth = (viewport: number) => Math.max(66, Math.min(144, v
 
 export const aboutCommitteeLane = (viewport: number, width: number, contentLeft: number) => viewport > 900 ? contentLeft + width : width * 0.55;
 
+/** Leave room for the head on the inside of the turn and the mane outside it. */
+export function aboutSchoolExitLane(schoolX: number, lane: number, width: number) {
+  return Math.min(lane, width * 2.05, schoolX + width * 0.18);
+}
+
+export function aboutSchoolExit(school: Pt, committee: Pt): Pt[] {
+  const gap = Math.max(0, committee.y - school.y);
+  return [
+    { x: school.x * 0.43 + committee.x * 0.57, y: school.y + gap * 0.26 },
+    { x: committee.x, y: school.y + gap * 0.67 },
+  ];
+}
+
 /** Keep the last waypoint reachable at the real scroll limit, even with a short footer. */
 export function aboutScrollStops(stops: number[], maxScroll: number): number[] {
   const last = stops.length - 1;
