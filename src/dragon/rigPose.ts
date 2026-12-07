@@ -25,6 +25,7 @@ export class RyuPose {
   private mixer: THREE.AnimationMixer;
   private spine: { bone: THREE.Bone; rest: THREE.Matrix4; z: number; sourceInverse?: THREE.Matrix4 }[] = [];
   private native = false;
+  private redDragon = false;
   private jaw?: THREE.Bone;
   private head?: THREE.Bone;
   private jawRotation = new THREE.Quaternion();
@@ -51,9 +52,20 @@ export class RyuPose {
   constructor(actor: THREE.Object3D, clips: THREE.AnimationClip[]) {
     this.actor = actor;
     actor.updateMatrixWorld(true);
+    this.redDragon = Boolean(actor.getObjectByName('Pelvis'));
     actor.traverse(node => {
       if (!(node instanceof THREE.Bone)) return;
-      if (/^(?:Native)?Spine_\d+$/.test(node.name)) {
+      if (this.redDragon && /^(?:Pelvis|Chest|(?:Spine|Neck|Tail)[._]?\d{2})$/.test(node.name)) {
+        const rest = node.matrixWorld.clone();
+        const sourceZ = new THREE.Vector3().setFromMatrixPosition(rest).z;
+        // The Blender rig faces +Z after glTF export. Keep its neck height and
+        // attach the route endpoints at the first tuft joint and upper neck.
+        const u = THREE.MathUtils.inverseLerp(-0.79, 0.685, sourceZ);
+        const z = THREE.MathUtils.lerp(RYU.tail, RYU.neck, u);
+        const sourceInverse = new THREE.Matrix4().makeTranslation(0, 0, -sourceZ);
+        this.spine.push({ bone: node, rest, z, sourceInverse });
+        node.matrixAutoUpdate = false;
+      } else if (/^(?:Native)?Spine_\d+$/.test(node.name)) {
         const rest = node.matrixWorld.clone();
         const native = node.name.startsWith('NativeSpine_');
         this.native ||= native;
@@ -63,13 +75,16 @@ export class RyuPose {
       } else if (node.name === 'Jaw') this.jaw = node;
       else if (node.name === 'Head') this.head = node;
     });
-    this.spine.sort((a, b) => a.z - b.z);
+    // The new rig branches at the pelvis. Process parents before children.
+    if (!this.redDragon) this.spine.sort((a, b) => a.z - b.z);
     actor.traverse(node => {
       if (node instanceof THREE.Bone && /^Tail_Plume_[01]$/.test(node.name)) {
         this.tailPlumes.push({ bone: node, axis: new THREE.Vector3(0, 0, -1).transformDirection(node.matrixWorld.clone().invert()) });
       }
     });
-    if (this.spine.length !== 33 || !this.head || !this.jaw) throw new Error('Ryu armature is incomplete');
+    if (!this.head || (this.redDragon ? this.spine.length !== 15 : this.spine.length !== 33 || !this.jaw)) {
+      throw new Error('Dragon armature is incomplete');
+    }
     if (this.native) {
       const positions = this.spine.map(item => new THREE.Vector3().setFromMatrixPosition(item.rest));
       for (let i = 0; i < this.spine.length; i++) {
@@ -95,8 +110,8 @@ export class RyuPose {
 
   update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false) {
     if (!usableSpine(points, width)) return;
-    const displaySize = this.native ? RYU.crimsonSize : 1;
-    this.scale = width * displaySize / (this.native ? 0.14 : RYU.width);
+    const displaySize = this.native || this.redDragon ? RYU.crimsonSize : 1;
+    this.scale = width * displaySize / (this.native || this.redDragon ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
     this.mixer.setTime(this.time);
     if (this.native && flight && !reduced) {
@@ -171,7 +186,7 @@ export class RyuPose {
   private basis(u: number) {
     this.curve.getPointAt(u, this.position);
     this.curve.getTangentAt(u, this.tangent).normalize();
-    if (!this.native) {
+    if (!this.native && !this.redDragon) {
       // The archived straight rig uses its original upright bind convention.
       this.normal.set(0, 1, 0.22).addScaledVector(this.tangent, -(this.tangent.y + this.tangent.z * 0.22)).normalize();
       if (this.normal.lengthSq() < 0.000001) this.normal.set(0, 0, 1).addScaledVector(this.tangent, -this.tangent.z).normalize();
