@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
 export type RigPoint = { x: number; y: number; z: number };
-type DetailJoint = { bone: THREE.Bone; rest: THREE.Quaternion; axis: THREE.Vector3; station: number; delay: number; strength: number };
+type DetailJoint = { bone: THREE.Bone; rest: THREE.Quaternion; axis: THREE.Vector3; station: number; delay: number; strength: number; toe: boolean };
 
 // The neck initiates each stroke. Each point behind it reaches the same
 // part of the stroke a little later.
@@ -91,14 +91,20 @@ export class RyuPose {
       else if (node.name === 'Head') this.head = node;
 
       if (this.redDragon) {
-        const leg = /^(Fore|Hind)(Upper|Lower|Paw)([LR])$/.exec(node.name);
+        const leg = /^(Fore|Hind)(Upper|Lower|Paw|Toe0[1-4])([LR])$/.exec(node.name);
         if (leg || node.name === 'Head') {
           const station = leg ? (leg[1] === 'Hind' ? 0.68 : 0.91) : 1;
+          const toe = leg?.[2].startsWith('Toe') ?? false;
           const delay = leg ? (leg[3] === 'R' ? 0.82 : 0.20)
-            + (leg[2] === 'Upper' ? 0 : leg[2] === 'Lower' ? 0.45 : 0.85) : 0.24;
-          const strength = leg ? (leg[2] === 'Paw' ? 0.026 : 0.10) : -0.029;
-          const axis = new THREE.Vector3(1, 0, 0).transformDirection(node.matrixWorld.clone().invert());
-          this.detailJoints.push({ bone: node, rest: node.quaternion.clone(), axis, station, delay, strength });
+            + (toe ? 0.72 + Number(leg[2].at(-1)) * 0.13 : leg[2] === 'Upper' ? 0 : leg[2] === 'Lower' ? 0.42 : 0.65) : 0.24;
+          const strength = leg ? (toe ? 0.32 : leg[2] === 'Paw' ? 0.105 : 0.13) : -0.029;
+          const axis = new THREE.Vector3(1, 0, 0);
+          if (toe) {
+            const forward = new THREE.Vector3(0, 1, 0).transformDirection(node.matrixWorld);
+            axis.set(0, 1, 0).cross(forward).normalize();
+          }
+          axis.transformDirection(node.matrixWorld.clone().invert());
+          this.detailJoints.push({ bone: node, rest: node.quaternion.clone(), axis, station, delay, strength, toe });
         }
       }
     });
@@ -163,7 +169,8 @@ export class RyuPose {
       for (const joint of this.detailJoints) {
         const amplitude = reduced ? 0 : joint.strength * (flight ? 1.25 : 0.85);
         const phase = swimPhase(swimClock, joint.station) - joint.delay;
-        const stroke = Math.sin(phase) + 0.16 * Math.sin(phase * 2 - 0.65);
+        const stroke = joint.toe ? (0.5 - 0.5 * Math.cos(phase)) ** 1.45
+          : Math.sin(phase) + 0.16 * Math.sin(phase * 2 - 0.65);
         this.detailRotation.setFromAxisAngle(joint.axis, amplitude * stroke);
         joint.bone.quaternion.copy(joint.rest).multiply(this.detailRotation);
       }

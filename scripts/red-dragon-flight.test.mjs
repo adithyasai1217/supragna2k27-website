@@ -9,8 +9,8 @@ globalThis.self = globalThis;
 globalThis.createImageBitmap = async () => ({ width: 1, height: 1 });
 const asset = await loadGeometry(await readFile('public/models/red-chinese-dragon.glb'));
 assert.equal(asset.animations.length, 1);
-assert.equal(asset.animations[0].name, 'Hair Wave Loop');
-assert.equal(asset.animations[0].tracks.length, 22);
+assert.equal(asset.animations[0].name, 'Hair and Paw Motion');
+assert.equal(asset.animations[0].tracks.length, 38);
 
 const rig = new RyuPose(asset.scene, asset.animations);
 const mane = asset.scene.getObjectByName('ManeCrown03');
@@ -112,8 +112,11 @@ assert(sampleJaw().some((point, i) => point.distanceTo(closedPoints[i]) > 5), 'T
 breath.update(paths[0], 90, 2.1, false);
 assert(breathJaw.quaternion.angleTo(closed) < .001, 'The jaw must settle after the breath');
 
-for (const name of ['ForePawL', 'ForePawR', 'HindPawL', 'HindPawR']) {
+const pawNames = ['ForePawL', 'ForePawR', 'HindPawL', 'HindPawR'];
+const toeNames = pawNames.flatMap(name => Array.from({ length: 4 }, (_, i) => name.replace('Paw', `Toe0${i + 1}`)));
+for (const name of [...pawNames, ...toeNames]) {
   const paw = preview.scene.getObjectByName(name);
+  assert(paw?.isBone, `Missing articulated joint ${name}`);
   const pawIndex = skin.skeleton.bones.indexOf(paw);
   const tips = [];
   for (let i = 0; i < skinIndex.count && tips.length < 24; i++) {
@@ -129,5 +132,16 @@ for (const name of ['ForePawL', 'ForePawR', 'HindPawL', 'HindPawR']) {
   const resting = sampleTips();
   breath.update(paths[1], 90, .25, false, true);
   assert(sampleTips().every((tip, i) => tip.distanceTo(resting[i]) < .004), `Claws stretch during flight on ${name}`);
+}
+for (const name of ['ForeToe02L', 'HindToe03R', 'ForePawL', 'HindPawR']) {
+  const bone = preview.scene.getObjectByName(name);
+  const start = bone.quaternion.clone();
+  const motion = [];
+  for (let i = 0; i < 28; i++) {
+    breath.update(paths[0], 90, 1.4 / 28, false, true);
+    motion.push(bone.quaternion.angleTo(start));
+  }
+  assert(Math.max(...motion) > .12, `${name} must flex visibly`);
+  assert(motion.at(-1) < .001, `${name} must release at the end of its stroke`);
 }
 breath.dispose();
