@@ -54,6 +54,34 @@ for (const path of paths) {
   assert(mane.quaternion.angleTo(paused) < .0001);
 }
 
+// A fixed route exposes motion inside the body independently of scrolling.
+const samples = ['Neck02', 'Chest', 'Pelvis', 'Tail05', 'Tail09'].map(name => ({
+  bone: asset.scene.getObjectByName(name),
+  positions: [],
+}));
+const frameCount = 120;
+for (let frame = 0; frame < frameCount; frame++) {
+  rig.update(paths[0], 90, 2.85 / frameCount, false);
+  for (const sample of samples) sample.positions.push(sample.bone.getWorldPosition(new Vector3()));
+}
+const [neckWave, chestWave, hipWave, midTailWave, tailWave] = samples.map(({ positions }) => {
+  const height = positions.map(point => point.y);
+  const depth = positions.map(point => point.z);
+  return {
+    amount: Math.max(...height) - Math.min(...height),
+    depth: Math.max(...depth) - Math.min(...depth),
+    peak: height.indexOf(Math.max(...height)),
+  };
+});
+assert(neckWave.amount < 5, 'The head anchor should stay steady');
+assert(chestWave.amount > 18, 'The chest should visibly flex even on a fixed route');
+assert(hipWave.amount > chestWave.amount * 1.6, 'The wave should grow through the hips');
+assert(tailWave.amount > hipWave.amount * 1.15 && tailWave.depth > 20, 'The tail should follow through in three dimensions');
+for (const [first, next] of [[chestWave, hipWave], [hipWave, midTailWave], [midTailWave, tailWave]]) {
+  const delay = (next.peak - first.peak + frameCount) % frameCount;
+  assert(delay > 8 && delay < 60, 'The bend should travel from chest toward tail');
+}
+
 rig.dispose();
 
 const preview = await loadGeometry(await readFile('public/models/red-chinese-dragon.glb'));

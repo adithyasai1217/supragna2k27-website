@@ -2,7 +2,16 @@ import * as THREE from 'three';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
 export type RigPoint = { x: number; y: number; z: number };
-type DetailJoint = { bone: THREE.Bone; rest: THREE.Quaternion; axis: THREE.Vector3; phase: number; strength: number };
+type DetailJoint = { bone: THREE.Bone; rest: THREE.Quaternion; axis: THREE.Vector3; station: number; delay: number; strength: number };
+
+// The neck initiates each stroke. Each point behind it reaches the same
+// part of the stroke a little later.
+const swimPhase = (clock: number, u: number) => clock - (1 - u) * Math.PI * 2.35;
+
+function swimAmplitude(u: number) {
+  const trail = 1 - u;
+  return 0.58 * Math.sin(Math.PI * trail) + 0.86 * trail ** 1.65;
+}
 
 /** Layout and route updates can briefly supply an empty or collapsed spine. */
 export function usableSpine(points: readonly RigPoint[], width?: number) {
@@ -84,11 +93,12 @@ export class RyuPose {
       if (this.redDragon) {
         const leg = /^(Fore|Hind)(Upper|Lower|Paw)([LR])$/.exec(node.name);
         if (leg || node.name === 'Head') {
-          const phase = leg ? (leg[1] === 'Hind' ? 1.05 : 0) + (leg[3] === 'R' ? Math.PI : 0)
-            - (leg[2] === 'Upper' ? 0 : leg[2] === 'Lower' ? 0.55 : 1.05) : 0.7;
-          const strength = leg ? (leg[2] === 'Paw' ? 0.024 : 0.065) : 0.023;
+          const station = leg ? (leg[1] === 'Hind' ? 0.68 : 0.91) : 1;
+          const delay = leg ? (leg[3] === 'R' ? 0.82 : 0.20)
+            + (leg[2] === 'Upper' ? 0 : leg[2] === 'Lower' ? 0.45 : 0.85) : 0.24;
+          const strength = leg ? (leg[2] === 'Paw' ? 0.026 : 0.10) : -0.029;
           const axis = new THREE.Vector3(1, 0, 0).transformDirection(node.matrixWorld.clone().invert());
-          this.detailJoints.push({ bone: node, rest: node.quaternion.clone(), axis, phase, strength });
+          this.detailJoints.push({ bone: node, rest: node.quaternion.clone(), axis, station, delay, strength });
         }
       }
     });
@@ -136,6 +146,7 @@ export class RyuPose {
     const displaySize = this.native || this.redDragon ? RYU.crimsonSize : 1;
     this.scale = width * displaySize / (this.native || this.redDragon ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
+    const swimClock = this.time * Math.PI * 2 / (flight ? 1.4 : 2.85);
     this.mixer.setTime(this.time);
     if (this.native && flight && !reduced) {
       for (let i = 0; i < this.tailPlumes.length; i++) {
@@ -149,11 +160,10 @@ export class RyuPose {
       const opening = reduced ? -0.20 : flight ? 0.24 : -0.26 + this.jawOpen(false) * 0.73;
       this.jawRotation.setFromAxisAngle(this.jawAxis, opening);
       this.jaw.quaternion.copy(this.jawRest).multiply(this.jawRotation);
-      const cadence = this.time * Math.PI * 2 / (flight ? 1.25 : 3.75);
       for (const joint of this.detailJoints) {
-        const amplitude = reduced ? 0 : joint.strength * (flight ? 1.4 : 0.7);
-        const phase = cadence + joint.phase;
-        const stroke = Math.sin(phase);
+        const amplitude = reduced ? 0 : joint.strength * (flight ? 1.25 : 0.85);
+        const phase = swimPhase(swimClock, joint.station) - joint.delay;
+        const stroke = Math.sin(phase) + 0.16 * Math.sin(phase * 2 - 0.65);
         this.detailRotation.setFromAxisAngle(joint.axis, amplitude * stroke);
         joint.bone.quaternion.copy(joint.rest).multiply(this.detailRotation);
       }
@@ -174,12 +184,11 @@ export class RyuPose {
         const tangent = this.curve.getTangentAt(u).normalize();
         const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
         if (this.redDragon) {
-          // A single traveling bend keeps the head steady and lets the tail follow.
-          const trail = 1 - u;
-          const phase = this.time * Math.PI * 2 / (flight ? 1.25 : 3.4) - trail * Math.PI * 2.15;
-          const envelope = trail ** 1.3 * (flight ? 0.80 : 0.36) + Math.sin(Math.PI * u) * 0.08;
-          point.z += Math.cos(phase) * width * envelope * 0.07;
-          return point.addScaledVector(lateral, Math.sin(phase) * width * envelope);
+          const phase = swimPhase(swimClock, u);
+          const amplitude = width * swimAmplitude(u) * (flight ? 1.04 : 0.79);
+          // Put the depth stroke a quarter cycle behind the lateral stroke.
+          point.z += Math.cos(phase) * amplitude * 0.30;
+          return point.addScaledVector(lateral, Math.sin(phase) * amplitude);
         }
         const envelope = flight ? Math.sin(Math.PI * u) ** 1.4 * 0.36 + (1 - u) ** 3 * 1.25 : Math.sin(Math.PI * u) ** 1.4 * 0.42;
         // During the short crossing, propagate motion from neck to tail and
@@ -199,9 +208,15 @@ export class RyuPose {
       // Contract the complete silhouette, rather than trimming a curved route
       // and pulling the curled plume towards the face. Keep the head anchored.
       this.basis(u, evenlySampled);
+      if (evenlySampled) {
+        const phase = swimPhase(swimClock, u);
+        this.normal.applyAxisAngle(this.tangent, -Math.cos(phase) * swimAmplitude(u) * 0.18);
+        this.side.crossVectors(this.normal, this.tangent).normalize();
+      }
       this.position.lerp(this.routeHead, 1 - displaySize);
       // Small radial expansion produces breathing without changing spine length.
-      const breath = reduced ? 1 : 1 + 0.012 * Math.sin(this.time * Math.PI * 2 / 3.75 + u * 0.7);
+      const breathStrength = this.redDragon ? 0.026 * Math.exp(-((u - 0.86) ** 2) / 0.035) : 0.012;
+      const breath = reduced ? 1 : 1 + breathStrength * Math.sin(this.time * Math.PI * 2 / 3.75 + u * 0.7);
       this.side.multiplyScalar(this.scale * breath);
       this.normal.multiplyScalar(this.scale * breath);
       this.tangent.multiplyScalar(this.scale);
