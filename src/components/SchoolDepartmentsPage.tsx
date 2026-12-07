@@ -50,7 +50,6 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
               <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={config.searchPlaceholder} />
             </label>
             <nav className="sc-switch sc-switch-top" aria-label="Other schools">
-              <span className="eyebrow">Other schools</span>
               <div>
                 {SCHOOLS.map(s => (
                   <a key={s.id} href={siteHref(s.route)} onClick={go(s.route)} aria-current={s.id === config.id ? 'page' : undefined}>
@@ -58,6 +57,7 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
                   </a>
                 ))}
               </div>
+              <a className="btn sc-register" href={siteHref(`/register?school=${config.id}`)} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; if (onOpenRegister) { e.preventDefault(); onOpenRegister(); } }}>Register for {config.shortName}</a>
             </nav>
           </div>
 
@@ -85,9 +85,6 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
             </div>
           )}
 
-          <div className="sc-switch">
-            <a className="btn" href={siteHref(`/register?school=${config.id}`)} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; if (onOpenRegister) { e.preventDefault(); onOpenRegister(); } }}>Register for {config.shortName}</a>
-          </div>
         </div>
       </section>
 
