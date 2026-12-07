@@ -82,7 +82,7 @@ export default function Home() {
             <div>
               <p className="lede">
                 SUPRAGNA 2K27 is the central-level festival of {FEST.institution} ({FEST.institutionNote}).
-                For two days the whole campus competes: seven central events open to everyone, and a full slate of
+                For two days the whole campus competes: seven central events with event-specific eligibility, and a full slate of
                 competitions run by each of the five schools.
               </p>
               <dl className="h-stats">
@@ -98,7 +98,7 @@ export default function Home() {
         <section className="sp-section h-central" aria-labelledby="central-h">
           <div className="wrap">
             <div className="sec-head">
-              <span className="eyebrow">祭 · Open to every school</span>
+              <span className="eyebrow">祭 · Central competitions</span>
               <h2 id="central-h" className="h-lg">Central <span className="gold">events</span></h2>
             </div>
             <CentralEventsGrid />

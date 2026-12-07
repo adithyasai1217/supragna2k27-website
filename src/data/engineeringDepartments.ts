@@ -1,3 +1,4 @@
+import { applyOfficialDepartment } from './officialEvents.ts';
 export interface CompetitionEvent {
   id: string;
   name: string;
@@ -17,7 +18,11 @@ export interface CompetitionEvent {
   teamSize: string;
   about: string;
   rules: string[];
-  coordinators: { name: string; contact: string }[];
+  coordinators: { name: string; contact: string; role?: string }[];
+  eligibility?: string;
+  format?: string;
+  awards?: string;
+  sourceDocument?: string;
   highlightBadge?: string;
 }
 
@@ -37,11 +42,12 @@ export interface EngineeringDepartment {
   facultyMentor: string;
   studentLead: { name: string; phone: string; email: string };
   events: CompetitionEvent[];
+  publishedContacts?: CompetitionEvent['coordinators'];
 }
 
 export type DepartmentItem = EngineeringDepartment;
 
-export const engineeringDepartmentsData: EngineeringDepartment[] = [
+export const engineeringDepartmentsData: EngineeringDepartment[] = ([
   {
     id: "ai",
     name: "Artificial Intelligence",
@@ -593,4 +599,4 @@ export const engineeringDepartmentsData: EngineeringDepartment[] = [
       }
     ]
   }
-];
+] satisfies EngineeringDepartment[]).map(applyOfficialDepartment);

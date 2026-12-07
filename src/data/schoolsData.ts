@@ -1,4 +1,5 @@
-import { engineeringDepartmentsData, type DepartmentItem } from './engineeringDepartments';
+import { applyOfficialDepartment } from './officialEvents.ts';
+import { engineeringDepartmentsData, type DepartmentItem } from './engineeringDepartments.ts';
 
 export type SchoolId = 'engineering' | 'science' | 'management' | 'arts-commerce' | 'law';
 
@@ -18,7 +19,7 @@ export interface SchoolPageConfig {
   departments: DepartmentItem[];
 }
 
-export const scienceDepartmentsData: DepartmentItem[] = [
+export const scienceDepartmentsData: DepartmentItem[] = ([
   {
     id: 'mca',
     name: 'Master of Computer Applications',
@@ -176,9 +177,9 @@ export const scienceDepartmentsData: DepartmentItem[] = [
       },
     ],
   },
-];
+] satisfies DepartmentItem[]).map(applyOfficialDepartment);
 
-export const managementDepartmentsData: DepartmentItem[] = [
+export const managementDepartmentsData: DepartmentItem[] = ([
   {
     id: 'mba',
     name: 'Business Administration',
@@ -275,7 +276,7 @@ export const managementDepartmentsData: DepartmentItem[] = [
       },
     ],
   },
-];
+] satisfies DepartmentItem[]).map(applyOfficialDepartment);
 
 export const artsCommerceDepartmentsData: DepartmentItem[] = [
   {

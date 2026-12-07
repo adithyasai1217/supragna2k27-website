@@ -5,6 +5,7 @@ import type { SchoolId, SchoolPageConfig } from '../data/schoolsData';
 import { SCHOOLS } from '../data/festival';
 import PageShell from '../site/PageShell';
 import { useGo, siteHref } from '../site/nav';
+import EventDetails, { CoordinatorContacts } from './EventDetails';
 import './school.css';
 
 export interface SchoolPageProps {
@@ -71,7 +72,7 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
                     <span className="h-md sc-name">{d.name}</span>
                     <span className="sc-domain">{d.domain}</span>
                     <span className="sc-events">
-                      {d.events.slice(0, 4).map(e => <span key={e.id}>{e.name}</span>)}
+                      {d.events.map(e => <span key={e.id}>{e.name}</span>)}
                     </span>
                     <span className="ce-go">{d.events.length} competitions <span aria-hidden="true">→</span></span>
                   </button>
@@ -95,26 +96,21 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
               <div>
                 <span className="eyebrow">{dept.code} · {config.name}</span>
                 <h2 className="h-lg">{dept.name}</h2>
-                <p className="lede">{dept.description}</p>
               </div>
               <button className="sc-close" onClick={() => dlg.current?.close()} aria-label="Close">×</button>
             </header>
+            <div className="sc-department-summary">
+              <p className="lede">{dept.description}</p>
+              {dept.publishedContacts && <CoordinatorContacts contacts={dept.publishedContacts} />}
+            </div>
             <ol className="sc-ev">
               {dept.events.map((e, i) => (
                 <li key={e.id} className="frame">
                   <div className="sc-ev-top">
                     <span className="ce-num">{String(i + 1).padStart(2, '0')} · {e.category}</span>
                     <h3 className="h-md">{e.name}</h3>
-                    <p className="sc-tag">{e.tagline}</p>
                   </div>
-                  <p>{e.about}</p>
-                  <dl className="sc-facts">
-                    <div><dt>When</dt><dd>{e.schedule}</dd></div>
-                    <div><dt>Where</dt><dd>{e.venue}</dd></div>
-                    <div><dt>Team</dt><dd>{e.teamSize}</dd></div>
-                  </dl>
-                  {e.rules.length > 0 && <ul className="sc-rules">{e.rules.map(r => <li key={r}>{r}</li>)}</ul>}
-                  <button className="btn" onClick={() => { dlg.current?.close(); onSelectEvent?.(e, dept); }}>Register for {e.name}</button>
+                  <EventDetails event={e} onRegister={() => { dlg.current?.close(); onSelectEvent?.(e, dept); }} />
                 </li>
               ))}
             </ol>

@@ -1,27 +1,44 @@
-import type { CSSProperties } from 'react';
+import { useContext, useRef, useState, type CSSProperties } from 'react';
 import { CENTRAL_EVENTS, COMMITTEE, SCHOOLS } from '../data/festival';
 import { useGo, siteHref } from './nav';
 import '../home/home.css';
+import EventDetails from '../components/EventDetails';
+import { navContext } from '../navigationContext';
 
 export function CentralEventsGrid() {
   const go = useGo();
+  const { goToPage } = useContext(navContext);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState<(typeof CENTRAL_EVENTS)[number] | null>(null);
+  const openEvent = (event: (typeof CENTRAL_EVENTS)[number]) => { setSelected(event); dialog.current?.showModal(); };
   return (
+    <>
     <ul className="ce-grid">
       {CENTRAL_EVENTS.map((e, i) => {
         const href = `/register?school=central&event=${e.id}`;
         return (
           <li key={e.id} className={i === 4 ? 'ce-wide' : undefined}>
-            <a className="frame ce-card" href={siteHref(href)} onClick={go(href)}>
+            <a className="frame ce-card" href={siteHref(href)} aria-haspopup={e.sourceDocument ? 'dialog' : undefined} onClick={event => {
+              if (e.sourceDocument && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); openEvent(e); }
+              else go(href)(event);
+            }}>
               <span className="kanji ce-kanji" aria-hidden="true">{e.kanji}</span>
               <span className="ce-num">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="h-md">{e.name}</h3>
               <p>{e.about}</p>
-              <span className="ce-go">Register <span aria-hidden="true">→</span></span>
+              <span className="ce-go">{e.sourceDocument ? 'Rules & details' : 'Register'} <span aria-hidden="true">→</span></span>
             </a>
           </li>
         );
       })}
     </ul>
+    <dialog ref={dialog} className="sc-dialog" onClose={() => setSelected(null)} onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+      {selected && <div className="sc-dialog-in sc-central-details">
+        <header className="sc-dialog-head"><div><span className="eyebrow">Central event</span><h2 className="h-lg">{selected.name}</h2></div><button className="sc-close" onClick={() => dialog.current?.close()} aria-label="Close">×</button></header>
+        <EventDetails event={selected} onRegister={() => { dialog.current?.close(); goToPage?.(`/register?school=central&event=${selected.id}`); }} />
+      </div>}
+    </dialog>
+    </>
   );
 }
 

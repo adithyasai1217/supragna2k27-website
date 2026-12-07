@@ -1,6 +1,7 @@
 // Single source for the official poster facts (WhatsApp poster, 2026-11-27).
 import type { CompetitionEvent } from './engineeringDepartments';
 import type { SchoolId } from './schoolsData';
+import { OFFICIAL_CENTRAL_EVENTS } from './officialEvents.ts';
 
 export const FEST = {
   name: 'SUPRAGNA 2K27',
@@ -49,7 +50,7 @@ export const COMMITTEE = {
   ],
 };
 
-// Central events from the poster. Schedule, venue, team size and rules are not on the poster yet.
+// Poster event list, enriched below with the supplied organiser rules where available.
 const TBA = 'To be announced';
 const central = (
   id: string,
@@ -68,9 +69,9 @@ const central = (
 export const CENTRAL_EVENTS = [
   central('robo-war', 'Robo War', '戦', 'Robotics / Combat', 'Build it, then break it', 'Combat robots fight inside the arena until one is left moving.'),
   central('e-revive', 'E-Revive', '再', 'Design & Build', 'Old electronics, new life', 'Teams turn e-waste into working, useful devices.'),
-  central('gatequest', 'GateQuest', '門', 'Technical', 'The GATE-style gauntlet', 'Timed aptitude and core-subject rounds in the style of GATE.'),
+  central('gatequest', 'GateQuest', '門', 'Technical', 'Think Fast - Solve Smart - Unlock the Future', 'Solve logic and circuit puzzles as a team to unlock an escape room.'),
   central('pitchcraft', 'PitchCraft', '商', 'Management', 'Pitch the panel', 'Founders pitch a startup idea to a panel and defend the numbers.'),
   central('ai-video-innovation', 'AI Video Innovation', '映', 'Technical', 'Film made with AI', 'Short films and explainers made with generative video tools.'),
   central('e-poster', 'E-Poster', '絵', 'Technical', 'Research on one screen', 'Present a project or paper as a digital poster to judges.'),
   central('ai-odyssey', 'AI Odyssey', '智', 'Hackathon', 'The AI build sprint', 'Build and demo a working AI application against the clock.'),
-];
+].map(event => ({ ...event, ...OFFICIAL_CENTRAL_EVENTS[event.id] }));
