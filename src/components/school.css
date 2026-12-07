@@ -53,3 +53,5 @@
 .sc-facts dd { font-size: 16px; }
 .sc-rules { padding-left: 20px; color: var(--muted); font-size: 16px; display: grid; gap: 4px; }
 .sc-rules li::marker { color: var(--vermilion); }
+
+.sc-tools .sc-switch-top { flex-basis: 100%; margin-top: 0; padding-top: 0; border-top: 0; }

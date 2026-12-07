@@ -20,20 +20,17 @@ export interface SchoolPageProps {
 export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }: SchoolPageProps & { config: SchoolPageConfig }) {
   const go = useGo();
   const [q, setQ] = useState('');
-  const [tab, setTab] = useState('all');
   const [dept, setDept] = useState<DepartmentItem | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
   const school = SCHOOLS.find(s => s.id === config.id)!;
   const total = config.departments.reduce((n, d) => n + d.events.length, 0);
 
   const list = useMemo(() => {
-    const match = config.filterTabs.find(t => t.id === tab)?.matchIds;
     const needle = q.trim().toLowerCase();
     return config.departments
-      .filter(d => !match || match.includes(d.id))
       .filter(d => !needle || [d.name, d.code, d.domain, ...d.events.map(e => e.name)].some(x => x.toLowerCase().includes(needle)))
       .sort((a, b) => a.alphabeticalOrder - b.alphabeticalOrder);
-  }, [config, q, tab]);
+  }, [config, q]);
 
   const open = (d: DepartmentItem) => { setDept(d); dlg.current?.showModal(); };
 
@@ -52,13 +49,16 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
               <span className="fineprint">Search</span>
               <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={config.searchPlaceholder} />
             </label>
-            {config.filterTabs.length > 1 && (
-              <div className="sc-tabs" role="group" aria-label="Filter departments">
-                {config.filterTabs.map(t => (
-                  <button key={t.id} className="chip" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
+            <nav className="sc-switch sc-switch-top" aria-label="Other schools">
+              <span className="eyebrow">Other schools</span>
+              <div>
+                {SCHOOLS.map(s => (
+                  <a key={s.id} href={siteHref(s.route)} onClick={go(s.route)} aria-current={s.id === config.id ? 'page' : undefined}>
+                    <span className="kanji" aria-hidden="true">{s.kanji}</span>{s.name}
+                  </a>
                 ))}
               </div>
-            )}
+            </nav>
           </div>
 
           {list.length ? (
@@ -81,21 +81,13 @@ export function SchoolDepartmentsPage({ config, onSelectEvent, onOpenRegister }:
           ) : (
             <div className="frame sc-empty">
               <p className="h-md">Nothing matches “{q}”</p>
-              <button className="btn ghost" onClick={() => { setQ(''); setTab('all'); }}>Clear the search</button>
+              <button className="btn ghost" onClick={() => setQ('')}>Clear the search</button>
             </div>
           )}
 
-          <nav className="sc-switch" aria-label="Other schools">
-            <span className="eyebrow">Other schools</span>
-            <div>
-              {SCHOOLS.map(s => (
-                <a key={s.id} href={siteHref(s.route)} onClick={go(s.route)} aria-current={s.id === config.id ? 'page' : undefined}>
-                  <span className="kanji" aria-hidden="true">{s.kanji}</span>{s.name}
-                </a>
-              ))}
-            </div>
+          <div className="sc-switch">
             <a className="btn" href={siteHref(`/register?school=${config.id}`)} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; if (onOpenRegister) { e.preventDefault(); onOpenRegister(); } }}>Register for {config.shortName}</a>
-          </nav>
+          </div>
         </div>
       </section>
 
