@@ -10,6 +10,7 @@ import { Countdown, SakuraBranch } from '../site/Ornaments';
 import { CentralEventsGrid, Committee, SchoolsPath } from '../site/Sections';
 import { SakuraCanvas } from '../components/SakuraCanvas';
 import { FEES, FEST } from '../data/festival';
+import { DOCUMENT_EVENT_COUNT } from '../data/documentEvents';
 import './home.css';
 
 const Intro = lazy(() => import('../intro/Intro'));
@@ -108,8 +109,9 @@ export default function Home() {
         <section className="sp-section h-central" aria-labelledby="central-h">
           <div className="wrap">
             <div className="sec-head">
-              <span className="eyebrow">祭 · Central competitions</span>
-              <h2 id="central-h" className="h-lg">Central <span className="gold">events</span></h2>
+              <span className="eyebrow">祭 · Updated event lineup</span>
+              <h2 id="central-h" className="h-lg">Festival <span className="gold">competitions</span></h2>
+              <p className="fineprint">{DOCUMENT_EVENT_COUNT} competitions · Find your school or department below</p>
             </div>
             <CentralEventsGrid />
           </div>

@@ -85,3 +85,9 @@ The initial matrix and historical performance pair predate remote integration; a
 Vite's official deployment guidance distinguishes root/custom-domain base / from repository Pages /REPO/: https://vite.dev/guide/static-deploy.html#github-pages. Three.js API reference: https://threejs.org/docs/. All test results above come from actual commands/browser observations in this audit.
 
 PR: https://github.com/adithyasai1217/supragna2k27-website/pull/2 (draft, unmerged). Newer remote model/rig/path changes were merged into the audit branch; they are not audit modifications relative to current main.
+
+## Event catalogue follow-up (7 December 2026)
+
+At the owner's explicit request, the Home/Events competition section now displays the 29 events from all seven supplied documents instead of the earlier seven-card central list. Groups retain central/school/department identities, and every card opens the existing source-backed details. Registration links retain the matching school, department and event ID. A search supports names, department codes and descriptions. No source event rules, prices or payment details were rewritten.
+
+This content follow-up is additional to the audit measurements above; those Lighthouse results describe the earlier audit commit, not a new performance measurement of the expanded catalogue. Added a catalogue regression covering all 29 unique events, all seven sources and valid registration contexts. Browser checked 29 cards, Business Management search, Corporate Chanakya details and registration context, empty search results/reset and overflow at 320/390/768/1440px.
