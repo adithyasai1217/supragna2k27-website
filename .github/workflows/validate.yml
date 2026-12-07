@@ -15,6 +15,7 @@ jobs:
       - run: node --experimental-strip-types --test scripts/official-events.test.mjs
       - run: node --test scripts/crimson-dragon.test.mjs
       - run: node --test scripts/crimson-motion.test.mjs
+      - run: node --experimental-strip-types --test scripts/red-dragon-flight.test.mjs
       - run: node --experimental-strip-types --test scripts/crimson-flight.test.mjs
       - run: node --experimental-strip-types --test scripts/about-flight.test.mjs
       - run: npm run build

@@ -31,6 +31,7 @@ jobs:
       - run: node --experimental-strip-types --test scripts/official-events.test.mjs
       - name: Check dragon paths
         run: |
+          node --experimental-strip-types --test scripts/red-dragon-flight.test.mjs
           node --test scripts/crimson-dragon.test.mjs
           node --test scripts/crimson-motion.test.mjs
           node --experimental-strip-types --test scripts/crimson-flight.test.mjs
