@@ -95,20 +95,26 @@ export const SakuraCanvas: React.FC<{ paused?: boolean }> = ({ paused = false })
     };
 
     let tick = 0;
-    const render = () => {
+    let previous = 0;
+    const render = (now: number) => {
       animationFrameId = 0;
       if (document.hidden || motion.matches) return;
+      if (isMobile && previous && now - previous < 1000 / 30 - 0.5) {
+        animationFrameId = requestAnimationFrame(render); return;
+      }
+      const step = previous ? Math.min(3, (now - previous) / (1000 / 60)) : 1;
+      previous = now;
       ctx.clearRect(0, 0, width, height);
-      tick += 0.015;
+      tick += 0.015 * step;
 
       const gentleSway = Math.sin(tick) * 0.35 + 0.15;
 
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
-        p.y += p.speedY;
-        p.x += p.speedX + gentleSway;
-        p.rotation += p.rotationSpeed;
-        p.tilt += p.tiltSpeed;
+        p.y += p.speedY * step;
+        p.x += (p.speedX + gentleSway) * step;
+        p.rotation += p.rotationSpeed * step;
+        p.tilt += p.tiltSpeed * step;
 
         if (p.y > height + 20) {
           p.y = -20;
@@ -128,7 +134,7 @@ export const SakuraCanvas: React.FC<{ paused?: boolean }> = ({ paused = false })
 
     const updateActivity = () => {
       if (document.hidden || motion.matches) {
-        cancelAnimationFrame(animationFrameId); animationFrameId = 0;
+        cancelAnimationFrame(animationFrameId); animationFrameId = 0; previous = 0;
         ctx.clearRect(0, 0, width, height);
       } else if (!animationFrameId) animationFrameId = requestAnimationFrame(render);
     };

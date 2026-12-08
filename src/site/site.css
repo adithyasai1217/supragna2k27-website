@@ -28,3 +28,8 @@
 .sf-credit { margin-top: 14px; font-size: 13px; color: rgba(191, 169, 140, 0.75); }
 .sf-credit a { color: inherit; text-underline-offset: 3px; }
 .sf-credit a:hover { color: var(--gold-hi); }
+
+/* The phone header is already 96% opaque; avoid filtering the animated scene beneath it. */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 760px) {
+  .sn.is-solid { backdrop-filter: none; }
+}
