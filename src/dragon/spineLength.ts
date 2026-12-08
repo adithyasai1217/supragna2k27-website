@@ -1,5 +1,7 @@
-/** Original red model: tail tuft anchor -0.79 to upper neck 0.685, at its 0.14 body-width scale. */
-export const scrollBodyLength = (width: number) => width * (0.685 - (-0.79)) / 0.14;
+/** Preserve the established long website silhouette at a constant length. */
+export const scrollBodyLength = (width: number) => width * 15.89386;
+/** Gentle full-body swimming cycle, independent of scroll speed. */
+export const SCROLL_SWIM_PERIOD = 4.2;
 type Point3 = { x: number; y: number; z: number };
 /** Follow bends at fixed distances behind the head, extending the tail when smoothing shortens a turn. */
 export function fixedLengthSpine(points: readonly Point3[], length: number, count = 129): Point3[] {
