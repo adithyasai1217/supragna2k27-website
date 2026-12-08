@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { routeDirection } from './routeRotation.ts';
+import { boundedSpine } from './boundedSpine.ts';
 import { fixedLengthSpine, scrollBodyLength, SCROLL_SWIM_PERIOD } from './spineLength.ts';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
@@ -39,7 +39,7 @@ export function usableSpine(points: readonly RigPoint[], width?: number) {
 export class RyuPose {
   private mixer: THREE.AnimationMixer;
   private spine: { bone: THREE.Bone; rest: THREE.Matrix4; z: number; sourceInverse?: THREE.Matrix4 }[] = [];
-  private facing = new THREE.Vector3();
+
   private headFirst: typeof this.spine = [];
   private scrollFrames = new Map<THREE.Bone, { position: THREE.Vector3; normal: THREE.Vector3; side: THREE.Vector3; tangent: THREE.Vector3 }>();
   private profileAngles = new Map<number, number>();
@@ -230,9 +230,9 @@ export class RyuPose {
     }
     if (this.redDragon && !flight) {
       const length = scrollBodyLength(width);
-      // Keep route positions intact. Reconstructing a body from filtered
-      // headings moved its tail onto a different path during every turn.
-      this.curve.points = fixedLengthSpine(this.curve.points, length).map(point => new THREE.Vector3(point.x, point.y, point.z));
+      // Position and orientation must share the same broad centreline.
+      // Rotating joints away from their positional tangent sheared the skin.
+      this.curve.points = boundedSpine(fixedLengthSpine(this.curve.points, length), length, width);
     }
     const evenlySampled = this.redDragon && !reduced;
     if (!evenlySampled) this.curve.updateArcLengths();
@@ -241,16 +241,10 @@ export class RyuPose {
     if (this.redDragon && !flight) {
       // Transport one frame down the chain instead of independently rolling each joint.
       // This prevents a camera-facing correction from turning adjacent skin sections inside out.
-      let previousU = 1;
       for (const [index, item] of this.headFirst.entries()) {
         const u = THREE.MathUtils.clamp((item.z - RYU.tail) / (RYU.neck - RYU.tail), 0, 1);
         const profile = turnProfile(profileStart, u);
         this.basis(u, evenlySampled, profile, true);
-        const prior = this.scrollFrames.get(item.bone)!;
-        routeDirection(prior.tangent, this.tangent, dt, reduced, this.facing);
-        this.transport.setFromUnitVectors(this.tangent, this.facing);
-        this.normal.applyQuaternion(this.transport).normalize();
-        this.tangent.copy(this.facing);
         if (evenlySampled) this.normal.applyAxisAngle(this.tangent, -Math.cos(swimPhase(swimClock, u)) * swimAmplitude(u) * .18 * (1 - profile * .55));
         if (!index && !reduced && dt > 0) {
           const previous = this.scrollFrames.get(item.bone)!;
@@ -264,19 +258,14 @@ export class RyuPose {
           }
         }
         if (index) {
-          this.desiredNormal.copy(this.normal);
           this.transport.setFromUnitVectors(this.previousTangent, this.tangent);
           this.normal.copy(this.previousNormal).applyQuaternion(this.transport).normalize();
-          this.rollCross.crossVectors(this.normal, this.desiredNormal);
-          const roll = Math.atan2(this.tangent.dot(this.rollCross), this.normal.dot(this.desiredNormal));
-          const limit = (previousU - u) * scrollBodyLength(width) / (width * 4);
-          this.normal.applyAxisAngle(this.tangent, THREE.MathUtils.clamp(roll, -limit, limit));
         }
         this.side.crossVectors(this.normal, this.tangent).normalize();
         const cached = this.scrollFrames.get(item.bone)!;
         cached.position.copy(this.position); cached.normal.copy(this.normal);
         cached.side.copy(this.side); cached.tangent.copy(this.tangent);
-        this.previousNormal.copy(this.normal); this.previousTangent.copy(this.tangent); previousU = u;
+        this.previousNormal.copy(this.normal); this.previousTangent.copy(this.tangent);
       }
     }
     for (const item of this.spine) {

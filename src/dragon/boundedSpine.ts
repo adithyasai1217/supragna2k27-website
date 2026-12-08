@@ -1,6 +1,6 @@
 import { Vector3, Quaternion } from 'three';
 const smooth = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-export const turnRadius = (u: number, width: number) => width * (2.75 + .75 * smooth(.05, .18, u) + 2 * smooth(.65, .8, u));
+export const turnRadius = (u: number, width: number) => width * (4 + 1 * smooth(.05, .18, u) + 2 * smooth(.65, .8, u));
 type Point = { x: number; y: number; z: number };
 /** Build the body back from its head with rigid spacing and anatomical turning radii. */
 export function boundedSpine(points: readonly Point[], length: number, width: number, memory?: Vector3[], blend = 1): Vector3[] {
