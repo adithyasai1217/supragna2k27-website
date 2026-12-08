@@ -17,6 +17,6 @@ export const COORDINATOR_PHONES: Record<string, string> = {
 };
 
 export const FINANCIAL_COORDINATOR = {
-  name: 'K. Dr. Sita Kumari',
+  name: 'Dr. K. Sita Kumari',
   role: 'Associate Professor, AI',
 };
