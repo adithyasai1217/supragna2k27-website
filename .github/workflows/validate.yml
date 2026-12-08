@@ -13,7 +13,7 @@ jobs:
       - run: npm audit --audit-level=low
       - run: npm run lint
       - run: node --experimental-strip-types --test scripts/intro-projection.test.mjs scripts/production-assets.test.mjs scripts/raster-assets.test.mjs
-      - run: node --experimental-strip-types --test scripts/mobile-flight.test.mjs scripts/frame-budget.test.mjs scripts/spine-length.test.mjs scripts/mobile-playback.test.mjs
+      - run: node --experimental-strip-types --test scripts/mobile-flight.test.mjs scripts/frame-budget.test.mjs scripts/spine-length.test.mjs scripts/bounded-spine.test.mjs scripts/mobile-playback.test.mjs
       - run: node --experimental-strip-types --test scripts/school-circle-flight.test.mjs
       - run: node --experimental-strip-types --test scripts/registration-context.test.mjs scripts/route-shells.test.mjs scripts/fire-resources.test.mjs scripts/summary-layout.test.mjs scripts/payment-security.test.mjs scripts/static-security.test.mjs scripts/security-check.test.mjs
       - run: node --experimental-strip-types --test scripts/navigation.test.mjs

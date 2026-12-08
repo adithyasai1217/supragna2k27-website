@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { boundedSpine } from './boundedSpine.ts';
 import { fixedLengthSpine, scrollBodyLength } from './spineLength.ts';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
@@ -38,6 +39,14 @@ export function usableSpine(points: readonly RigPoint[], width?: number) {
 export class RyuPose {
   private mixer: THREE.AnimationMixer;
   private spine: { bone: THREE.Bone; rest: THREE.Matrix4; z: number; sourceInverse?: THREE.Matrix4 }[] = [];
+  private headFirst: typeof this.spine = [];
+  private scrollFrames = new Map<THREE.Bone, { position: THREE.Vector3; normal: THREE.Vector3; side: THREE.Vector3; tangent: THREE.Vector3 }>();
+  private profileAngles = new Map<number, number>();
+  private transport = new THREE.Quaternion();
+  private previousNormal = new THREE.Vector3();
+  private previousTangent = new THREE.Vector3();
+  private desiredNormal = new THREE.Vector3();
+  private rollCross = new THREE.Vector3();
   private native = false;
   private redDragon = false;
   private jaw?: THREE.Bone;
@@ -138,6 +147,10 @@ export class RyuPose {
         this.spine[i].sourceInverse = new THREE.Matrix4().makeBasis(side, normal, tangent).setPosition(positions[i]).invert();
       }
     }
+    if (this.redDragon) {
+      this.headFirst = [...this.spine].sort((a, b) => b.z - a.z);
+      for (const item of this.headFirst) this.scrollFrames.set(item.bone, { position: new THREE.Vector3(), normal: new THREE.Vector3(), side: new THREE.Vector3(), tangent: new THREE.Vector3() });
+    }
     const inverseHead = this.head.matrixWorld.clone().invert();
     if (this.native) this.jawAxis.set(0, 0, -1).transformDirection(this.jaw.matrixWorld.clone().invert());
     if (this.redDragon) {
@@ -216,22 +229,53 @@ export class RyuPose {
     }
     if (this.redDragon && !flight) {
       const length = scrollBodyLength(width);
-      this.curve.points = fixedLengthSpine(this.curve.points, length).map(point => new THREE.Vector3(point.x, point.y, point.z));
+      this.curve.points = boundedSpine(fixedLengthSpine(this.curve.points, length), length, width);
     }
     const evenlySampled = this.redDragon && !reduced;
     if (!evenlySampled) this.curve.updateArcLengths();
     this.curve.getPoint(1, this.routeHead);
     this.actor.updateMatrixWorld(true);
+    if (this.redDragon && !flight) {
+      // Transport one frame down the chain instead of independently rolling each joint.
+      // This prevents a camera-facing correction from turning adjacent skin sections inside out.
+      let previousU = 1;
+      for (const [index, item] of this.headFirst.entries()) {
+        const u = THREE.MathUtils.clamp((item.z - RYU.tail) / (RYU.neck - RYU.tail), 0, 1);
+        const profile = turnProfile(profileStart, u);
+        this.basis(u, evenlySampled, profile, true);
+        if (evenlySampled) this.normal.applyAxisAngle(this.tangent, -Math.cos(swimPhase(swimClock, u)) * swimAmplitude(u) * .18 * (1 - profile * .55));
+        if (index) {
+          this.desiredNormal.copy(this.normal);
+          this.transport.setFromUnitVectors(this.previousTangent, this.tangent);
+          this.normal.copy(this.previousNormal).applyQuaternion(this.transport).normalize();
+          this.rollCross.crossVectors(this.normal, this.desiredNormal);
+          const roll = Math.atan2(this.tangent.dot(this.rollCross), this.normal.dot(this.desiredNormal));
+          const limit = (previousU - u) * scrollBodyLength(width) / (width * 4);
+          this.normal.applyAxisAngle(this.tangent, THREE.MathUtils.clamp(roll, -limit, limit));
+        }
+        this.side.crossVectors(this.normal, this.tangent).normalize();
+        const cached = this.scrollFrames.get(item.bone)!;
+        cached.position.copy(this.position); cached.normal.copy(this.normal);
+        cached.side.copy(this.side); cached.tangent.copy(this.tangent);
+        this.previousNormal.copy(this.normal); this.previousTangent.copy(this.tangent); previousU = u;
+      }
+    }
     for (const item of this.spine) {
       const u = THREE.MathUtils.clamp((item.z - RYU.tail) / (RYU.neck - RYU.tail), 0, 1);
       // Contract the complete silhouette, rather than trimming a curved route
       // and pulling the curled plume towards the face. Keep the head anchored.
       const profile = turnProfile(profileStart, u);
-      this.basis(u, evenlySampled, profile);
-      if (evenlySampled) {
-        const phase = swimPhase(swimClock, u);
-        this.normal.applyAxisAngle(this.tangent, -Math.cos(phase) * swimAmplitude(u) * 0.18 * (1 - profile * 0.55));
-        this.side.crossVectors(this.normal, this.tangent).normalize();
+      const cached = this.redDragon && !flight ? this.scrollFrames.get(item.bone) : undefined;
+      if (cached) {
+        this.position.copy(cached.position); this.normal.copy(cached.normal);
+        this.side.copy(cached.side); this.tangent.copy(cached.tangent);
+      } else {
+        this.basis(u, evenlySampled, profile);
+        if (evenlySampled) {
+          const phase = swimPhase(swimClock, u);
+          this.normal.applyAxisAngle(this.tangent, -Math.cos(phase) * swimAmplitude(u) * 0.18 * (1 - profile * 0.55));
+          this.side.crossVectors(this.normal, this.tangent).normalize();
+        }
       }
       this.position.lerp(this.routeHead, 1 - displaySize);
       // Small radial expansion produces breathing without changing spine length.
@@ -261,7 +305,7 @@ export class RyuPose {
     this.mouthDirection.copy(this.forwardLocal).transformDirection(this.head!.matrixWorld);
   }
 
-  private basis(u: number, evenlySampled: boolean, profile: number) {
+  private basis(u: number, evenlySampled: boolean, profile: number, stableProfile = false) {
     if (evenlySampled) {
       // The wave was sampled at equal distances on the route. Keeping those
       // samples fixed prevents the paws and spine from sliding along each bend.
@@ -296,7 +340,15 @@ export class RyuPose {
         // This descent follows a left-hand turn in the screen plane. Keep
         // the belly and back in profile instead of rolling toward the camera.
         this.profileNormal.set(hy, -hx, 0);
-        this.normal.lerp(this.profileNormal, profile).normalize();
+        if (stableProfile) {
+          // Rotate through opposing directions instead of interpolating through a zero-length normal.
+          this.rollCross.crossVectors(this.normal, this.profileNormal);
+          let angle = Math.atan2(this.tangent.dot(this.rollCross), this.normal.dot(this.profileNormal));
+          const previous = this.profileAngles.get(u) ?? angle;
+          angle += Math.round((previous - angle) / (Math.PI * 2)) * Math.PI * 2;
+          this.profileAngles.set(u, angle);
+          this.normal.applyAxisAngle(this.tangent, angle * profile);
+        } else this.normal.lerp(this.profileNormal, profile).normalize();
       }
     }
     this.side.crossVectors(this.normal, this.tangent).normalize();
