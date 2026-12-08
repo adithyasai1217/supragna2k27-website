@@ -1,0 +1,9 @@
+# Fixed-length scroll motion - 8 December 2026
+
+The scrolling renderer used a 15.89386 x body-width spine range inherited from the earlier straight dragon. The current model maps its -0.79 tail anchor to its 0.685 neck anchor at a 0.14 body-width scale: its natural range is 10.535714 x body width. The old nominal range was about 1.51 times the natural one, before additional length variation from route smoothing and the swimming wave.
+
+Scrolling now uses the current model's natural range. Both before and after the swimming wave, fixed-distance samples are taken backwards from the head. Smoothing a bend therefore extends the trailing route, rather than shrinking the animal; adding a wave no longer stretches it. The head stays on the route, with its size unchanged. The body is intentionally more compact than the old stretched silhouette.
+
+The route waypoints, colours, original model and textures, limb/jaw/eye animations and transition playback are preserved. Desktop transition spacing uses the existing default; only scrolling opts into the natural body length. During sharp bends, chord sampling can shorten the centreline slightly; it never extends adjacent samples beyond their allotted length. This is a fixed-length curve treatment, not a full physical muscle simulation.
+
+Validation: 53 tests passed, including actual rig sampling across 120 changing poses at phone/desktop widths, endpoint anchoring, duplicate route points and tail extension. Existing articulation, circle waypoints, full-tail transition and payment/security checks passed. Build and lint passed. Native Chromium About checks at 390 and 1440 px exercised forward/reverse stops and visual screenshots; the fixed centreline remained approximately 98.8-100% of its intended length on sampled phone stops and 99.97-100% on sampled desktop stops. Short chord lengths through a bend are expected; the previous 51% nominal elongation is removed.

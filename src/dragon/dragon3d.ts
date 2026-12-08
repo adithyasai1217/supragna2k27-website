@@ -4,6 +4,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RYU, RyuPose, usableSpine, type RigPoint } from './rigPose';
+import { scrollBodyLength } from './spineLength';
 import { FrameBudget } from './frameBudget';
 import type { Mouth } from './draw';
 
@@ -96,8 +97,8 @@ export class Dragon3D {
       canvas.dispatchEvent(new Event('dragonready'));
     }).catch(() => { canvas.dataset.dragonState = 'failed'; canvas.dispatchEvent(new Event('dragonerror')); });
   }
-  // Longer spine spacing restores the original sweeping silhouette without enlarging the skull again.
-  lengthFor(width: number) { return width * (RYU.neck - RYU.tail) / RYU.width * RYU.lengthScale; }
+  // Scrolling uses the current model proportions; the authored transition retains its existing spacing.
+  lengthFor(width: number, scrolling = false) { return scrolling ? scrollBodyLength(width) : width * (RYU.neck - RYU.tail) / RYU.width * RYU.lengthScale; }
   jawOpen() { return this.pose?.jawOpen(this.reduced) ?? 0.18; }
   resize(width: number, height: number, dpr: number) {
     if (![width, height].every(value => Number.isFinite(value) && value > 0)) return;
