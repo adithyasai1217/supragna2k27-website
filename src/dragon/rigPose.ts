@@ -230,7 +230,9 @@ export class RyuPose {
     }
     if (this.redDragon && !flight) {
       const length = scrollBodyLength(width);
-      const blend = reduced || dt <= 0 ? 1 : 1 - Math.exp(-dt * 8);
+      // Route progression owns travel. Keep the trailing body on the same
+      // point-to-point pose instead of running a second delayed heading chase.
+      const blend = 1;
       this.curve.points = boundedSpine(fixedLengthSpine(this.curve.points, length), length, width, this.bendDirections, blend);
     }
     const evenlySampled = this.redDragon && !reduced;

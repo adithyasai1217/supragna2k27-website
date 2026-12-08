@@ -31,3 +31,10 @@ Scroll headings also ease toward their new direction with a 125 ms time constant
 Heading changes are additionally capped at 2.4 radians/second near the head and lower rates toward the tail, preventing a large scroll jump from turning the whole body in a single frame.
 
 This restoration passed 59 tests, build and lint, including sudden heading/profile changes, delayed tail response, fixed body length and unchanged transition/articulation checks.
+
+
+## Point-to-point scroll travel
+
+At the owner's request, route progress now eases independently between consecutive marked anchors with a reversible quintic interpolation. It reaches each anchor exactly, with zero progress velocity/acceleration at the boundary, then departs toward the next point as scrolling continues. The extra route follower and delayed body-heading chase are removed so the dragon no longer drifts through a second motion system after a scroll reversal. Long silhouette, fixed spacing, local turn limits, joint roll correction and authored detail animation remain. This is scroll-controlled travel, not autonomous timed travel after a click.
+
+Validation: 61 tests passed, including exact anchor arrival in both directions, monotonic travel, no boundary overshoot and settling near each anchor. Build and lint passed.
