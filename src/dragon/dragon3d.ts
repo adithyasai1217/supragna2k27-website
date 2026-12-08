@@ -41,6 +41,7 @@ export class Dragon3D {
   private width = 40;
   private flight = false;
   private profileStart?: number;
+  private travelSpeed?: number;
   private budget = new FrameBudget();
   private phone = false;
   private requestedDpr = 1;
@@ -115,7 +116,7 @@ export class Dragon3D {
     this.camera.near = distance * 0.05; this.camera.far = distance * 4;
     this.camera.lookAt(width / 2, -height / 2, 0); this.camera.updateProjectionMatrix();
   }
-  setSpine(points: P3[], bodyWidth?: number, profileStart?: number) {
+  setSpine(points: P3[], bodyWidth?: number, profileStart?: number, travelSpeed?: number) {
     if (!usableSpine(points, bodyWidth)) {
       this.visible = false;
       this.points = [];
@@ -124,6 +125,7 @@ export class Dragon3D {
     this.visible = points.length > 1;
     this.points = points;
     this.profileStart = profileStart;
+    this.travelSpeed = travelSpeed;
     this.flight = bodyWidth === undefined;
     if (bodyWidth !== undefined) this.width = bodyWidth;
     else {
@@ -155,7 +157,7 @@ export class Dragon3D {
     const dt = Math.min(0.1, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
-    if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight, this.profileStart);
+    if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight, this.profileStart, this.travelSpeed);
     this.renderer.render(this.scene, this.camera);
     this.renderedVisible = true;
   }

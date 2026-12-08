@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { Locomotion, livingStroke } from './locomotion.ts';
 import { boundedSpine } from './boundedSpine.ts';
 import { fixedLengthSpine, scrollBodyLength, SCROLL_SWIM_PERIOD } from './spineLength.ts';
 
@@ -61,6 +62,7 @@ export class RyuPose {
   private curve = new THREE.CatmullRomCurve3();
   private scale = 1;
   private time = 0;
+  private locomotion = new Locomotion();
   private frame = new THREE.Matrix4();
   private inverse = new THREE.Matrix4();
   private tangent = new THREE.Vector3();
@@ -166,12 +168,14 @@ export class RyuPose {
     for (const clip of clips) this.mixer.clipAction(clip).play();
   }
 
-  update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false, profileStart?: number) {
+  update(points: RigPoint[], width: number, dt: number, reduced: boolean, flight = false, profileStart?: number, travelSpeed?: number) {
     if (!usableSpine(points, width)) return;
     const displaySize = this.native || this.redDragon ? RYU.crimsonSize : 1;
     this.scale = width * displaySize / (this.native || this.redDragon ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
-    const swimClock = this.time * Math.PI * 2 / (flight ? 1.4 : SCROLL_SWIM_PERIOD);
+    const living = this.redDragon && !flight && travelSpeed !== undefined;
+    if (living) this.locomotion.update(travelSpeed, dt, reduced);
+    const swimClock = living ? this.locomotion.clock : this.time * Math.PI * 2 / (flight ? 1.4 : SCROLL_SWIM_PERIOD);
     this.mixer.setTime(this.time);
     if (this.native && flight && !reduced) {
       for (let i = 0; i < this.tailPlumes.length; i++) {
@@ -186,11 +190,14 @@ export class RyuPose {
       this.jawRotation.setFromAxisAngle(this.jawAxis, opening);
       this.jaw.quaternion.copy(this.jawRest).multiply(this.jawRotation);
       for (const joint of this.detailJoints) {
-        const amplitude = reduced ? 0 : joint.strength * (flight ? 1.25 : 0.85);
+        const effort = this.locomotion.effort;
+        const amplitude = reduced ? 0 : joint.strength * (flight ? 1.25 : living ? .45 + effort * .65 : .85);
         const phase = swimPhase(swimClock, joint.station) - joint.delay;
-        const stroke = joint.toe ? (0.5 - 0.5 * Math.cos(phase)) ** 1.45
+        const stroke = living ? livingStroke(phase, joint.toe) : joint.toe ? (0.5 - 0.5 * Math.cos(phase)) ** 1.45
           : Math.sin(phase) + 0.16 * Math.sin(phase * 2 - 0.65);
-        this.detailRotation.setFromAxisAngle(joint.axis, amplitude * stroke);
+        // During travel the paws draw in rather than windmilling through an identical loop.
+        const tuck = living && joint.bone.name !== 'Head' && !joint.toe ? effort * .06 : 0;
+        this.detailRotation.setFromAxisAngle(joint.axis, amplitude * stroke + tuck);
         joint.bone.quaternion.copy(joint.rest).multiply(this.detailRotation);
       }
     } else if (flight && this.jaw) {
@@ -214,7 +221,7 @@ export class RyuPose {
         const lateral = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
         if (this.redDragon) {
           const phase = swimPhase(swimClock, u);
-          const amplitude = width * swimAmplitude(u) * (flight ? 1.04 : 0.79) * (1 - turnProfile(profileStart, u) * 0.32);
+          const amplitude = width * swimAmplitude(u) * (flight ? 1.04 : 0.79 * (living ? this.locomotion.strength(u) : 1)) * (1 - turnProfile(profileStart, u) * 0.32);
           // Put the depth stroke a quarter cycle behind the lateral stroke.
           point.z += Math.cos(phase) * amplitude * 0.30;
           return point.addScaledVector(lateral, Math.sin(phase) * amplitude);
@@ -288,7 +295,7 @@ export class RyuPose {
       this.position.lerp(this.routeHead, 1 - displaySize);
       // Small radial expansion produces breathing without changing spine length.
       const breathStrength = this.redDragon ? 0.026 * Math.exp(-((u - 0.86) ** 2) / 0.035) : 0.012;
-      const breath = reduced ? 1 : 1 + breathStrength * Math.sin(this.time * Math.PI * 2 / 3.75 + u * 0.7);
+      const breath = reduced ? 1 : 1 + breathStrength * Math.sin(this.time * Math.PI * 2 / (living ? 4.6 : 3.75) + u * 0.7);
       this.side.multiplyScalar(this.scale * breath);
       this.normal.multiplyScalar(this.scale * breath);
       this.tangent.multiplyScalar(this.scale);

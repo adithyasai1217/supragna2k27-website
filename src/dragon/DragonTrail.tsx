@@ -210,6 +210,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       const tg = target();
       // The route is already eased between anchors. A second follower made the
       // body drift after the user reached a point or reversed the scroll.
+      const travelSpeed = Number.isFinite(s) && dt > 0 ? Math.abs(tg - s) / (dt * W) : 0;
       s = tg;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
@@ -223,7 +224,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         const onStage = maxY > -W * 4 && minY < vh + W * 4;
         L = d3.lengthFor(W, true);
         const profileStart = aboutProfileDistance === undefined ? undefined : (aboutProfileDistance - (s - L)) / L;
-        if (onStage && d3.ready) d3.setSpine(spine, W, profileStart);
+        if (onStage && d3.ready) d3.setSpine(spine, W, profileStart, travelSpeed);
         else d3.visible = false;
         d3.render();
         const mouth = d3.mouth(W);
