@@ -7,7 +7,7 @@ const SOURCES = {
   eee: 'SUPRAGNA_2027 EEE Dept Events .pdf',
   me: 'SUPRAGNA 2K27 EVENTS AND RULES FROM MECHANICAL.docx',
   eie: 'EIE Depatment events 23.11.2026.docx',
-  ce: 'LIST OF EVENTS FOR SUPRAGNA-27.pdf',
+  ce: 'LIST OF EVENTS FOR SUPRAGNA.pdf',
   ece: 'ECE-CENTRAL-EVENT-SUPRAGNA-2027.docx',
 };
 const faculty = (name: string, contact = '') => ({ name, contact, role: 'Faculty coordinator' });
@@ -67,16 +67,16 @@ export const OFFICIAL_DEPARTMENTS: Record<string, Partial<DepartmentItem> & { ev
   ce: {
     events: [
       event(SOURCES.ce, 'ce-1', 'Bridge It', 'Build a bridge of specified dimensions using the supplied materials, such as ice-cream sticks, within the allotted time. The bridge that bears the highest load wins.', {
-        category: 'Design & Build', eligibility: 'Students from all branches', coordinators: [faculty('Dr. PSR Ravi Teja', '9959032163')],
+        category: 'Design & Build', schedule: '19 February 2027, 11:30 AM & 20 February 2027, 2:00 PM', venue: 'Transportation Lab', eligibility: 'Students from all branches', coordinators: [faculty('Dr. PSR Ravi Teja', '9959032163')],
       }),
       event(SOURCES.ce, 'ce-2', 'Seismic Table', 'Build a frame using the supplied materials, such as bamboo sticks, within the allotted time. Frames are tested on a shake table at increasing frequencies; the frame that withstands seismic loads for the longest time wins.', {
-        category: 'Design & Build', eligibility: 'Students from all branches', coordinators: [faculty('Dr. K. Hanuma', '9030206395')],
+        category: 'Design & Build', schedule: '19 February 2027, 2:30 PM & 20 February 2027, 2:30 PM', venue: 'Strength of Materials Lab', eligibility: 'Students from all branches', coordinators: [faculty('Dr. K. Hanuma', '9030206395')],
       }),
       event(SOURCES.ce, 'ce-3', 'Auto CAD', 'Fastest fingers first: design a plan from the supplied line diagram according to the given specifications. The participant who finishes within the stipulated time wins.', {
-        category: 'Design & Build', eligibility: 'Civil, Mechanical and Electrical students', coordinators: [faculty('Dr. P. K. Prasanna', '9440174488')],
+        category: 'Design & Build', schedule: '20 February 2027, 11:30 AM', venue: 'CE-105', eligibility: 'Civil, Mechanical and Electrical students', coordinators: [faculty('Dr. P. K. Prasanna', '9440174488')],
       }),
-      event(SOURCES.ce, 'ce-4', 'CIVIL QUEST', 'A fun, intellectually stimulating Civil Engineering quiz testing technical knowledge, creativity and problem-solving through engaging technical challenges and healthy competition.', {
-        eligibility: 'Civil Engineering students', coordinators: [faculty('Dr. Ch. R. V. Prasad', '9441009894')],
+      event(SOURCES.ce, 'ce-4', 'Civil Quest', 'A fun, intellectually stimulating Civil Engineering quiz testing technical knowledge, creativity and problem-solving through engaging technical challenges and healthy competition.', {
+        schedule: '20 February 2027, 9:30 AM', venue: 'CE-217', eligibility: 'Civil Engineering students', coordinators: [faculty('Dr. Ch. R. V. Prasad', '9441009894')],
       }),
     ],
   },

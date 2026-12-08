@@ -1,3 +1,4 @@
+import { canonicalUrl } from '../site/publicUrl';
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import PageMetadata from '../site/PageMetadata';
 import { useRef, useState } from 'react';
@@ -60,7 +61,7 @@ export default function Home() {
           <meta itemProp="startDate" content="2027-02-19" />
           <meta itemProp="endDate" content="2027-02-20" />
           <meta itemProp="location" content="Siddhartha Academy of Higher Education, Vijayawada" />
-          <meta itemProp="url" content="https://supragna2k27.in/" />
+          <meta itemProp="url" content={canonicalUrl()} />
           <div className="sun h-hero-sun" aria-hidden="true" />
           <SakuraBranch className="h-branch" />
           <span className="h-dragon-rest" data-dragon="0" aria-hidden="true" />

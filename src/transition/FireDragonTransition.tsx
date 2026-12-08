@@ -17,16 +17,16 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2
  * Page transition: a wall of fire rises and swallows the page; the torii stands in the embers while the next
  * page loads; then the dragon sweeps across breathing fire, burning the cover away, and we pass through the gate.
  */
-export default function FireDragonTransition({ phase, onClosed, onOpened, targetPageRef }: {
-  phase: Phase; onClosed?: () => void; onOpened?: () => void; percentageLoaded?: number; targetPageRef: RefObject<string | null>;
+export default function FireDragonTransition({ phase, onClosed, onOpened, onFailure, targetPageRef }: {
+  phase: Phase; onFailure?: () => void; onClosed?: () => void; onOpened?: () => void; percentageLoaded?: number; targetPageRef: RefObject<string | null>;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const fireCv = useRef<HTMLCanvasElement>(null);
   const dragonCv = useRef<HTMLCanvasElement>(null);
   const glCv = useRef<HTMLCanvasElement>(null);
   const state = useRef({ phase, start: performance.now(), elapsed: 0, done: false });
-  const cb = useRef({ onClosed, onOpened });
-  cb.current = { onClosed, onOpened };
+  const cb = useRef({ onClosed, onOpened, onFailure });
+  cb.current = { onClosed, onOpened, onFailure };
   const key = (targetPageRef.current ?? '').split('?')[0].replace(/^\/|\/$/g, '');
   const [kanji, label] = TITLES[key] ?? ['道', 'SUPRAGNA'];
 
@@ -37,7 +37,8 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
 
   useEffect(() => {
     const fc = fireCv.current!, dc = dragonCv.current!;
-    const ctx = dc.getContext('2d')!;
+    const ctx = dc.getContext('2d');
+    if (!ctx) throw new Error('Transition Canvas2D unavailable');
     const d3 = Dragon3D.tryFor(glCv.current!);
     let vw = 0, vh = 0, dpr = 1, W = 66, body = 0;
     let flight: ReturnType<typeof transitionFlight> | null = null;
@@ -66,6 +67,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
     let last = t0, raf = 0;
 
     const frame = (now: number) => {
+      try {
       const st = state.current;
       const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
       const phone = vw <= 760;
@@ -117,6 +119,9 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, target
         if (st.phase === 'opening') { if (d3) { d3.visible = false; d3.render(); } cb.current.onOpened?.(); return; }
       }
       raf = requestAnimationFrame(frame);
+      } catch { cb.current.onFailure?.(); root.current?.classList.add('no-gl'); const st = state.current;
+        if (!st.done) { st.done = true; if (st.phase === 'closing') cb.current.onClosed?.(); if (st.phase === 'opening') cb.current.onOpened?.(); }
+      }
     };
     raf = requestAnimationFrame(frame);
     return () => { cancelAnimationFrame(raf); observer.disconnect(); fire?.dispose(); d3?.release(); };

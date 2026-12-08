@@ -1,15 +1,15 @@
+import { bounded } from '../runtime/loading';
 import portrait from '../../public/images/transition/portrait.json';
 import landscape from '../../public/images/transition/landscape.json';
 
 export const phoneTransition = () => window.innerWidth <= 760 || (window.matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth, window.innerHeight) <= 760);
 const cache = new Map<string, Promise<{ image: HTMLImageElement; fireImage: HTMLImageElement }>>();
-export function prepareMobileTransition() {
-  const name = window.innerWidth > window.innerHeight ? 'landscape' : 'portrait';
+export function prepareMobileTransition(name: 'landscape' | 'portrait' = window.innerWidth > window.innerHeight ? 'landscape' : 'portrait') {
   if (!cache.has(name)) {
     const image = new Image(), fireImage = new Image();
     image.src = `${import.meta.env.BASE_URL}images/transition/${name}.webp`;
     fireImage.src = `${import.meta.env.BASE_URL}images/transition/${name}-fire.webp`;
-    cache.set(name, Promise.all([image.decode(), fireImage.decode()]).then(() => {
+    cache.set(name, bounded(Promise.all([image.decode(), fireImage.decode()]), 5000).then(() => {
       // Force first-use raster work during idle preloading, before the visible flight.
       const warm = document.createElement('canvas'); warm.width = warm.height = 2;
       const context = warm.getContext('2d');

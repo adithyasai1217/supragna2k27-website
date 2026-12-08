@@ -1,3 +1,4 @@
+import { canonicalUrl } from './publicUrl';
 import { Children, isValidElement, useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -10,7 +11,7 @@ export default function PageMetadata({ children }: { children: ReactNode }) {
     // Static route shells serve crawlers; React owns metadata after mounting.
     document.querySelectorAll('[data-static-metadata]').forEach(node => node.remove());
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content ?? DESCRIPTION;
-    const canonical = `https://supragna2k27.in${pathname.replace(/\/+$/, '') || '/'}`;
+    const canonical = canonicalUrl(pathname);
     for (const [selector, content] of [
       ['meta[property="og:title"]', document.title], ['meta[name="twitter:title"]', document.title],
       ['meta[property="og:description"]', description], ['meta[name="twitter:description"]', description],

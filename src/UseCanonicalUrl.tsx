@@ -1,11 +1,12 @@
+import { canonicalUrl as publicCanonical } from './site/publicUrl';
 // useCanonicalUrl.ts
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const useCanonicalUrl = (baseUrl: string) => {
+const useCanonicalUrl = () => {
   const location = useLocation();
   useEffect(() => {
-    const canonicalUrl = baseUrl + (location.pathname.replace(/\/+$/, '') || '/');
+    const canonicalUrl = publicCanonical(location.pathname);
 
     let canonicalLink: HTMLLinkElement | null = document.querySelector(
       "link[rel='canonical']"
@@ -26,7 +27,7 @@ const useCanonicalUrl = (baseUrl: string) => {
         canonicalLink.parentNode.removeChild(canonicalLink);
       }
     };
-  }, [location.pathname, baseUrl]);
+  }, [location.pathname]);
 };
 
 export default useCanonicalUrl;
