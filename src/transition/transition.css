@@ -29,3 +29,7 @@ body:has(.tx[data-phase="opening"]) .dragon-canvas { visibility: hidden; }
   50% { opacity: 1; }
   100% { opacity: 0; transform: scale(5); }
 }
+
+body:has(.tx-mobile) .dragon-canvas { visibility: hidden; }
+.tx-mobile[data-phase="opening"] .tx-gate { animation-play-state: paused; animation-delay: calc(-1250ms * var(--flight-progress, 0)); }
+.tx-mobile .tx-torii { filter: none; }

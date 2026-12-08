@@ -1,7 +1,8 @@
 import PageMetadata from './site/PageMetadata';
+import { phoneTransition, prepareMobileTransition } from './transition/mobilePlayback';
 import FallbackTransition from './transition/FallbackTransition';
 import { useNavigate, useLocation } from "react-router-dom";
-import { useState, useRef, useLayoutEffect, lazy, Suspense, useCallback, startTransition } from "react";
+import { useState, useRef, useLayoutEffect, useEffect, lazy, Suspense, useCallback, startTransition } from "react";
 
 /** Runs only when the destination and its lazy page have committed inside Suspense. */
 function RouteReady({ route, onReady }: { route: string; onReady: (route: string) => void }) {
@@ -11,7 +12,8 @@ function RouteReady({ route, onReady }: { route: string; onReady: (route: string
 
 const Homepage = lazy(() => import("./home/Home"));
 const Registration = lazy(() => import("./pages/registration/Registration"));
-const PageTransition = lazy(() => import("./transition/FireDragonTransition").catch(() => ({ default: FallbackTransition })));
+const PhonePageTransition = lazy(() => import("./transition/MobileTransition").catch(() => ({ default: FallbackTransition })));
+const DesktopPageTransition = lazy(() => import("./transition/FireDragonTransition").catch(() => ({ default: FallbackTransition })));
 const AboutUs = lazy(() => import("./pages/aboutus/AboutUs"));
 const Contact = lazy(() => import("./pages/contact/ContactPage"));
 const ComingSoon = lazy(() => import("./pages/comingSoon/ComingSoon"));
@@ -79,7 +81,13 @@ const pageList = [
 ];
 
 export default function App() {
+  const PageTransition = phoneTransition() ? PhonePageTransition : DesktopPageTransition;
   useCanonicalUrl("https://supragna2k27.in");
+  useEffect(() => {
+    if (!phoneTransition()) return;
+    const timer = setTimeout(() => { void import('./transition/MobileTransition').catch(() => {}); void prepareMobileTransition().catch(() => {}); }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -119,8 +127,8 @@ export default function App() {
     try {
       await Promise.all([
         preloadRoute(target),
-        // Keep the cover up until the supplied model is ready for its exit flight.
-        import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {}),
+        // Decode phone playback or load the desktop model before the visible exit flight.
+        phoneTransition() ? prepareMobileTransition().catch(() => {}) : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {}),
       ]);
       setDoorPhase("opening");
     } catch {
