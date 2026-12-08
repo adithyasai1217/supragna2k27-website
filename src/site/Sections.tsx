@@ -2,6 +2,7 @@ import { useContext, useRef, useState, type CSSProperties } from 'react';
 import { COMMITTEE, SCHOOLS } from '../data/festival';
 import { useGo, siteHref } from './nav';
 import '../home/home.css';
+import './competitionGrid.css';
 import EventDetails from '../components/EventDetails';
 import { navContext } from '../navigationContext';
 import { DOCUMENT_EVENT_GROUPS } from '../data/documentEvents';
