@@ -1,3 +1,100 @@
+# Runtime reliability audit — 8 December 2026
+
+Branch: `codex/runtime-reliability-fixes`. Baseline fetched from `origin/main`: `c0754a851faaef320f7a6f1be5d588d7bdb3657f`. This section supersedes the historical audit below. No merge, deployment, DNS or hosting-setting mutation is authorized by this audit request or has been performed.
+
+## Confirmed findings and fixes
+
+| Severity | Reproduction / root cause | Rectification and final source location |
+|---|---|---|
+| High | Desktop Contact → Sponsors with an indefinitely stalled GLB stayed in `waiting`; route and decoration were joined with unbounded `Promise.all`. | Independent essential route load (20 s deadline) and decorative preparation (2.5 s budget), existing fallback on decoration failure, closing/opening watchdogs, abortable transaction subscriptions and monotonically increasing request IDs. `src/App.tsx:105`, `src/App.tsx:129`, `src/App.tsx:169`, `src/runtime/loading.ts:1`. Original flight timing remains 650/1500 ms in healthy cases. |
+| High | Mobile Canvas2D returning null threw `Cannot read properties of null (reading clearRect)` and stayed in `closing`. | Validate both contexts before drawing; timed callbacks still complete without Canvas2D. Catch drawing exceptions and switch to the existing transition fallback. RAF/ResizeObserver cleanup remains paired with effect lifetime. `src/transition/MobileTransition.tsx:17`, `src/transition/FireDragonTransition.tsx:40`, `src/dragon/breath.ts:9`. |
+| High | Failed/stalled lazy chunks and render exceptions had no React recovery boundary. | Global boundary in `src/main.tsx:11`; route and transition boundaries in `src/App.tsx:192`; independent decoration boundary in `src/dragon/LazyDragonTrail.tsx:12`. Themed Retry / Reload / Return Home screen in `src/runtime/ErrorBoundary.tsx:3`; bounded lazy route loading in `src/runtime/recoverableLazy.tsx:4`. Failed native module imports can be cached by the browser, so Retry starts a fresh document rather than repeatedly using a rejected import promise. A missing entry bundle itself cannot be repaired by React code that never loaded. |
+| Medium | `/register/?school=engineering` → primary Register retained the school query. | Compare normalized pathname, search and hash, including empty search/hash, and remove only the exact deployment prefix. `src/runtime/location.ts:1`, `src/App.tsx:143`. History cancels stale requests; malformed encoded hashes cannot throw during scrolling. Registration stays closed for every query. |
+| Medium | Mobile playback selected its sheet only at mount, while App selected its component from the current viewport on every render. | Lock desktop/mobile choice per navigation transaction. Resize selects the matching portrait/landscape sheet without resetting the phase clock; generation IDs ignore old orientation results and disposed subscriptions. Decode promises have a 5 s deadline and failed cache entries are evicted. `src/App.tsx:162`, `src/transition/MobileTransition.tsx:36`, `src/transition/mobilePlayback.ts:7`. |
+| Medium | `/schools` worked in React but had no static route shell; old sitemap still advertised parked Gallery. CI overwrote 404 with Home metadata. | Add schools to the shared generated route list, emit a distinct noindex 404 shell, generate sitemap/robots from that list, remove the CI overwrite. `scripts/route-shells.mjs:4`, `scripts/route-shells.mjs:31`, `.github/workflows/pages.yml`. Existing themed not-found screen is retained, now explicitly named `NotFound` in App, separate from Registration Coming Soon. Static noindex is removed when React owns the page, preventing duplicate/persistent robots metadata. |
+| Medium | Canonical/social/structured URLs were independently hardcoded; Twitter's template URL pointed to X rather than the page. | Shared validated `config/site.mjs:1`, `src/site/publicUrl.ts:1`, `src/UseCanonicalUrl.tsx:1`, `src/site/PageMetadata.tsx:1`, `src/home/Home.tsx:1`, `vite.config.ts:13`, route-shell generator and HTML template. `VITE_SITE_URL` controls the full public URL including an optional repository prefix. The intended official domain remains the default. |
+| Medium | A stalled page-decoration model could leave an empty visual indefinitely, and asynchronous drawing/resize exceptions bypass React boundaries. | Existing static dragon fallback appears after 15 s while the original shared model request continues; it clears when the model is ready. Canvas-null, frame and resize errors are isolated; intro drawing errors now retain the existing CSS fallback and working Enter button (`src/intro/Intro.tsx:28`). Model readiness/loss/restoration subscriptions and resources are cleaned up. `src/dragon/DragonTrail.tsx:27`, `src/dragon/DragonTrail.tsx:47`, `src/dragon/DragonTrail.tsx:205`, `src/dragon/DragonTrail.tsx:246`. |
+
+| Low | Direct trailing-slash routes did not mark the active primary link (`/contact/` returned no `aria-current`). | Normalize the active pathname before comparing links. `src/site/SiteNav.tsx:13`. No navigation options or layout were redesigned. |
+
+The first three baseline reproductions are recorded in `audit/runtime-reliability/reproductions.json`. After fixes, bare Register removes the query, Canvas2D-null navigation completes without a page exception, and stalled GLB navigation completes with no transition left mounted.
+
+## Additional Civil Engineering update requested during this audit
+
+The owner supplied `LIST OF EVENTS FOR SUPRAGNA.pdf` on 8 December. Its complete one-page table was extracted and visually inspected. `src/data/officialEvents.ts:10` and `src/data/officialEvents.ts:67` now use this source for all four CE events:
+
+| Event | Confirmed venue | Confirmed date/time |
+|---|---|---|
+| Bridge It | Transportation Lab | 19 February 2027, 11:30 AM; 20 February 2027, 2:00 PM |
+| Seismic Table | Strength of Materials Lab | 19 and 20 February 2027, 2:30 PM on both days |
+| Auto CAD | CE-105 | 20 February 2027, 11:30 AM |
+| Civil Quest | CE-217 | 20 February 2027, 9:30 AM |
+
+Eligibility, themes and faculty contact numbers were checked against the new PDF and preserved. Unspecified team size/prizes are not invented. A source-backed test checks all four venues, schedules, source filename and coordinator phones. This is the only owner-authorized official-content update in the runtime audit; other event facts and fees remain unchanged.
+
+## Validation
+
+- `npm ci`: passed after stopping the workspace's old Vite preview/esbuild process that held an executable open on Windows. The initial EPERM installation attempt was an environment lock, not a source failure.
+- `npm audit`: zero known vulnerabilities, including low severity.
+- ESLint, TypeScript, production build and security checks: passed. Both root-domain and repository-prefixed production artifacts were generated.
+- 80 Node regression tests passed (74 existing + 6 added), covering deadlines/abort, URL identity, site configuration, schools/static 404/sitemap and all existing security/event/dragon checks.
+- The three additional dragon path programs passed: nine hero sizes, six school-row widths and six transition widths. No path, rig, animation, model, texture, eye, claw, fang or original creative asset was changed.
+- Browser results and exact coverage are recorded in `audit/runtime-reliability/browser-results.json`. The final layout sweep injects unavailable WebGL and HTTP 503 model responses deliberately to test independent content availability; actual-model tests are separate. A native static server serves real directory shells and a 404 fallback, rather than a dev server that silently makes all routes succeed.
+- `scripts/runtime-browser.mjs` is an optional repeatable Playwright suite; browser installation stays outside the production dependency tree. Set `PLAYWRIGHT_MODULE` to the installed Playwright module URL and `RUNTIME_BASE_URL` to the production preview. `RUNTIME_FAILURES_ONLY=1` runs only fault injection. Results go to `tmp/runtime-browser.json`.
+
+The completed matrix covers 14 active routes × 8 widths × 3 engines (336 root-route checks), plus 14 routes × 2 widths × 3 engines (84 repository-prefix checks). All passed in the stated graphics-isolation mode. All 21 fault/device checks passed, including actual Chromium WebGL context loss/restoration, Android navigation and WebKit iPhone navigation. Three post-update CE dialog checks passed (root mobile/desktop and prefixed mobile), with no overflow or page exceptions. A first context-loss test incorrectly waited for the intentionally hidden lost canvas to be visible; correcting the assertion to attached verified the existing hide-and-restore behavior. These are desktop browser engines/device emulations, not physical Android/iPhone or 144 Hz hardware certification.
+
+## Measured performance and visual preservation
+
+Fresh Lighthouse baseline/candidate comparison on the same Windows host, sequentially with no other browser workload, default simulated mobile throttling and the Lighthouse desktop preset. One run per variant/mode; differences this small do not establish a statistically significant speedup. Earlier parallel-workload pilot runs were confounded and are not used for this comparison.
+
+| Artifact | Mode | Performance | LCP ms | TBT ms | CLS |
+|---|---|---:|---:|---:|---:|
+| Main baseline | Mobile | 79 | 752 | 894 | 0 |
+| Final candidate | Mobile | 79 | 752 | 929 | 0 |
+| Main baseline | Desktop | 99 | 903 | 0 | 0.000135 |
+| Final candidate | Desktop | 99 | 903 | 0 | 0.000135 |
+
+Accessibility / best practices / SEO were 100 in all four isolated runs. The final artifact was rechecked after the browser suite and CE update; the earlier candidate run scored 81 mobile / 99 desktop, while the final confirmation scored 79 / 99. Both are ordinary single-run variation, not evidence of a speedup. See measurements JSON for final numbers and tool versions. No content was newly hidden, no animation removed, and no extra interaction was added to obtain these scores. The existing intro still covers Home until entry; these initial-load scores do **not** measure high-detail dragon readiness.
+
+Actual cold post-entry readiness, Chromium Pixel 7 emulation at 390×844 CSS pixels, DPR 2.625, CDP 4× CPU throttle, 150 ms latency and 200,000 bytes/s download / 93,750 bytes/s upload, first original dragon pose rendered (not just load-event fired):
+
+| Artifact | Enter button available ms | Enter → rendered dragon ms | GLB request duration ms | Model transfer bytes |
+|---|---:|---:|---:|---:|
+| Main baseline | 4518 | 86396 | 70347 | 11267836 |
+| Final candidate | 4521 | 86780 | 70785 | 11267836 |
+
+No meaningful readiness improvement is claimed: the original high-quality download remains the bottleneck. Both tests had zero page exceptions and renderer DPR 1.25. Screenshots were taken only after timing finished. These software-GPU measurements cannot certify a physical phone's steady-state FPS.
+
+Model review confirmed 11,267,536 bytes, Meshopt geometry and WebP embedded textures: 4096² + 4096² + 2048² = **144 MiB decoded RGBA before mipmaps** (approximately 192 MiB including a full mip chain), before geometry/framebuffers/PMREM. Original SHA-256 remains `cc6e72439d9a0bc48471de037b89e0a424d6464ce923f5e76f1a34763709547a`. Existing shared request cache, adaptive phone DPR/frame budget, hidden-document rendering suspension, off-stage render gating and GPU cleanup were retained. Sprite decoding is now bounded and orientation-correct; keeping both decoded orientation sheets can still cost tens of MiB.
+
+KTX2/Basis could reduce GPU texture memory and transfer size, but requires a separately generated derivative, decoder/transcoder assets, material/normal-map checks and real-device/visual approval. No derivative replaced the original and none is represented as visually approved. Worker decoding / asynchronous shader compilation are follow-up options, not claimed optimizations. The large Three.js chunk still triggers Vite's >500 kB warning.
+
+During rapid full-document replacement, two early WebKit runs reported an intermittent cancelled-request access-control error, and repeated software-GPU contexts stalled a later desktop-width attempt. An isolated eight-width WebKit abort sweep completed without that error. Final layout tests isolate unavailable graphics and wait for page content; real model/context-loss checks are separate Chromium tests. This is not proof of high-detail WebKit rendering on physical iOS.
+
+Before/after mobile screenshots were inspected: original red/ivory/gold model, logo, scale, scene placement and cinematic theme are retained. Petals, countdown and breath frames differ with wall time; this is not a pixel-identical animation comparison. Original model/sprite provenance and all flight/path tests passed. No subjective claim of perfect motion on every device is made.
+
+## Domain, deployment and owner approval
+
+Read-only checks on 8 December 2026: `Resolve-DnsName supragna2k27.in` returned NXDOMAIN. GitHub Pages API returned `cname: null`, workflow publishing, HTTPS enabled and `https://adithyasai1217.github.io/supragna2k27-website/`. Therefore the official domain is **not currently configured**, independently of React/SEO fixes. No DNS or Pages settings were changed.
+
+Owner-approved manual setup options:
+
+1. To use the intended official domain, verify ownership in GitHub first using the account-specific TXT value it supplies. In repository Settings → Pages, set the custom domain to `supragna2k27.in` before pointing DNS at GitHub. Configure apex A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, or the provider's supported ALIAS/ANAME alternative. If using `www`, CNAME it to `adithyasai1217.github.io` (no repository suffix). Remove conflicting records only after reviewing the provider's current records. Avoid wildcard records. Once validated/certificate issued, enforce HTTPS.
+2. For that root-domain build, set Actions variables `SITE_BASE=/` and `VITE_SITE_URL=https://supragna2k27.in`. A workflow-published Pages site does not require a source CNAME file; its Pages custom-domain setting is authoritative.
+3. If the owner instead explicitly wants the repository URL indexed while DNS is pending, set `SITE_BASE=/supragna2k27-website/` and `VITE_SITE_URL=https://adithyasai1217.github.io/supragna2k27-website`. This is an explicit owner choice, not an automatic replacement of the official domain. The code and both build formats were tested without changing repository variables.
+4. GitHub Pages still ignores `_headers` and `.htaccess`. CSP is applied via built HTML; HSTS, X-Frame-Options, frame-ancestors and other response-only headers need a capable host/proxy. No weaker CSP or hosting migration was introduced.
+
+Primary configuration reference: [GitHub custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+Remaining limitations: physical low-end-phone GPU/FPS/refresh-rate testing, subjective cinematic approval, domain ownership/DNS setup, and any compressed model derivative remain unverified or require owner action. Registration and all query-linked registration destinations remain Coming Soon; no payment, Firebase, backend or authentication feature was activated. A browser tab with its main thread permanently blocked or a missing initial application script cannot be repaired by an in-app timeout.
+
+**Release boundary: draft PR only. Fresh owner approval is required before merging or deploying this branch.**
+
+---
+
+# Historical audit (superseded for current runtime status)
+
 # SUPRAGNA 2K27 production audit
 
 Updated 7 December 2026, Asia/Calcutta. Branch: `codex/production-audit-fixes`. Review: [PR #2](https://github.com/adithyasai1217/supragna2k27-website/pull/2).

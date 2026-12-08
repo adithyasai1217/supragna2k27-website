@@ -24,7 +24,8 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
 
   useEffect(() => {
     const cv = ref.current!;
-    const ctx = cv.getContext('2d')!;
+    const ctx = cv.getContext('2d');
+    if (!ctx) { setFailed(true); return; }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduce = motion.matches;
     const PER = 24;
@@ -40,9 +41,10 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     // Decoration must never prevent navigation, reading or registration.
     if (!d3) { setFailed(true); return; }
     const gl = glRef.current!;
-    const onError = () => setFailed(true), onReady = () => setFailed(false);
+    const onError = () => setFailed(true), onReady = () => setFailed(!d3.ready);
     gl.addEventListener('dragonerror', onError);
     gl.addEventListener('dragonready', onReady);
+    const readinessTimer = window.setTimeout(() => { if (!disposed && !d3.ready) setFailed(true); }, 15000);
 
     const build = () => {
       const previousTarget = path ? target() : NaN;
@@ -200,6 +202,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     const frame = (now: number) => {
       raf = 0;
       if (disposed || document.hidden) return;
+      try {
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       if (document.querySelector('.tx-mobile, .tx[data-phase="opening"], .tx[data-phase="waiting"]')) {
@@ -232,6 +235,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         breath.draw(ctx, mouth, W);
       }
       if (!reduce) raf = requestAnimationFrame(frame);
+      } catch { setFailed(true); }
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
     const onMotion = () => { reduce = motion.matches; last = performance.now(); kick(); };
@@ -239,15 +243,16 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     motion.addEventListener('change', onMotion);
     document.addEventListener('visibilitychange', onVisibility);
 
-    const ro = new ResizeObserver(() => { build(); kick(); });
+    const rebuild = () => { try { build(); kick(); } catch { setFailed(true); } };
+    const ro = new ResizeObserver(rebuild);
     ro.observe(document.body);
     ro.observe(cv);
     window.addEventListener('scroll', kick, { passive: true });
-    build();
-    kick();
-    loadDragon().then(() => { if (!disposed) { build(); kick(); } }).catch(() => {});
+    rebuild();
+    loadDragon().then(() => { if (!disposed) rebuild(); }).catch(() => {});
     return () => {
       disposed = true;
+      clearTimeout(readinessTimer);
       cancelAnimationFrame(raf);
       d3.release();
       ro.disconnect();

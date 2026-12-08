@@ -1,3 +1,4 @@
+import { canonicalUrl } from './site/publicUrl';
 import PageMetadata from './site/PageMetadata';
 import DrawingPreloader from "./pages/components/drawingPreloader/DrawingPreloader";
 import useOverlayStore from "./utils/store";
@@ -19,7 +20,7 @@ export default function Supragna2K27Home({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://supragna2k27.in/",
+        item: canonicalUrl('/'),
       },
     ],
   };
@@ -47,7 +48,7 @@ export default function Supragna2K27Home({
           name="description"
           content="The official website of SUPRAGNA2K27. The premier national-level techno-cultural and management festival of Siddhartha Academy of Higher Education (VRSEC)."
         />
-        <link rel="canonical" href="https://supragna2k27.in/" />
+        <link rel="canonical" href={canonicalUrl('/')} />
         {/* Open Graph */}
         <meta
           property="og:title"
@@ -58,10 +59,10 @@ export default function Supragna2K27Home({
           content="The official website of SUPRAGNA2K27. The premier national-level techno-cultural and management festival of Siddhartha Academy of Higher Education (VRSEC)."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://supragna2k27.in/" />
+        <meta property="og:url" content={canonicalUrl('/')} />
         <meta
           property="og:image"
-          content="https://supragna2k27.in/logo2.png"
+          content={canonicalUrl('/logo2.png')}
         />
         <meta property="og:site_name" content="SUPRAGNA2K27" />
         {/* Twitter Card */}
@@ -76,7 +77,7 @@ export default function Supragna2K27Home({
         />
         <meta
           name="twitter:image"
-          content="https://supragna2k27.in/logo2.png"
+          content={canonicalUrl('/logo2.png')}
         />
         <meta name="twitter:url" content="https://x.com/supragna_2k27" />
         <meta name="twitter:site" content="@supragna_2k27" />

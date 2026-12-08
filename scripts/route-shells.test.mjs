@@ -21,3 +21,18 @@ test('each public route has crawler metadata and retains prefixed production ass
     }
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test('repository URL shells, schools, sitemap and noindex 404 agree', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'supragna-url-'));
+  try {
+    await writeFile(join(directory, 'index.html'), '<html><head><meta property="og:url" content="old"></head><body><script src="/repo/assets/app.js"></script></body></html>');
+    await writeRouteShells(directory, 'https://example.com/repo');
+    const school = await readFile(join(directory, 'schools/index.html'), 'utf8');
+    assert(school.includes('https://example.com/repo/schools'));
+    assert((await readFile(join(directory, '404.html'), 'utf8')).includes('name="robots" content="noindex"'));
+    const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');
+    assert(sitemap.includes('https://example.com/repo/schools'));
+    assert(!sitemap.includes('/gallery'));
+    assert((await readFile(join(directory, 'robots.txt'), 'utf8')).includes('https://example.com/repo/sitemap.xml'));
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});

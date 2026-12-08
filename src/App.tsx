@@ -1,3 +1,7 @@
+import { bounded } from './runtime/loading';
+import { routeLocation } from './runtime/location';
+import { ErrorBoundary, RecoveryScreen } from './runtime/ErrorBoundary';
+import { recoverableLazy } from './runtime/recoverableLazy';
 import PageMetadata from './site/PageMetadata';
 import { phoneTransition, prepareMobileTransition } from './transition/mobilePlayback';
 import FallbackTransition from './transition/FallbackTransition';
@@ -10,22 +14,22 @@ function RouteReady({ route, onReady }: { route: string; onReady: (route: string
   return null;
 }
 
-const Homepage = lazy(() => import("./home/Home"));
-const Registration = lazy(() => import("./pages/registration/RegistrationComingSoon"));
+const Homepage = recoverableLazy(() => import("./home/Home"));
+const Registration = recoverableLazy(() => import("./pages/registration/RegistrationComingSoon"));
 const PhonePageTransition = lazy(() => import("./transition/MobileTransition").catch(() => ({ default: FallbackTransition })));
 const DesktopPageTransition = lazy(() => import("./transition/FireDragonTransition").catch(() => ({ default: FallbackTransition })));
-const AboutUs = lazy(() => import("./pages/aboutus/AboutUs"));
-const Contact = lazy(() => import("./pages/contact/ContactPage"));
-const ComingSoon = lazy(() => import("./pages/comingSoon/ComingSoon"));
+const AboutUs = recoverableLazy(() => import("./pages/aboutus/AboutUs"));
+const Contact = recoverableLazy(() => import("./pages/contact/ContactPage"));
+const NotFound = recoverableLazy(() => import("./pages/comingSoon/ComingSoon"));
 
 import useCanonicalUrl from "./UseCanonicalUrl";
 
-const Events = lazy(() => import("./events/EventsHub"));
-const EngineeringPage = lazy(() => import("./EngineeringDepartmentsPage"));
-const SciencePage = lazy(() => import("./ScienceDepartmentsPage"));
-const ManagementPage = lazy(() => import("./ManagementDepartmentsPage"));
-const ArtsCommercePage = lazy(() => import("./ArtsCommerceDepartmentsPage"));
-const LawPage = lazy(() => import("./LawDepartmentsPage"));
+const Events = recoverableLazy(() => import("./events/EventsHub"));
+const EngineeringPage = recoverableLazy(() => import("./EngineeringDepartmentsPage"));
+const SciencePage = recoverableLazy(() => import("./ScienceDepartmentsPage"));
+const ManagementPage = recoverableLazy(() => import("./ManagementDepartmentsPage"));
+const ArtsCommercePage = recoverableLazy(() => import("./ArtsCommerceDepartmentsPage"));
+const LawPage = recoverableLazy(() => import("./LawDepartmentsPage"));
 
 const routeImports = {
   home: () => import("./home/Home"),
@@ -48,19 +52,19 @@ const routeImports = {
 
 const routeCache = new Map<string, Promise<unknown>>();
 function preloadRoute(path: string) {
-  const cleanPath = path.split("?")[0].replace(/^\/|\/$/g, "");
+  const cleanPath = routeLocation(path, import.meta.env.BASE_URL).pathname.slice(1);
   const key = (cleanPath || 'home') as keyof typeof routeImports;
   if (!(key in routeImports)) return Promise.resolve();
-  if (!routeCache.has(key)) routeCache.set(key, routeImports[key]().catch(error => {routeCache.delete(key); throw error}));
+  if (!routeCache.has(key)) routeCache.set(key, bounded<unknown>(routeImports[key](), 20000).catch(error => {routeCache.delete(key); throw error}));
   return routeCache.get(key)!;
 }
 
 import { navContext } from "./navigationContext";
 
-const Brochure = lazy(() => import("./pages/brochure/Brochure"));
-const Sponsors = lazy(() => import("./pages/sponsers/Sponers"));
-const MediaPatners = lazy(() => import("./pages/mediaPartners/MediaPartners"));
-const Gallery = lazy(() => import("./pages/gallery/Gallery"));
+const Brochure = recoverableLazy(() => import("./pages/brochure/Brochure"));
+const Sponsors = recoverableLazy(() => import("./pages/sponsers/Sponers"));
+const MediaPatners = recoverableLazy(() => import("./pages/mediaPartners/MediaPartners"));
+const Gallery = recoverableLazy(() => import("./pages/gallery/Gallery"));
 
 const pageList = [
   "home",
@@ -81,8 +85,8 @@ const pageList = [
 ];
 
 export default function App() {
-  const PageTransition = phoneTransition() ? PhonePageTransition : DesktopPageTransition;
-  useCanonicalUrl("https://supragna2k27.in");
+
+  useCanonicalUrl();
   useEffect(() => {
     if (!phoneTransition()) return;
     const timer = setTimeout(() => { void import('./transition/MobileTransition').catch(() => {}); void prepareMobileTransition().catch(() => {}); }, 1200);
@@ -91,100 +95,107 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const rawPath = location.pathname.split("?")[0].replace(/^\/|\/$/g, "");
+  const rawPath = routeLocation(location.pathname).pathname.slice(1);
   const currentPage = rawPath === ""
       ? "home"
       : pageList.includes(rawPath)
       ? rawPath
-      : "comingSoon";
+      : "notFound";
 
+  type Transaction = { id: number; mobile: boolean; phase: 'closing' | 'waiting' | 'opening'; fallback: boolean; ready: boolean };
+  const [tx, setTx] = useState<Transaction | null>(null);
+  const active = useRef<Transaction | null>(null);
   const [routeError, setRouteError] = useState(false);
-
-  const [doorPhase, setDoorPhase] = useState<
-    "idle" | "closing" | "waiting" | "opening"
-  >("idle");
-  const [doorPLPercentageLoaded, setDoorPLPercentageLoaded] =
-    useState<number>(0);
-
+  const controller = useRef<AbortController | null>(null);
+  const navigationRequest = useRef(0), nextRoute = useRef<string | null>(null), handingOff = useRef(false);
+  const failedTarget = useRef('/'), decoration = useRef<Promise<boolean>>(Promise.resolve(true));
   const isPreloading = false;
-  const nextRoute = useRef<string | null>(null);
-  const handingOff = useRef(false);
-  const navigationRequest = useRef(0);
-
+  const PageTransition = tx?.mobile ? PhonePageTransition : DesktopPageTransition;
+  const clearNavigation = useCallback(() => {
+    controller.current?.abort(); controller.current = null;
+    active.current = null; nextRoute.current = null; handingOff.current = false; setTx(null);
+  }, []);
+  const change = useCallback((id: number, patch: Partial<Transaction>) => {
+    if (active.current?.id !== id) return;
+    active.current = { ...active.current, ...patch }; setTx(active.current);
+  }, []);
+  const fail = useCallback((id: number) => {
+    if (navigationRequest.current !== id) return;
+    clearNavigation(); setRouteError(true);
+  }, [clearNavigation]);
   const revealDestination = useCallback((route: string) => {
-    if (!handingOff.current || route !== nextRoute.current) return;
-    window.scrollTo(0, 0);
-    handingOff.current = false;
-    nextRoute.current = null;
-    setDoorPLPercentageLoaded(0);
-    setDoorPhase("idle");
-  }, []);
-
-  const handleDoorsClosed = useCallback(async () => {
-    const target = nextRoute.current;
-    if (!target) return;
-    setDoorPhase("waiting");
+    if (handingOff.current && route === nextRoute.current) clearNavigation();
+  }, [clearNavigation]);
+  const handleDoorsClosed = useCallback(async (id: number) => {
+    const target = nextRoute.current, signal = controller.current?.signal;
+    if (!target || active.current?.id !== id || active.current.phase !== 'closing') return;
+    change(id, { phase: 'waiting' });
     try {
-      await Promise.all([
-        preloadRoute(target),
-        // Decode phone playback or load the desktop model before the visible exit flight.
-        phoneTransition() ? prepareMobileTransition().catch(() => {}) : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {}),
-      ]);
-      setDoorPhase("opening");
-    } catch {
-      setRouteError(true);
-      setDoorPhase("opening");
-    }
-    setDoorPLPercentageLoaded(100);
-  }, []);
-
-  const handleDoorsOpened = useCallback(() => {
+      await bounded(preloadRoute(target), 20000, signal);
+      const prepared = await decoration.current;
+      if (signal?.aborted || active.current?.id !== id) return;
+      change(id, { phase: 'opening', ready: true, fallback: active.current.fallback || !prepared });
+    } catch { if (!signal?.aborted) fail(id); }
+  }, [change, fail]);
+  const handleDoorsOpened = useCallback((id: number) => {
     const target = nextRoute.current;
-    if (target && !routeError) {
-      // Keep the cover until React Router has committed the destination page.
-      handingOff.current = true;
-      navigate(target, {state:{startAnimation:true}});
-      return;
-    }
-    setDoorPhase("idle");
-    nextRoute.current = null;
-    setDoorPLPercentageLoaded(0);
-  }, [navigate, routeError]);
-
+    if (active.current?.id !== id || !active.current.ready || !target || handingOff.current) return;
+    handingOff.current = true; navigate(target, { state: { startAnimation: true } });
+  }, [navigate]);
   const goToPage = (path: string, { transition = false }: { transition?: boolean } = {}) => {
-    const cleanPath = path.split("?")[0];
-    if (doorPhase !== "idle") return;
-    const request = ++navigationRequest.current;
-    if (location.pathname === cleanPath) {
-      if (path.includes("?") && location.search !== path.slice(path.indexOf("?"))) {
-        navigate(path);
-      }
+    const target = routeLocation(path, import.meta.env.BASE_URL);
+    const current = routeLocation(location.pathname + location.search + location.hash);
+    const id = ++navigationRequest.current;
+    clearNavigation(); setRouteError(false); failedTarget.current = target.href;
+    if (current.pathname === target.pathname) {
+      if (current.href !== target.href || location.pathname !== target.pathname) navigate(target.href);
       return;
     }
-    setRouteError(false);
-    void preloadRoute(path).catch(() => {});
-    if (!transition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      void preloadRoute(path).then(() => {
-        if (request !== navigationRequest.current) return;
-        startTransition(() => navigate(path, { state: { startAnimation: true } }));
-        window.scrollTo(0, 0);
-      }).catch(() => { if (request === navigationRequest.current) setRouteError(true); });
-    } else {
-      nextRoute.current = path;
-      setDoorPhase("closing");
+    const request = new AbortController(); controller.current = request;
+    if (!transition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      void bounded(preloadRoute(target.href), 20000, request.signal).then(() => {
+        if (id === navigationRequest.current && !request.signal.aborted) startTransition(() => navigate(target.href, { state: { startAnimation: true } }));
+      }).catch(() => { if (!request.signal.aborted) fail(id); });
+      return;
     }
+    const mobile = phoneTransition();
+    nextRoute.current = target.href;
+    active.current = { id, mobile, phase: 'closing', fallback: false, ready: false }; setTx(active.current);
+    void preloadRoute(target.href).catch(() => {});
+    const assets = mobile ? prepareMobileTransition() : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon());
+    decoration.current = bounded<unknown>(assets, 2500, request.signal).then(() => true, () => false);
   };
+  useEffect(() => {
+    if (!tx) return;
+    const timer = setTimeout(() => {
+      if (tx.phase === 'closing') { change(tx.id, { fallback: true }); void handleDoorsClosed(tx.id); }
+      else if (tx.phase === 'opening') handleDoorsOpened(tx.id);
+      else fail(tx.id);
+    }, tx.phase === 'closing' ? 4000 : tx.phase === 'opening' ? 6000 : 23000);
+    return () => clearTimeout(timer);
+  }, [tx, change, handleDoorsClosed, handleDoorsOpened, fail]);
+  useLayoutEffect(() => {
+    const href = routeLocation(location.pathname + location.search + location.hash).href;
+    if (!(handingOff.current && nextRoute.current === href)) { ++navigationRequest.current; clearNavigation(); }
+    setRouteError(false);
+    if (!location.hash) { window.scrollTo(0, 0); return; }
+    const frame = requestAnimationFrame(() => {
+      try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch { /* Invalid escaped hashes must not break routing. */ }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.key, location.pathname, location.search, location.hash, clearNavigation]);
+  useEffect(() => () => { controller.current?.abort(); }, []);
 
   return (
     <navContext.Provider value={{ goToPage, preloadPage: path => {void preloadRoute(path).catch(() => {})} }}>
-      {routeError && <div className="route-error" role="alert">This page could not load. <button onClick={() => window.location.reload()}>Reload</button><button onClick={() => {setRouteError(false); setDoorPhase("idle"); nextRoute.current = null; navigate("/")}}>Home</button></div>}
-      {doorPhase !== "idle" && <Suspense fallback={null}><PageTransition
-        phase={doorPhase}
-        onClosed={handleDoorsClosed}
-        onOpened={handleDoorsOpened}
-        percentageLoaded={doorPLPercentageLoaded}
-        targetPageRef={nextRoute}
-      /></Suspense>}
+      {routeError && <div className="route-recovery"><RecoveryScreen onRetry={() => window.location.assign(import.meta.env.BASE_URL.replace(/\/$/, '') + failedTarget.current)} /></div>}
+      {tx && <ErrorBoundary key={tx.id} fallback={<FallbackTransition phase={tx.phase} onClosed={() => void handleDoorsClosed(tx.id)} onOpened={() => handleDoorsOpened(tx.id)} />}>
+        <Suspense fallback={<div className="page-loading transition-fallback" role="status">Loading…</div>}>
+          {tx.fallback ? <FallbackTransition phase={tx.phase} onClosed={() => void handleDoorsClosed(tx.id)} onOpened={() => handleDoorsOpened(tx.id)} /> : <PageTransition
+            phase={tx.phase} onFailure={() => change(tx.id, { fallback: true })} onClosed={() => void handleDoorsClosed(tx.id)} onOpened={() => handleDoorsOpened(tx.id)} percentageLoaded={tx.ready ? 100 : 0} targetPageRef={nextRoute} />}
+        </Suspense>
+      </ErrorBoundary>}
+      <ErrorBoundary resetKey={location.key} onError={clearNavigation}>
       <Suspense fallback={<PageMetadata><title>SUPRAGNA2K27</title><div className="page-loading" role="status">Loading…</div></PageMetadata>}>
       <h1 style={{ display: "none" }}>SUPRAGNA2K27</h1>
 
@@ -297,11 +308,11 @@ export default function App() {
       {!isPreloading && currentPage === "contact" && <Contact />}
       {!isPreloading && currentPage === "brochure" && <Brochure />}
       {!isPreloading && currentPage === "gallery" && <Gallery />}
-      {!isPreloading && currentPage === "comingSoon" && <ComingSoon />}
+      {!isPreloading && currentPage === "notFound" && <NotFound />}
       {!isPreloading && currentPage === "sponsors" && <Sponsors />}
       {!isPreloading && currentPage === "mediaPartners" && <MediaPatners />}
-      <RouteReady route={location.pathname + location.search} onReady={revealDestination} />
-    </Suspense>
+      <RouteReady route={routeLocation(location.pathname + location.search + location.hash).href} onReady={revealDestination} />
+    </Suspense></ErrorBoundary>
     </navContext.Provider>
   );
 }

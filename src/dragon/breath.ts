@@ -6,7 +6,8 @@ type P = { x: number; y: number; vx: number; vy: number; age: number; life: numb
 function sprite(stops: [number, string][]) {
   const c = document.createElement('canvas');
   c.width = c.height = 64;
-  const g = c.getContext('2d')!;
+  const g = c.getContext('2d');
+  if (!g) return c;
   const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   stops.forEach(([o, col]) => r.addColorStop(o, col));
   g.fillStyle = r;

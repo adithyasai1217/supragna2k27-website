@@ -20,15 +20,17 @@ test('the public catalogue contains all 29 document events with valid registrati
 });
 
 test('all seven supplied documents are represented with complete event lists', () => {
-  const expected = { mba: ['Corporate Chanakya', 'What’s Your Worth', 'Market Mania', 'Next-Gen Manager', 'Inter-Premier League (IPL) - Auction Arena', 'Chitralahari'], mca: ['MedhaX', 'Debug Quest', 'Code Storm', 'StartUp Spark'], ce: ['Bridge It', 'Seismic Table', 'Auto CAD', 'CIVIL QUEST'], eee: ['Circuit Warriors', 'IOT Race to Innovation', 'The Mystery Quest', 'Lens & Legends'], eie: ['CIRCUITRIX', 'REVERSE X', 'TECH RUSH', 'REEL ROULETTE'], me: ['Technical Quiz', '2D Drafting (AutoCAD)', 'Screw It', 'JAM (Just A Minute)', 'Lathe War'] };
+  const expected = { mba: ['Corporate Chanakya', 'What’s Your Worth', 'Market Mania', 'Next-Gen Manager', 'Inter-Premier League (IPL) - Auction Arena', 'Chitralahari'], mca: ['MedhaX', 'Debug Quest', 'Code Storm', 'StartUp Spark'], ce: ['Bridge It', 'Seismic Table', 'Auto CAD', 'Civil Quest'], eee: ['Circuit Warriors', 'IOT Race to Innovation', 'The Mystery Quest', 'Lens & Legends'], eie: ['CIRCUITRIX', 'REVERSE X', 'TECH RUSH', 'REEL ROULETTE'], me: ['Technical Quiz', '2D Drafting (AutoCAD)', 'Screw It', 'JAM (Just A Minute)', 'Lathe War'] };
   for (const [id,names] of Object.entries(expected)) assert.deepEqual(departments[id].events.map(e=>e.name),names);
   const events=[...Object.values(departments).flatMap(d=>d.events),...Object.values(central)];
   assert.equal(events.length,29);
   assert.equal(new Set(events.map(e=>e.sourceDocument)).size,7);
   assert.equal(new Set(events.map(e=>e.id)).size,29);
   for(const e of events){
-    assert.equal(e.schedule,'To be announced');
-    assert.equal(e.venue,'To be announced');
+    if (!e.id.startsWith('ce-')) {
+      assert.equal(e.schedule,'To be announced');
+      assert.equal(e.venue,'To be announced');
+    }
     assert.equal(e.prizePool,'To be announced');
     for(const c of e.coordinators) assert(!c.contact || /^[6-9]\d{9}$/.test(c.contact),`${e.id}: malformed coordinator phone`);
   }
@@ -68,4 +70,16 @@ test('the actual public school and central exports use the supplied lists', () =
   assert.equal(CENTRAL_EVENTS.length,7);
   assert.equal(CENTRAL_EVENTS.find(e=>e.id==='gatequest').eligibility,central.gatequest.eligibility);
   assert.deepEqual(CENTRAL_EVENTS.find(e=>e.id==='robo-war').rules,central['robo-war'].rules);
+});
+
+test('Civil Engineering uses the latest supplied PDF venues and both-day timings', () => {
+  const events = departments.ce.events;
+  assert.deepEqual(events.map(e => e.venue), ['Transportation Lab', 'Strength of Materials Lab', 'CE-105', 'CE-217']);
+  assert.deepEqual(events.map(e => e.schedule), [
+    '19 February 2027, 11:30 AM & 20 February 2027, 2:00 PM',
+    '19 February 2027, 2:30 PM & 20 February 2027, 2:30 PM',
+    '20 February 2027, 11:30 AM', '20 February 2027, 9:30 AM',
+  ]);
+  assert(events.every(e => e.sourceDocument === 'LIST OF EVENTS FOR SUPRAGNA.pdf'));
+  assert.deepEqual(events.map(e => e.coordinators[0].contact), ['9959032163', '9030206395', '9440174488', '9441009894']);
 });

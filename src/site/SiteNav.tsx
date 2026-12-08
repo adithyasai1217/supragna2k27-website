@@ -9,6 +9,7 @@ export default function SiteNav() {
   const go = useGo(true);
   const goDirect = useGo();
   const { pathname } = useLocation();
+  const activePath = pathname.replace(/\/+$/, '') || '/';
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export default function SiteNav() {
         </a>
         <nav className="sn-direct" aria-label="Primary">
           {LINKS.map(link => (
-            <a key={link.href} href={siteHref(link.href)} onClick={go(link.href)} aria-current={pathname === link.href ? 'page' : undefined}>
+            <a key={link.href} href={siteHref(link.href)} onClick={go(link.href)} aria-current={activePath === link.href ? 'page' : undefined}>
               <span className="kanji" aria-hidden="true">{link.kanji}</span>
               <span>{link.label}</span>
             </a>

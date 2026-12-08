@@ -29,7 +29,8 @@ export default function Intro({ onEnter, onDone }: { onEnter: () => void; onDone
       if (disposed || document.hidden) return;
       const time = motion.matches ? 2 : (now - start) / 1000;
       const out = leaveAt.current ? Math.min(1, (now - leaveAt.current) / 1300) : 0;
-      stage?.draw(time, out, motion.matches);
+      try { stage?.draw(time, out, motion.matches); }
+      catch { canvas.parentElement?.classList.add('in-no-gl'); return; }
       // Once the sun and gate settle, only resize, preference changes or Enter need a frame.
       if ((!motion.matches && time < 1.8) || (leaveAt.current && out < 1)) kick();
     };

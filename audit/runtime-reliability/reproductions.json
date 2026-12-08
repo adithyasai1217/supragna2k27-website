@@ -1,0 +1,38 @@
+{
+  "before": [
+    {
+      "case": "remove-query",
+      "url": "http://127.0.0.1:5184/register/?school=engineering"
+    },
+    {
+      "case": "canvas2d-null",
+      "url": "http://127.0.0.1:5184/contact/",
+      "phase": "closing",
+      "errors": [
+        "Cannot read properties of null (reading 'clearRect')"
+      ]
+    },
+    {
+      "case": "stalled-glb",
+      "url": "http://127.0.0.1:5184/contact/",
+      "phase": "waiting"
+    }
+  ],
+  "after": [
+    {
+      "case": "remove-query",
+      "url": "http://127.0.0.1:5184/register"
+    },
+    {
+      "case": "canvas2d-null",
+      "url": "http://127.0.0.1:5184/sponsors",
+      "phase": null,
+      "errors": []
+    },
+    {
+      "case": "stalled-glb",
+      "url": "http://127.0.0.1:5184/sponsors",
+      "phase": null
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "tools": {
+    "lighthouse": "13.7.0",
+    "playwright": "1.65.2"
+  },
+  "baseline": "c0754a851faaef320f7a6f1be5d588d7bdb3657f",
+  "lighthouse": [
+    {
+      "version": "before",
+      "mobile": true,
+      "scores": {
+        "performance": 0.79,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 752.2149999999999,
+        "largest-contentful-paint": 752.2149999999999,
+        "total-blocking-time": 894.0000000000001,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2762.362770872949
+      }
+    },
+    {
+      "version": "before",
+      "mobile": false,
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 486.748,
+        "largest-contentful-paint": 903.4960000000001,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.000135424704218107,
+        "speed-index": 954.2658033042776
+      }
+    },
+    {
+      "version": "after",
+      "mobile": true,
+      "scores": {
+        "performance": 0.79,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 751.617,
+        "largest-contentful-paint": 751.617,
+        "total-blocking-time": 929.1915000000001,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2919.290951029924
+      }
+    },
+    {
+      "version": "after",
+      "mobile": false,
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 526.207,
+        "largest-contentful-paint": 903.414,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.000135424704218107,
+        "speed-index": 951.7959014741928
+      }
+    }
+  ],
+  "postEntryReadiness": [
+    {
+      "version": "before",
+      "initialUntilEnterButtonMs": 4517.800000000745,
+      "entryToRenderedMs": 86396.29999999702,
+      "modelRequest": [
+        {
+          "duration": 70346.5,
+          "encodedBodySize": 11267536,
+          "transferSize": 11267836
+        }
+      ],
+      "dpr": 2.625,
+      "rendererRatio": 1.25,
+      "errors": []
+    },
+    {
+      "version": "after",
+      "initialUntilEnterButtonMs": 4521.10000000149,
+      "entryToRenderedMs": 86780.30000000075,
+      "modelRequest": [
+        {
+          "duration": 70784.59999999776,
+          "encodedBodySize": 11267536,
+          "transferSize": 11267836
+        }
+      ],
+      "dpr": 2.625,
+      "rendererRatio": 1.25,
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "Single-run software-GPU measurements; not physical phone FPS",
+    "Original 11,267,536-byte GLB and 144 MiB decoded textures unchanged",
+    "No high-detail readiness improvement claimed"
+  ]
+}

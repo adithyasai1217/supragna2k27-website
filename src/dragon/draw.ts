@@ -24,7 +24,8 @@ function grain(ctx: CanvasRenderingContext2D) {
   if (GRAIN) return GRAIN;
   const c = document.createElement('canvas');
   c.width = c.height = 96;
-  const g = c.getContext('2d')!;
+  const g = c.getContext('2d');
+  if (!g) return 'transparent';
   const img = g.createImageData(96, 96);
   for (let i = 0; i < img.data.length; i += 4) {
     const v = 200 + Math.random() * 55;
