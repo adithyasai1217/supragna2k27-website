@@ -1,0 +1,15 @@
+.ce-grid.ce-grid-compact { margin-top: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ce-grid-compact .ce-card { min-height: 220px; padding: 20px; gap: 8px; }
+.ce-grid-compact .ce-category { position: relative; color: var(--gold-hi); font-size: 11px; letter-spacing: 0.08em; overflow-wrap: anywhere; }
+.ce-grid-compact .ce-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+@media (max-width: 1000px) {
+  .ce-grid.ce-grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ce-grid-compact .ce-card { padding: 14px; min-height: 0; }
+  .ce-grid-compact .ce-card .h-md { font-size: 23px; }
+  .ce-grid-compact .ce-card p { font-size: 14px; }
+  .ce-grid-compact .ce-category { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .ce-grid-compact .ce-go { font-size: 11px; letter-spacing: 0.08em; }
+}
+@media (max-width: 359px) {
+  .ce-grid.ce-grid-compact { grid-template-columns: 1fr; }
+}
