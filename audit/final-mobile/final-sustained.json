@@ -1,0 +1,26 @@
+{
+  "description": "60 seconds active scripted scroll plus eight transitions; Intel laptop GPU under mobile emulation. GC heap/count trend is a smoke test, not proof of no native/driver leak.",
+  "rows": [
+    {
+      "heap": 39600000,
+      "canvases": 2,
+      "models": 1
+    },
+    {
+      "heap": 39600000,
+      "canvases": 2,
+      "models": 1
+    },
+    {
+      "heap": 39600000,
+      "canvases": 2,
+      "models": 1
+    },
+    {
+      "heap": 39600000,
+      "canvases": 2,
+      "models": 1
+    }
+  ],
+  "errors": []
+}

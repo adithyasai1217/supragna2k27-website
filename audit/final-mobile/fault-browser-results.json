@@ -1,0 +1,86 @@
+[
+  {
+    "case": "trailing-slash-active-navigation",
+    "status": "pass"
+  },
+  {
+    "case": "query-add-change-remove-hash-history",
+    "status": "pass"
+  },
+  {
+    "case": "Canvas2D-null",
+    "status": "pass"
+  },
+  {
+    "case": "WebGL-unavailable",
+    "status": "pass"
+  },
+  {
+    "case": "failed-GLB",
+    "status": "pass"
+  },
+  {
+    "case": "stalled-GLB",
+    "status": "pass"
+  },
+  {
+    "case": "stalled-transition-chunk",
+    "status": "pass"
+  },
+  {
+    "case": "intro-drawing-exception",
+    "status": "pass"
+  },
+  {
+    "case": "transition-drawing-exception",
+    "status": "pass"
+  },
+  {
+    "case": "sprite-decode-failure",
+    "status": "pass"
+  },
+  {
+    "case": "sprite-decode-stall",
+    "status": "pass"
+  },
+  {
+    "case": "rotation-both-directions-without-restart",
+    "status": "pass"
+  },
+  {
+    "case": "rapid-clicks-and-back-mid-transition",
+    "status": "pass"
+  },
+  {
+    "case": "failed-route-chunk-and-Retry-recovery",
+    "status": "pass"
+  },
+  {
+    "case": "stalled-route-chunk-deadline",
+    "status": "pass"
+  },
+  {
+    "case": "reduced-motion-no-transition",
+    "status": "pass"
+  },
+  {
+    "case": "render-exception-recovery",
+    "status": "pass"
+  },
+  {
+    "case": "WebGL-context-loss-restoration",
+    "status": "pass"
+  },
+  {
+    "case": "invalid-route-noindex",
+    "status": "pass"
+  },
+  {
+    "case": "Android-device-navigation",
+    "status": "pass"
+  },
+  {
+    "case": "iPhone-device-navigation",
+    "status": "pass"
+  }
+]

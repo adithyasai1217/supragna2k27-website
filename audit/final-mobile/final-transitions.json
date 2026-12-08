@@ -1,0 +1,26 @@
+[
+  {
+    "version": "before",
+    "mobile": false,
+    "phase": "opening",
+    "errors": []
+  },
+  {
+    "version": "before",
+    "mobile": true,
+    "phase": "opening",
+    "errors": []
+  },
+  {
+    "version": "after",
+    "mobile": false,
+    "phase": "opening",
+    "errors": []
+  },
+  {
+    "version": "after",
+    "mobile": true,
+    "phase": "opening",
+    "errors": []
+  }
+]

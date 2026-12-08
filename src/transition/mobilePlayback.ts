@@ -3,8 +3,10 @@ import portrait from '../../public/images/transition/portrait.json';
 import landscape from '../../public/images/transition/landscape.json';
 
 export const phoneTransition = () => window.innerWidth <= 760 || (window.matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth, window.innerHeight) <= 760);
+let desired = '';
 const cache = new Map<string, Promise<{ image: HTMLImageElement; fireImage: HTMLImageElement }>>();
 export function prepareMobileTransition(name: 'landscape' | 'portrait' = window.innerWidth > window.innerHeight ? 'landscape' : 'portrait') {
+  desired = name;
   if (!cache.has(name)) {
     const image = new Image(), fireImage = new Image();
     image.src = `${import.meta.env.BASE_URL}images/transition/${name}.webp`;
@@ -17,6 +19,7 @@ export function prepareMobileTransition(name: 'landscape' | 'portrait' = window.
       context?.getImageData(0, 0, 1, 1);
       context?.drawImage(fireImage, 0, 0, 2, 2);
       context?.getImageData(0, 0, 1, 1);
+      if (desired === name) for (const key of cache.keys()) if (key !== name) cache.delete(key);
       return { image, fireImage };
     }).catch(error => { cache.delete(name); throw error; }));
   }

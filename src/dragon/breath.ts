@@ -1,3 +1,4 @@
+import { particleBudget } from './graphicsQuality';
 import type { Mouth } from './draw';
 
 // Fire breath: inhale pulls smoke into the mouth while the throat glows, exhale is a fire jet, then smoke drifts.
@@ -53,7 +54,7 @@ export class Breath {
     if (ph < 1.7) {
       // inhale: smoke wisps drawn toward the mouth, throat starts to glow
       this.glow = Math.min(1, ph / 1.7) * 0.8;
-      if (rnd() < dt * 26) {
+      if (rnd() < dt * 26 * particleBudget()) {
         const a = m.dir + (rnd() - 0.5) * 1.4, d = W * (3 + rnd() * 3);
         const x = m.x + Math.cos(a) * d, y = m.y + Math.sin(a) * d;
         const life = 0.7 + rnd() * 0.4;
@@ -62,7 +63,7 @@ export class Breath {
     } else if (ph < 3.1) {
       // exhale: fire jet
       this.glow = 1;
-      const n = Math.round(dt * (W > 34 ? 220 : 130));
+      const n = Math.round(dt * (W > 34 ? 220 : 130) * (mode === 'fire' ? 1 : particleBudget()));
       for (let i = 0; i < n; i++) {
         const sp = W * (12 + rnd() * 8) * (mode === 'fire' ? 2.6 : 1), a = (rnd() - 0.5) * 0.32;
         const vx = sp * (cos * Math.cos(a) - sin * Math.sin(a)), vy = sp * (sin * Math.cos(a) + cos * Math.sin(a));

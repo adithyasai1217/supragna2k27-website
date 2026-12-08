@@ -75,7 +75,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, onFail
         if (d3?.ready) {
           // Upload/compile the exact model outside the viewport, behind the fire cover.
           d3.setSpine(flight.path.spine(flight.start - body, flight.start, W * 0.22).map(p => ({ ...p, z: 0 })));
-          d3.render();
+          d3.render(now);
           prepared = true;
         } else if (!d3 || ['failed', 'lost', 'unavailable'].includes(glCv.current?.dataset.dragonState ?? '')) prepared = true;
         if (prepared) root.current?.setAttribute('data-flight-ready', 'true');
@@ -106,7 +106,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, onFail
         const hx = spine[spine.length - 1].x;
         wipe = hx / vw - 0.04;
         d3?.setSpine(spine.map(p => ({ ...p, z: 0 })));
-        d3?.render();
+        d3?.render(now);
         const mouth = d3?.mouth(W) ?? null;
         breath.update(dt, t, mouth, W, 'fire');
         breath.draw(ctx, mouth, W);
@@ -131,7 +131,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, onFail
     <div ref={root} className="tx" data-phase={phase} aria-hidden="true">
       <canvas ref={fireCv} className="tx-fire" />
       <div className="tx-gate">
-        <img src="/images/torii.svg" alt="" className="tx-torii" />
+        <img src={`${import.meta.env.BASE_URL}images/torii.svg`} alt="" className="tx-torii" />
         <p className="tx-label"><span className="kanji">{kanji}</span> {label}</p>
       </div>
       <canvas ref={glCv} className="tx-dragon" />

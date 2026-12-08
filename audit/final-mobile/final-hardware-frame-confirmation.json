@@ -1,0 +1,92 @@
+[
+  {
+    "name": "low-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "low",
+    "finalRenderTier": "low",
+    "ratio": 1,
+    "submittedDraws": 494,
+    "elapsedMs": 16511,
+    "effectiveDrawFps": 29.919447640966627,
+    "visibleSampleFps": 29.97197346902252,
+    "drawFrameP50": 33.399999998509884,
+    "drawFrameP95": 43,
+    "uiFrameP50": 16.69999999999891,
+    "uiFrameP95": 16.700000000000728,
+    "submissionP95": 1,
+    "longTaskCount": 0,
+    "longTaskMs": 0,
+    "model": [
+      {
+        "name": "red-dragon-low.glb?v=43adbdbff833",
+        "bytes": 4201476
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "balanced-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "balanced",
+    "finalRenderTier": "balanced",
+    "ratio": 1.25,
+    "submittedDraws": 486,
+    "elapsedMs": 16532.5,
+    "effectiveDrawFps": 29.39664297595645,
+    "visibleSampleFps": 59.63285831969497,
+    "drawFrameP50": 16.69999999552965,
+    "drawFrameP95": 19.19999999552965,
+    "uiFrameP50": 16.69999999999891,
+    "uiFrameP95": 16.700000000000728,
+    "submissionP95": 1.1999999955296516,
+    "longTaskCount": 0,
+    "longTaskMs": 0,
+    "model": [
+      {
+        "name": "red-dragon-balanced.glb?v=8ec38148363b",
+        "bytes": 6928396
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "high-desktop",
+    "width": 1440,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "high",
+    "finalRenderTier": "high",
+    "ratio": 1.5,
+    "submittedDraws": 160,
+    "elapsedMs": 16514.89999999851,
+    "effectiveDrawFps": 9.688220939879407,
+    "visibleSampleFps": 57.89186237028946,
+    "drawFrameP50": 16.600000001490116,
+    "drawFrameP95": 27.5,
+    "uiFrameP50": 16.69999999999891,
+    "uiFrameP95": 16.799999999999272,
+    "submissionP95": 1.2000000029802322,
+    "longTaskCount": 0,
+    "longTaskMs": 0,
+    "model": [
+      {
+        "name": "red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  }
+]

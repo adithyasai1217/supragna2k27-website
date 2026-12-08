@@ -1,0 +1,152 @@
+[
+  {
+    "name": "before-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium software GPU, no CPU/network throttle; hints forced only for tier comparison",
+    "asset": "original",
+    "finalRenderTier": "legacy",
+    "ratio": 1,
+    "submittedDraws": 17,
+    "elapsedMs": 18098.30000000447,
+    "effectiveDrawFps": 0.9393147422683789,
+    "visibleSampleFps": null,
+    "drawFrameP50": null,
+    "drawFrameP95": null,
+    "uiFrameP50": 916.6000000000022,
+    "uiFrameP95": 1483.2999999999993,
+    "submissionP95": 3.1999999955296516,
+    "longTaskCount": 17,
+    "longTaskMs": 18000,
+    "model": [
+      {
+        "name": "red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "low-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium software GPU, no CPU/network throttle; hints forced only for tier comparison",
+    "asset": "low",
+    "finalRenderTier": "low",
+    "ratio": 1,
+    "submittedDraws": 16,
+    "elapsedMs": 16760.80000000447,
+    "effectiveDrawFps": 0.9546083719151671,
+    "visibleSampleFps": null,
+    "drawFrameP50": null,
+    "drawFrameP95": null,
+    "uiFrameP50": 899.8999999999978,
+    "uiFrameP95": 1433.2000000000007,
+    "submissionP95": 4.5,
+    "longTaskCount": 15,
+    "longTaskMs": 14961,
+    "model": [
+      {
+        "name": "red-dragon-low.glb",
+        "bytes": 4201476
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "balanced-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium software GPU, no CPU/network throttle; hints forced only for tier comparison",
+    "asset": "balanced",
+    "finalRenderTier": "balanced",
+    "ratio": 1,
+    "submittedDraws": 17,
+    "elapsedMs": 18440,
+    "effectiveDrawFps": 0.9219088937093276,
+    "visibleSampleFps": 4.340277777805849,
+    "drawFrameP50": 230.39999999850988,
+    "drawFrameP95": 230.39999999850988,
+    "uiFrameP50": 983.2999999999993,
+    "uiFrameP95": 1533.199999999997,
+    "submissionP95": 9.5,
+    "longTaskCount": 17,
+    "longTaskMs": 18309,
+    "model": [
+      {
+        "name": "red-dragon-balanced.glb",
+        "bytes": 6928396
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "before-desktop",
+    "width": 1440,
+    "simulation": "Headless Chromium software GPU, no CPU/network throttle; hints forced only for tier comparison",
+    "asset": "original",
+    "finalRenderTier": "legacy",
+    "ratio": 1,
+    "submittedDraws": 12,
+    "elapsedMs": 17499.79999999702,
+    "effectiveDrawFps": 0.68572212253866,
+    "visibleSampleFps": null,
+    "drawFrameP50": null,
+    "drawFrameP95": null,
+    "uiFrameP50": 1483.2000000000007,
+    "uiFrameP95": 2116.600000000002,
+    "submissionP95": 2.1999999955296516,
+    "longTaskCount": 11,
+    "longTaskMs": 15032,
+    "model": [
+      {
+        "name": "red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "high-desktop",
+    "width": 1440,
+    "simulation": "Headless Chromium software GPU, no CPU/network throttle; hints forced only for tier comparison",
+    "asset": "high",
+    "finalRenderTier": "high",
+    "ratio": 1,
+    "submittedDraws": 12,
+    "elapsedMs": 17518,
+    "effectiveDrawFps": 0.6850097043041443,
+    "visibleSampleFps": null,
+    "drawFrameP50": null,
+    "drawFrameP95": null,
+    "uiFrameP50": 1433.2999999999993,
+    "uiFrameP95": 2183.2000000000007,
+    "submissionP95": 1.8999999985098839,
+    "longTaskCount": 12,
+    "longTaskMs": 17480,
+    "model": [
+      {
+        "name": "red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  }
+]

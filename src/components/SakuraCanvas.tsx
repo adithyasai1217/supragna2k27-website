@@ -1,3 +1,4 @@
+import { particleBudget } from '../dragon/graphicsQuality';
 import React, { useEffect, useRef } from 'react';
 
 interface Petal {
@@ -109,7 +110,8 @@ export const SakuraCanvas: React.FC<{ paused?: boolean }> = ({ paused = false })
 
       const gentleSway = Math.sin(tick) * 0.35 + 0.15;
 
-      for (let i = 0; i < petals.length; i++) {
+      const activePetals = Math.max(1, Math.round(PETAL_COUNT * particleBudget()));
+      for (let i = 0; i < activePetals; i++) {
         const p = petals[i];
         p.y += p.speedY * step;
         p.x += (p.speedX + gentleSway) * step;

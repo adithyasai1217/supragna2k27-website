@@ -1,6 +1,14 @@
-# Runtime reliability audit — 8 December 2026
+# Final targeted mobile optimization — 8 December 2026
 
-Branch: `codex/runtime-reliability-fixes`. Baseline fetched from `origin/main`: `c0754a851faaef320f7a6f1be5d588d7bdb3657f`. This section supersedes the historical audit below. No merge, deployment, DNS or hosting-setting mutation is authorized by this audit request or has been performed.
+Current work: `codex/final-mobile-optimization`, based on fetched main `ac3285879735ab8a642577b3c12d81f1c6fe9c7d` (merged/deployed PR #21). This branch is **not merged or deployed**. Fresh owner approval is required before either action. DNS and hosting settings were inspected only.
+
+The current report and evidence are in [audit/final-mobile/REPORT.md](audit/final-mobile/REPORT.md). Earlier audit sections below are historical evidence, including their test counts, measurements and release status. Registration remains Coming Soon; no backend, Firebase or gateway was added. Official event data, schedules, venues and fees are unchanged.
+
+# Historical runtime reliability audit — 8 December 2026
+
+Historical snapshot: PR #21 was subsequently merged and deployed as `ac3285879735ab8a642577b3c12d81f1c6fe9c7d` with owner approval. The original approval/deployment statements and 80-test count below describe that earlier audit, not the current branch.
+
+Branch at that time: `codex/runtime-reliability-fixes`. Baseline fetched from `origin/main`: `c0754a851faaef320f7a6f1be5d588d7bdb3657f`. This section supersedes the historical audit below. No merge, deployment, DNS or hosting-setting mutation is authorized by this audit request or has been performed.
 
 ## Confirmed findings and fixes
 

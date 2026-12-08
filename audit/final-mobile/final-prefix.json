@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "route": "events",
+      "status": 200,
+      "canonical": "https://adithyasai1217.github.io/supragna2k27-website/events",
+      "og": "https://adithyasai1217.github.io/supragna2k27-website/events"
+    },
+    {
+      "route": "aboutus",
+      "status": 200,
+      "canonical": "https://adithyasai1217.github.io/supragna2k27-website/aboutus",
+      "og": "https://adithyasai1217.github.io/supragna2k27-website/aboutus"
+    },
+    {
+      "route": "register",
+      "status": 200,
+      "canonical": "https://adithyasai1217.github.io/supragna2k27-website/register",
+      "og": "https://adithyasai1217.github.io/supragna2k27-website/register"
+    },
+    {
+      "route": "school-of-engineering",
+      "status": 200,
+      "canonical": "https://adithyasai1217.github.io/supragna2k27-website/school-of-engineering",
+      "og": "https://adithyasai1217.github.io/supragna2k27-website/school-of-engineering"
+    }
+  ],
+  "model": [
+    "http://127.0.0.1:5192/supragna2k27-website/models/red-chinese-dragon.glb?v=face-6"
+  ],
+  "errors": [],
+  "failed": [],
+  "robots": "User-agent: *\nAllow: /\nSitemap: https://adithyasai1217.github.io/supragna2k27-website/sitemap.xml\n",
+  "sitemap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://adithyasai1217.github.io/supragna2k27-website/</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/schools</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/events</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/aboutus</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/register</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/contact</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/sponsors</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/mediaPartners</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/brochure</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/school-of-engineering</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/school-of-science</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/school-of-management</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/school-of-arts-and-commerce</loc></url><url><loc>https://adithyasai1217.github.io/supragna2k27-website/school-of-law</loc></url></urlset>",
+  "notFound": 404
+}

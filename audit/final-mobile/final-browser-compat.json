@@ -1,0 +1,152 @@
+[
+  {
+    "name": "chromium-android",
+    "states": [
+      {
+        "state": "ready",
+        "asset": "balanced",
+        "tier": "balanced"
+      },
+      {
+        "state": "ready",
+        "asset": "balanced",
+        "tier": "balanced"
+      }
+    ],
+    "nav": [
+      {
+        "route": "Contact",
+        "ms": 5569
+      },
+      {
+        "route": "Sponsors",
+        "ms": 2481
+      },
+      {
+        "route": "About",
+        "ms": 2634
+      },
+      {
+        "route": "Events",
+        "ms": 4519
+      },
+      {
+        "route": "Contact",
+        "ms": 3772
+      },
+      {
+        "route": "Events",
+        "ms": 2502
+      }
+    ],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:5190/models/adaptive/red-dragon-balanced.glb?v=8ec38148363b",
+        "bytes": 6928396
+      }
+    ],
+    "canvases": 2,
+    "errors": [],
+    "status": "pass"
+  },
+  {
+    "name": "firefox",
+    "states": [
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      },
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      }
+    ],
+    "nav": [
+      {
+        "route": "Contact",
+        "ms": 5196
+      },
+      {
+        "route": "Sponsors",
+        "ms": 4167
+      },
+      {
+        "route": "About",
+        "ms": 5528
+      },
+      {
+        "route": "Events",
+        "ms": 7397
+      },
+      {
+        "route": "Contact",
+        "ms": 6317
+      },
+      {
+        "route": "Events",
+        "ms": 5404
+      }
+    ],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "canvases": 2,
+    "errors": [],
+    "status": "pass"
+  },
+  {
+    "name": "webkit-iphone",
+    "states": [
+      {
+        "state": "ready",
+        "asset": "balanced",
+        "tier": "balanced"
+      },
+      {
+        "state": "ready",
+        "asset": "balanced",
+        "tier": "balanced"
+      }
+    ],
+    "nav": [
+      {
+        "route": "Contact",
+        "ms": 6851
+      },
+      {
+        "route": "Sponsors",
+        "ms": 4077
+      },
+      {
+        "route": "About",
+        "ms": 5021
+      },
+      {
+        "route": "Events",
+        "ms": 7591
+      },
+      {
+        "route": "Contact",
+        "ms": 6882
+      },
+      {
+        "route": "Events",
+        "ms": 4609
+      }
+    ],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:5190/models/adaptive/red-dragon-balanced.glb?v=8ec38148363b",
+        "bytes": 6928396
+      }
+    ],
+    "canvases": 2,
+    "errors": [],
+    "status": "pass"
+  }
+]
