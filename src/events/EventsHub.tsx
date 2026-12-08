@@ -15,7 +15,7 @@ export default function EventsHub() {
       kanji="祭"
       eyebrow="19 & 20 February 2027"
       title={<>Events <span className="gold">&amp; competitions</span></>}
-      lede="Discover one featured competition from each group. Explore the schools below for their full event lists, eligibility and rules."
+      lede="Explore the six central events from the festival poster. Explore the schools below for their full event lists, eligibility and rules."
     >
       <PageMetadata><title>Events & Competitions | SUPRAGNA 2K27</title></PageMetadata>
       <DragonTrail />
@@ -24,7 +24,7 @@ export default function EventsHub() {
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">Updated event lineup</span>
-            <h2 id="ev-central-h" className="h-lg">Festival <span className="gold">competitions</span></h2>
+            <h2 id="ev-central-h" className="h-lg">Central <span className="gold">events</span></h2>
           </div>
           <CentralEventsGrid compact />
         </div>

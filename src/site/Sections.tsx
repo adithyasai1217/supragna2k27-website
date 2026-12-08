@@ -5,6 +5,7 @@ import '../home/home.css';
 import './competitionGrid.css';
 import EventDetails from '../components/EventDetails';
 import { navContext } from '../navigationContext';
+import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import { DOCUMENT_EVENT_GROUPS } from '../data/documentEvents';
 
 export function CentralEventsGrid({ compact = false }: { compact?: boolean }) {
@@ -14,7 +15,8 @@ export function CentralEventsGrid({ compact = false }: { compact?: boolean }) {
   const [selected, setSelected] = useState<{ event: (typeof DOCUMENT_EVENT_GROUPS)[number]['events'][number]['event']; registrationHref: string } | null>(null);
   const [query, setQuery] = useState('');
   const openEvent = (entry: NonNullable<typeof selected>) => { setSelected(entry); dialog.current?.showModal(); };
-  const groups = DOCUMENT_EVENT_GROUPS.map(group => ({
+  const displayedGroups = compact ? [{ id: 'central', name: 'Central events', kanji: '祭', events: POSTER_CENTRAL_EVENTS }] : DOCUMENT_EVENT_GROUPS;
+  const groups = displayedGroups.map(group => ({
     group,
     entries: group.events.filter(({ event }) => `${group.name} ${group.id} ${event.name} ${event.about}`.toLowerCase().includes(query.trim().toLowerCase())),
   })).filter(({ entries }) => entries.length);
@@ -37,9 +39,9 @@ export function CentralEventsGrid({ compact = false }: { compact?: boolean }) {
   };
   return (
     <>
-    <label className="ce-search sc-search"><span className="fineprint">Find an event</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search event names, schools or departments" /></label>
+    <label className="ce-search sc-search"><span className="fineprint">Find an event</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={compact ? "Search central events" : "Search event names, schools or departments"} /></label>
     {compact ? <ul className="ce-grid ce-grid-compact">
-      {groups.map(({ group, entries }, i) => card(entries[0], group, i))}
+      {groups.flatMap(({ group, entries }) => entries.map((entry, i) => card(entry, group, i)))}
     </ul> : groups.map(({ group, entries }) => <div className="ce-group" key={group.id}>
       <h3 className="h-md ce-group-title">{group.name} <span className="fineprint">· {entries.length} events</span></h3>
       <ul className="ce-grid">

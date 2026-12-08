@@ -31,7 +31,7 @@ jobs:
       - run: npm run test:payments
       - run: npm run test:static-security
       - run: node --experimental-strip-types --test scripts/navigation.test.mjs
-      - run: node --experimental-strip-types --test scripts/official-events.test.mjs
+      - run: node --experimental-strip-types --test scripts/official-events.test.mjs scripts/poster-central.test.mjs
       - run: node --experimental-strip-types --test scripts/registration-context.test.mjs scripts/route-shells.test.mjs scripts/fire-resources.test.mjs scripts/summary-layout.test.mjs
       - name: Check dragon paths
         run: |
