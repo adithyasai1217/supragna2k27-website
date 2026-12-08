@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Pt } from './draw';
 import { Dragon3D, loadDragon } from './dragon3d';
-import { waypointDistance } from './waypointMotion';
+import { waypointDistance, easeScrollTravel } from './waypointMotion';
 import { Path, ctrlLength } from './path';
 import { Breath } from './breath';
 import { dragonLeadIn, heroDeparture } from './leadIn';
@@ -208,10 +208,9 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       }
       if (!reduce) t += dt;
       const tg = target();
-      // The route is already eased between anchors. A second follower made the
-      // body drift after the user reached a point or reversed the scroll.
-      const travelSpeed = Number.isFinite(s) && dt > 0 ? Math.abs(tg - s) / (dt * W) : 0;
-      s = tg;
+      const next = easeScrollTravel(s, tg, dt, reduce);
+      const travelSpeed = Number.isFinite(s) && dt > 0 ? Math.abs(next - s) / (dt * W) : 0;
+      s = next;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
       if (path) {
