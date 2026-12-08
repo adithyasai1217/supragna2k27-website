@@ -38,3 +38,8 @@ This restoration passed 59 tests, build and lint, including sudden heading/profi
 At the owner's request, route progress now eases independently between consecutive marked anchors with a reversible quintic interpolation. It reaches each anchor exactly, with zero progress velocity/acceleration at the boundary, then departs toward the next point as scrolling continues. The extra route follower and delayed body-heading chase are removed so the dragon no longer drifts through a second motion system after a scroll reversal. Long silhouette, fixed spacing, local turn limits, joint roll correction and authored detail animation remain. This is scroll-controlled travel, not autonomous timed travel after a click.
 
 Validation: 61 tests passed, including exact anchor arrival in both directions, monotonic travel, no boundary overshoot and settling near each anchor. Build and lint passed.
+
+
+## Smooth turning refinement
+
+Route headings are filtered over neighbouring samples before driving the skull and spine, reducing reactions to short spline kinks at anchors. Neck/torso/tail bend radii transition continuously instead of switching at fixed stations. A smooth angular saturation replaces the hard bend threshold so entering/leaving the limit does not introduce a curvature step. Point-to-point progress, head anchors, long fixed body length, existing profile correction and transition rendering remain. Tests cover isolated route kinks, continuous radius changes and all prior spacing/rotation constraints.
