@@ -47,10 +47,11 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       const previousTarget = path ? target() : NaN;
       const previousLength = L;
       vw = cv.clientWidth; vh = cv.clientHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.5 : 2);
-      cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+      dpr = Math.min(window.devicePixelRatio || 1, vw <= 760 ? 1 : 2);
+      if (cv.width !== Math.round(vw * dpr)) cv.width = Math.round(vw * dpr);
+      if (cv.height !== Math.round(vh * dpr)) cv.height = Math.round(vh * dpr);
       W = vw <= 760 ? mobileBodyWidth(vw) : variant === 'about' ? aboutBodyWidth(vw) : Math.max(68, Math.min(144, vw * 0.105));
-      d3.resize(vw, vh, Math.min(dpr, 1.75));
+      d3.resize(vw, vh, Math.min(window.devicePixelRatio || 1, vw <= 760 ? 1.5 : 1.75));
       L = d3.lengthFor(W);
       const sy = window.scrollY;
       const els = [...document.querySelectorAll<HTMLElement>('[data-dragon]')]
@@ -205,7 +206,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (disposed || document.hidden) return;
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
-      if (document.querySelector('.tx[data-phase="opening"]')) {
+      if (document.querySelector('.tx[data-phase="opening"], .tx[data-phase="waiting"]')) {
         // The transition owns the screen. Avoid skinning two dragons at once.
         if (!reduce) raf = requestAnimationFrame(frame);
         return;

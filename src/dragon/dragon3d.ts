@@ -4,6 +4,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RYU, RyuPose, usableSpine, type RigPoint } from './rigPose';
+import { FrameBudget } from './frameBudget';
 import type { Mouth } from './draw';
 
 export type P3 = RigPoint;
@@ -39,6 +40,10 @@ export class Dragon3D {
   private width = 40;
   private flight = false;
   private profileStart?: number;
+  private budget = new FrameBudget();
+  private phone = false;
+  private requestedDpr = 1;
+  private appliedDpr = 0;
   private vw = 1;
   private vh = 1;
   private disposed = false;
@@ -97,8 +102,12 @@ export class Dragon3D {
   resize(width: number, height: number, dpr: number) {
     if (![width, height].every(value => Number.isFinite(value) && value > 0)) return;
     if (!Number.isFinite(dpr) || dpr <= 0) dpr = 1;
-    this.vw = width; this.vh = height;
-    this.renderer.setPixelRatio(dpr); this.renderer.setSize(width, height, false);
+    this.phone = width <= 760 || (window.matchMedia('(pointer: coarse)').matches && Math.min(width, height) <= 760);
+    this.requestedDpr = dpr;
+    const ratio = this.phone ? Math.min(dpr, this.budget.ratio) : dpr;
+    if (this.vw === width && this.vh === height && this.appliedDpr === ratio) return;
+    this.vw = width; this.vh = height; this.appliedDpr = ratio;
+    this.renderer.setPixelRatio(ratio); this.renderer.setSize(width, height, false);
     const distance = height / 2 / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
     this.camera.aspect = width / height;
     this.camera.position.set(width / 2, -height / 2, distance);
@@ -136,9 +145,13 @@ export class Dragon3D {
     if (!this.ready || !this.visible || this.points.length < 2) {
       if (this.renderedVisible) this.renderer.clear();
       this.renderedVisible = false;
+      this.budget.reset();
       return;
     }
-    const now = performance.now(), dt = Math.min(0.1, (now - this.lastFrame) / 1000);
+    const now = performance.now();
+    if (this.renderedVisible && !this.budget.take(now, this.phone)) return;
+    if (this.phone && this.appliedDpr !== Math.min(this.requestedDpr, this.budget.ratio)) this.resize(this.vw, this.vh, this.requestedDpr);
+    const dt = Math.min(0.1, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
     if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight, this.profileStart);
