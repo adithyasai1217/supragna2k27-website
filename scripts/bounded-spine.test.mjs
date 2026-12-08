@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import test from 'node:test';import{Vector3,Quaternion,Matrix4}from'three';import{boundedSpine}from'../src/dragon/boundedSpine.ts';import{fixedLengthSpine,scrollBodyLength}from'../src/dragon/spineLength.ts';
+import assert from 'node:assert/strict';import test from 'node:test';import{Vector3,Quaternion,Matrix4}from'three';import{boundedSpine,turnRadius}from'../src/dragon/boundedSpine.ts';import{fixedLengthSpine,scrollBodyLength}from'../src/dragon/spineLength.ts';
 test('neck and tail retain rigid spacing and bounded turns even on a hairpin route',()=>{
  for(const width of[44,144]){const length=scrollBodyLength(width),route=[{x:0,y:0,z:0},{x:300,y:0,z:0},{x:301,y:300,z:0},{x:0,y:301,z:0},{x:0,y:0,z:0}],points=boundedSpine(fixedLengthSpine(route,length),length,width),step=length/(points.length-1);assert.deepEqual(points.at(-1).toArray(),[0,0,0]);let previous;for(let i=1;i<points.length;i++){const direction=points[points.length-1-i].clone().sub(points[points.length-i]);assert.ok(Math.abs(direction.length()-step)<1e-8);direction.normalize();if(previous){const u=1-i/(points.length-1),radius=width*(u>.8?5.5:u<.18?2.75:3.5);assert.ok(direction.angleTo(previous)<=step/radius+1e-7);}previous=direction;}}
 });
@@ -39,4 +39,15 @@ test('a scroll jump across the About profile cannot instantly flip the head',asy
  const{readFile}=await import('node:fs/promises'),{loadGeometry}=await import('./crimson-test-loader.mjs'),{RyuPose}=await import('../src/dragon/rigPose.ts');globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:1,height:1});const asset=await loadGeometry(await readFile('public/models/red-chinese-dragon.glb')),rig=new RyuPose(asset.scene,asset.animations),length=scrollBodyLength(90),points=[{x:0,y:0,z:0},{x:length,y:0,z:0}];
  const rotation=()=>{const f=rig.scrollFrames.get(rig.headFirst[0].bone);return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(f.side,f.normal,f.tangent))};
  rig.update(points,90,1/60,false,false,.8);const before=rotation();rig.update(points,90,1/60,false,false,1.2);assert.ok(before.angleTo(rotation())<.08);rig.dispose();
+});
+
+test('neck-to-tail turning stiffness changes continuously instead of switching abruptly',()=>{
+ const width=100;for(const boundary of[.05,.18,.65,.8])assert.ok(Math.abs(turnRadius(boundary-1e-6,width)-turnRadius(boundary+1e-6,width))<.001);
+ for(let i=0;i<=100;i++)assert.ok(turnRadius(i/100,width)>=width*2.75&&turnRadius(i/100,width)<=width*5.5);
+});
+test('one short kink cannot suddenly steer the skull or change the animal length',()=>{
+ const width=90,length=scrollBodyLength(width),points=Array.from({length:129},(_,i)=>new Vector3(i*length/128,0,0));
+ const straight=boundedSpine(points,length,width);points[127].y=length/128*.5;const changed=boundedSpine(points,length,width);
+ const heading=p=>p.at(-2).clone().sub(p.at(-1)).normalize();assert.ok(heading(straight).angleTo(heading(changed))<.06);
+ let sum=0;for(let i=1;i<changed.length;i++)sum+=changed[i].distanceTo(changed[i-1]);assert.ok(Math.abs(sum-length)<1e-7);
 });
