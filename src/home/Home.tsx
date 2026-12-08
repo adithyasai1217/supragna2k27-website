@@ -112,8 +112,8 @@ export default function Home() {
           <div className="wrap">
             <div className="sec-head">
               <span className="eyebrow">祭 · Updated event lineup</span>
-              <h2 id="central-h" className="h-lg">Festival <span className="gold">competitions</span></h2>
-              <p className="fineprint">One featured competition per group · Find your school or department below</p>
+              <h2 id="central-h" className="h-lg">Central <span className="gold">events</span></h2>
+              <p className="fineprint">Six central events · Explore school competitions below</p>
             </div>
             <CentralEventsGrid compact />
           </div>
