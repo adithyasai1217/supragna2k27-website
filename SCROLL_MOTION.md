@@ -18,3 +18,16 @@ Joint frames now propagate from the neck down the spine using parallel transport
 Validation: 56 tests passed. New tests assert exact local spacing, maximum hairpin turning angles, orthonormal joint frames, bounded relative roll and smooth head rotation through an opposing-normal blend in both directions. Existing About head-continuity/profile tests pass. Browser checks at 390/1440 px on About and Events retained the waypoint head anchors and measured full centreline length within floating-point tolerance. A 1280 px intermediate Science-to-Management pose was visually inspected to check the neck and trailing bend between badges, rather than only at hidden waypoint poses.
 
 These limits reduce pinching caused by the scroll controller. The supplied mesh still uses linear blend skinning and its authored mane/tuft weights; the change does not claim perfectly rigid surfaces at every animated vertex.
+
+
+## Restore the long silhouette and calm following motion
+
+The owner rejected the shortened silhouette and the erratic motion of the positional bend solver. Scrolling again uses the established 15.89386 x body-width range, kept constant rather than varying through each turn. Head size is unchanged. This is the deliberately long website silhouette, not a claim of unmodified source proportions.
+
+The bend limiter now follows each route segment's direction. It no longer steers toward the segment's absolute position from the reconstructed tail, which could place its target behind it and abruptly reverse a turn. A regression test varies route-sample spacing while keeping the same headings and proves the resulting body pose stays identical. The scroll body-wave period increases from 2.85 to 4.2 seconds; authored jaw/leg animation and transition timing remain unchanged. Local spacing and turn/roll limits remain active.
+
+Scroll headings also ease toward their new direction with a 125 ms time constant near the head and a gentler trailing response toward the tail. The head position remains on its route and segment lengths remain fixed; only the change of heading is damped. Reduced-motion poses and transition posing bypass this follow-through.
+
+Heading changes are additionally capped at 2.4 radians/second near the head and lower rates toward the tail, preventing a large scroll jump from turning the whole body in a single frame.
+
+This restoration passed 59 tests, build and lint, including sudden heading/profile changes, delayed tail response, fixed body length and unchanged transition/articulation checks.

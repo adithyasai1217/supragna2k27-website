@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Quaternion, Vector3 } from 'three';
 import { loadGeometry } from './crimson-test-loader.mjs';
+import { SCROLL_SWIM_PERIOD } from '../src/dragon/spineLength.ts';
 import { RyuPose } from '../src/dragon/rigPose.ts';
 import { aboutSchoolExit, aboutSchoolExitLane } from '../src/dragon/aboutFlight.ts';
 import { Path, ctrlLength } from '../src/dragon/path.ts';
@@ -76,7 +77,7 @@ const samples = ['Neck02', 'Chest', 'Pelvis', 'Tail05', 'Tail09'].map(name => ({
 }));
 const frameCount = 120;
 for (let frame = 0; frame < frameCount; frame++) {
-  rig.update(paths[0], 90, 2.85 / frameCount, false);
+  rig.update(paths[0], 90, SCROLL_SWIM_PERIOD / frameCount, false);
   for (const sample of samples) sample.positions.push(sample.bone.getWorldPosition(new Vector3()));
 }
 const [neckWave, chestWave, hipWave, midTailWave, tailWave] = samples.map(({ positions }) => {

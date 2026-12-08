@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { boundedSpine } from './boundedSpine.ts';
-import { fixedLengthSpine, scrollBodyLength } from './spineLength.ts';
+import { fixedLengthSpine, scrollBodyLength, SCROLL_SWIM_PERIOD } from './spineLength.ts';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
 export type RigPoint = { x: number; y: number; z: number };
@@ -39,6 +39,7 @@ export function usableSpine(points: readonly RigPoint[], width?: number) {
 export class RyuPose {
   private mixer: THREE.AnimationMixer;
   private spine: { bone: THREE.Bone; rest: THREE.Matrix4; z: number; sourceInverse?: THREE.Matrix4 }[] = [];
+  private bendDirections: THREE.Vector3[] = [];
   private headFirst: typeof this.spine = [];
   private scrollFrames = new Map<THREE.Bone, { position: THREE.Vector3; normal: THREE.Vector3; side: THREE.Vector3; tangent: THREE.Vector3 }>();
   private profileAngles = new Map<number, number>();
@@ -170,7 +171,7 @@ export class RyuPose {
     const displaySize = this.native || this.redDragon ? RYU.crimsonSize : 1;
     this.scale = width * displaySize / (this.native || this.redDragon ? 0.14 : RYU.width);
     if (!reduced) this.time += dt;
-    const swimClock = this.time * Math.PI * 2 / (flight ? 1.4 : 2.85);
+    const swimClock = this.time * Math.PI * 2 / (flight ? 1.4 : SCROLL_SWIM_PERIOD);
     this.mixer.setTime(this.time);
     if (this.native && flight && !reduced) {
       for (let i = 0; i < this.tailPlumes.length; i++) {
@@ -229,7 +230,8 @@ export class RyuPose {
     }
     if (this.redDragon && !flight) {
       const length = scrollBodyLength(width);
-      this.curve.points = boundedSpine(fixedLengthSpine(this.curve.points, length), length, width);
+      const blend = reduced || dt <= 0 ? 1 : 1 - Math.exp(-dt * 8);
+      this.curve.points = boundedSpine(fixedLengthSpine(this.curve.points, length), length, width, this.bendDirections, blend);
     }
     const evenlySampled = this.redDragon && !reduced;
     if (!evenlySampled) this.curve.updateArcLengths();
@@ -244,6 +246,17 @@ export class RyuPose {
         const profile = turnProfile(profileStart, u);
         this.basis(u, evenlySampled, profile, true);
         if (evenlySampled) this.normal.applyAxisAngle(this.tangent, -Math.cos(swimPhase(swimClock, u)) * swimAmplitude(u) * .18 * (1 - profile * .55));
+        if (!index && !reduced && dt > 0) {
+          const previous = this.scrollFrames.get(item.bone)!;
+          if (previous.normal.lengthSq() > .5) {
+            this.desiredNormal.copy(this.normal);
+            this.transport.setFromUnitVectors(previous.tangent, this.tangent);
+            this.normal.copy(previous.normal).applyQuaternion(this.transport).normalize();
+            this.rollCross.crossVectors(this.normal, this.desiredNormal);
+            const roll = Math.atan2(this.tangent.dot(this.rollCross), this.normal.dot(this.desiredNormal));
+            this.normal.applyAxisAngle(this.tangent, THREE.MathUtils.clamp(roll, -dt * 2.4, dt * 2.4));
+          }
+        }
         if (index) {
           this.desiredNormal.copy(this.normal);
           this.transport.setFromUnitVectors(this.previousTangent, this.tangent);
