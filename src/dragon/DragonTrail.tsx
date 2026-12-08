@@ -33,7 +33,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
     let aboutProfileDistance: number | undefined;
     let isSchoolRow = false;
     let circleRange: [number, number] | undefined;
-    let trig: number[] = [], sAt: number[] = [];
+    let trig: number[] = [], sAt: number[] = [], settle: boolean[] = [];
     let s = NaN, t = 0, last = performance.now(), raf = 0, disposed = false;
     const breath = new Breath();
     const d3 = Dragon3D.tryFor(glRef.current!);
@@ -175,6 +175,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       circleRange = circleIndices.length ? [ctrlLength(path, circleIndices[0], PER), ctrlLength(path, circleIndices[circleIndices.length - 1], PER)] : undefined;
       aboutProfileDistance = profileAnchor === undefined ? undefined : ctrlLength(path, profileAnchor, PER);
       sAt = anchorIdx.map(i => ctrlLength(path!, i, PER));
+      settle = els.map(isCircle);
       trig = [];
       anchorIdx.forEach((ai, i) => {
         const docY = ctrl[ai].y;
@@ -193,7 +194,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
 
     const target = () => {
       if (!path) return 0;
-      return waypointDistance(window.scrollY, trig, sAt, path.length);
+      return waypointDistance(window.scrollY, trig, sAt, path.length, settle);
     };
 
     const frame = (now: number) => {

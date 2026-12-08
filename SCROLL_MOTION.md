@@ -69,3 +69,8 @@ This does not change body length, path control, safe centreline construction or 
 ## Slightly slower scroll timing
 
 At the owner’s request, scroll travel now has a 150 ms exponential response time. It covers about 63% of a new target change in 150 ms and 95% in 450 ms, then settles exactly. This is a short easing response, not a fixed 150 ms pause. Route shape, long body length, animation and transition timing are unchanged. Travel effort uses the eased movement speed. Reduced motion resolves immediately. Tests verify identical response at 30/60/144 Hz, no overshoot, reverse settling and zero-time/reduced-motion behavior.
+
+
+## Remove long holds at ordinary Home sections
+
+The Home screenshot exposed zero-velocity waypoint easing applied to ordinary section anchors as well as school badges. Across long gaps it produced an extended near-stationary interval while scrolling. Ordinary anchors now use monotone cubic Hermite interpolation with shared slopes, retaining continuous forward travel through them. School-circle anchors keep zero slopes for the requested point-to-point arrival. The 150 ms response, path geometry, body length and rig animation remain. Tests cover continuous nonzero travel on both sides of the Home anchor, monotonic mixed sections and exact circle arrival.
