@@ -43,7 +43,7 @@ test('a scroll jump across the About profile cannot instantly flip the head',asy
 
 test('neck-to-tail turning stiffness changes continuously instead of switching abruptly',()=>{
  const width=100;for(const boundary of[.05,.18,.65,.8])assert.ok(Math.abs(turnRadius(boundary-1e-6,width)-turnRadius(boundary+1e-6,width))<.001);
- for(let i=0;i<=100;i++)assert.ok(turnRadius(i/100,width)>=width*2.75&&turnRadius(i/100,width)<=width*5.5);
+ for(let i=0;i<=100;i++)assert.ok(turnRadius(i/100,width)>=width*4&&turnRadius(i/100,width)<=width*7);
 });
 test('one short kink cannot suddenly steer the skull or change the animal length',()=>{
  const width=90,length=scrollBodyLength(width),points=Array.from({length:129},(_,i)=>new Vector3(i*length/128,0,0));
