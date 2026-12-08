@@ -52,7 +52,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (cv.height !== Math.round(vh * dpr)) cv.height = Math.round(vh * dpr);
       W = vw <= 760 ? mobileBodyWidth(vw) : variant === 'about' ? aboutBodyWidth(vw) : Math.max(68, Math.min(144, vw * 0.105));
       d3.resize(vw, vh, Math.min(window.devicePixelRatio || 1, vw <= 760 ? 1.5 : 1.75));
-      L = d3.lengthFor(W);
+      L = d3.lengthFor(W, true);
       const sy = window.scrollY;
       const els = [...document.querySelectorAll<HTMLElement>('[data-dragon]')]
         // Phones have no inter-column gutter: begin at the school medallions
@@ -224,7 +224,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
           .map(p => ({ x: p.x, y: p.y - sy, z: 0 }));
         const minY = Math.min(...spine.map(p => p.y)), maxY = Math.max(...spine.map(p => p.y));
         const onStage = maxY > -W * 4 && minY < vh + W * 4;
-        L = d3.lengthFor(W);
+        L = d3.lengthFor(W, true);
         const profileStart = aboutProfileDistance === undefined ? undefined : (aboutProfileDistance - (s - L)) / L;
         if (onStage && d3.ready) d3.setSpine(spine, W, profileStart);
         else d3.visible = false;

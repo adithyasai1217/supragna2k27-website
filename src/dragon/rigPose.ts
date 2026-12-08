@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { fixedLengthSpine, scrollBodyLength } from './spineLength.ts';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
 export type RigPoint = { x: number; y: number; z: number };
@@ -184,6 +185,9 @@ export class RyuPose {
       else this.jaw.quaternion.multiply(this.jawRotation);
     }
     this.curve.points = points.map(p => new THREE.Vector3(p.x, -p.y, p.z));
+    if (this.redDragon && !flight) {
+      this.curve.points = fixedLengthSpine(this.curve.points, scrollBodyLength(width)).map(point => new THREE.Vector3(point.x, point.y, point.z));
+    }
     this.curve.curveType = 'centripetal';
     this.curve.updateArcLengths();
     if (!reduced) {
@@ -209,6 +213,10 @@ export class RyuPose {
           .add(new THREE.Vector3(0, 0, Math.cos(phase) * width * 0.06 * envelope));
       });
       this.curve.points = animated;
+    }
+    if (this.redDragon && !flight) {
+      const length = scrollBodyLength(width);
+      this.curve.points = fixedLengthSpine(this.curve.points, length).map(point => new THREE.Vector3(point.x, point.y, point.z));
     }
     const evenlySampled = this.redDragon && !reduced;
     if (!evenlySampled) this.curve.updateArcLengths();
