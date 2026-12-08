@@ -13,3 +13,11 @@ export function waypointDistance(scroll: number, stops: readonly number[], dista
   const last = stops.length - 1;
   return Math.min(routeLength, distances[last] + (scroll - stops[last]) * 1.2);
 }
+
+/** 150 ms response time: ease toward the scroll position without snapping or overshooting. */
+export function easeScrollTravel(current: number, target: number, dt: number, reduced = false) {
+  if (reduced || !Number.isFinite(current)) return target;
+  if (!(dt > 0)) return current;
+  const remaining = (current - target) * Math.exp(-dt / .15);
+  return Math.abs(remaining) < .01 ? target : target + remaining;
+}
