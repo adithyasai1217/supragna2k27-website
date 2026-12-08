@@ -11,7 +11,7 @@ function RouteReady({ route, onReady }: { route: string; onReady: (route: string
 }
 
 const Homepage = lazy(() => import("./home/Home"));
-const Registration = lazy(() => import("./pages/registration/Registration"));
+const Registration = lazy(() => import("./pages/registration/RegistrationComingSoon"));
 const PhonePageTransition = lazy(() => import("./transition/MobileTransition").catch(() => ({ default: FallbackTransition })));
 const DesktopPageTransition = lazy(() => import("./transition/FireDragonTransition").catch(() => ({ default: FallbackTransition })));
 const AboutUs = lazy(() => import("./pages/aboutus/AboutUs"));
@@ -33,7 +33,7 @@ const routeImports = {
   contact: () => import("./pages/contact/ContactPage"),
   comingSoon: () => import("./pages/comingSoon/ComingSoon"),
   events: () => import("./events/EventsHub"),
-  register: () => import("./pages/registration/Registration"),
+  register: () => import("./pages/registration/RegistrationComingSoon"),
   brochure: () => import("./pages/brochure/Brochure"),
   sponsors: () => import("./pages/sponsers/Sponers"),
   mediaPartners: () => import("./pages/mediaPartners/MediaPartners"),
