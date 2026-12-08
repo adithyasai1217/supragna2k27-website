@@ -206,7 +206,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (disposed || document.hidden) return;
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
-      if (document.querySelector('.tx[data-phase="opening"], .tx[data-phase="waiting"]')) {
+      if (document.querySelector('.tx-mobile, .tx[data-phase="opening"], .tx[data-phase="waiting"]')) {
         // The transition owns the screen. Avoid skinning two dragons at once.
         if (!reduce) raf = requestAnimationFrame(frame);
         return;

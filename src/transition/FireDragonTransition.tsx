@@ -5,15 +5,11 @@ import { transitionFlight } from './flight';
 import { createFire } from './fire';
 import { mobileFlightStep, mobileTransitionWidth } from '../dragon/mobileFlight';
 import './transition.css';
+import { TITLES } from './titles';
 
 type Phase = 'idle' | 'closing' | 'waiting' | 'opening';
 
-const TITLES: Record<string, [string, string]> = {
-  '': ['家', 'Home'], events: ['祭', 'Events'], schools: ['学', 'Schools'], aboutus: ['志', 'About'], contact: ['便', 'Contact'],
-  register: ['登', 'Register'], gallery: ['写', 'Gallery'], sponsors: ['援', 'Sponsors'], mediaPartners: ['報', 'Media Partners'],
-  brochure: ['冊', 'Brochure'], 'school-of-engineering': ['工', 'Engineering'], 'school-of-science': ['理', 'Science'],
-  'school-of-management': ['経', 'Management'], 'school-of-arts-and-commerce': ['芸', 'Arts & Commerce'], 'school-of-law': ['法', 'Law'],
-};
+
 const CLOSE_MS = 650, OPEN_MS = 1500;
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
 
