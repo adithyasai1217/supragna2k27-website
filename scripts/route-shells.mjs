@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 export const ROUTE_TITLES = {
   '': 'SUPRAGNA 2K27 | 19 & 20 February 2027',
-  events: 'Events & Competitions', aboutus: 'About', register: 'Register', contact: 'Contact',
+  events: 'Events & Competitions', aboutus: 'About', register: 'Registration Coming Soon', contact: 'Contact',
   sponsors: 'Sponsors', mediaPartners: 'Media Partners', brochure: 'Brochure',
   'school-of-engineering': 'School of Engineering', 'school-of-science': 'School of Science',
   'school-of-management': 'School of Management', 'school-of-arts-and-commerce': 'School of Arts & Commerce',
@@ -12,7 +12,7 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').r
 export async function writeRouteShells(directory = 'dist') {
   const template = await readFile(`${directory}/index.html`, 'utf8');
   const assetBase = template.match(/<script[^>]*src="([^"]*)assets\//)?.[1] || '/';
-  const description = 'SUPRAGNA 2K27, 19 & 20 February 2027, Siddhartha Academy of Higher Education, Vijayawada. Seven central events and competitions across five schools.';
+  const description = 'SUPRAGNA 2K27, 19 & 20 February 2027, Siddhartha Academy of Higher Education, Vijayawada. Six central events and competitions across five schools.';
   for (const [route, label] of Object.entries(ROUTE_TITLES)) {
     const title = route ? `${label} | SUPRAGNA 2K27` : label;
     const url = `https://supragna2k27.in/${route}`;

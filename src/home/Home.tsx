@@ -1,3 +1,4 @@
+import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import PageMetadata from '../site/PageMetadata';
 import { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -35,7 +36,7 @@ export default function Home() {
     <>
       <PageMetadata>
         <title>SUPRAGNA 2K27 | 19 & 20 February 2027 | Siddhartha Academy of Higher Education</title>
-        <meta name="description" content="SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada. 19 & 20 February 2027. Seven central events and competitions across five schools." />
+        <meta name="description" content="SUPRAGNA 2K27, the central-level festival of Siddhartha Academy of Higher Education, Vijayawada. 19 & 20 February 2027. Six central events and competitions across five schools." />
       </PageMetadata>
       {intro && (
           <Intro onEnter={() => {
@@ -95,13 +96,13 @@ export default function Home() {
             <div>
               <p className="lede">
                 SUPRAGNA 2K27 is the central-level festival of {FEST.institution} ({FEST.institutionNote}).
-                For two days the whole campus competes: seven central events with event-specific eligibility, and a full slate of
+                For two days the whole campus competes: six central events with event-specific eligibility, and a full slate of
                 competitions run by each of the five schools.
               </p>
               <dl className="h-stats">
                 <div><dt>Days</dt><dd>2</dd></div>
                 <div><dt>Schools</dt><dd>5</dd></div>
-                <div><dt>Central events</dt><dd>7</dd></div>
+                <div><dt>Central events</dt><dd>{POSTER_CENTRAL_EVENTS.length}</dd></div>
               </dl>
             </div>
           </div>
