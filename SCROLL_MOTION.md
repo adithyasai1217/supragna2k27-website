@@ -43,3 +43,10 @@ Validation: 61 tests passed, including exact anchor arrival in both directions, 
 ## Smooth turning refinement
 
 Route headings are filtered over neighbouring samples before driving the skull and spine, reducing reactions to short spline kinks at anchors. Neck/torso/tail bend radii transition continuously instead of switching at fixed stations. A smooth angular saturation replaces the hard bend threshold so entering/leaving the limit does not introduce a curvature step. Point-to-point progress, head anchors, long fixed body length, existing profile correction and transition rendering remain. Tests cover isolated route kinks, continuous radius changes and all prior spacing/rotation constraints.
+
+
+## Rotate on the route rather than relocating the body
+
+The owner identified that the latest bend solver moved the body onto a different path instead of rotating through its turn. Active scroll posing no longer reconstructs its centreline from filtered/limited headings. It retains the route's fixed-length samples and head anchor. Quaternion interpolation now smooths each joint's facing direction in time, with a 3 rad/s ceiling and a 12/s exponential response; route positions are not interpolated or translated by that rotation. Reduced motion resolves directly. Existing transported roll, detail animation, point-to-point progression and long silhouette remain.
+
+The old boundedSpine utility is retained for existing regression evidence, but is no longer the live scroll pose solver. Its local-radius claims above describe earlier implementations, not this active route-following mode. Exact route adherence can produce tighter bends than that reconstruction; this change prioritizes the owner's requested path fidelity and smooth rotation. New tests prove bounded gradual facing changes, reversal/reduced-motion handling, and exact agreement between actual rig centreline and fixed route samples.

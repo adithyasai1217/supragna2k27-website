@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { boundedSpine } from './boundedSpine.ts';
+import { routeDirection } from './routeRotation.ts';
 import { fixedLengthSpine, scrollBodyLength, SCROLL_SWIM_PERIOD } from './spineLength.ts';
 
 export const RYU = { tail: -0.949386, neck: 0.64, width: 0.12, lengthScale: 1.2, crimsonSize: 0.78 };
@@ -39,7 +39,7 @@ export function usableSpine(points: readonly RigPoint[], width?: number) {
 export class RyuPose {
   private mixer: THREE.AnimationMixer;
   private spine: { bone: THREE.Bone; rest: THREE.Matrix4; z: number; sourceInverse?: THREE.Matrix4 }[] = [];
-  private bendDirections: THREE.Vector3[] = [];
+  private facing = new THREE.Vector3();
   private headFirst: typeof this.spine = [];
   private scrollFrames = new Map<THREE.Bone, { position: THREE.Vector3; normal: THREE.Vector3; side: THREE.Vector3; tangent: THREE.Vector3 }>();
   private profileAngles = new Map<number, number>();
@@ -230,10 +230,9 @@ export class RyuPose {
     }
     if (this.redDragon && !flight) {
       const length = scrollBodyLength(width);
-      // Route progression owns travel. Keep the trailing body on the same
-      // point-to-point pose instead of running a second delayed heading chase.
-      const blend = 1;
-      this.curve.points = boundedSpine(fixedLengthSpine(this.curve.points, length), length, width, this.bendDirections, blend);
+      // Keep route positions intact. Reconstructing a body from filtered
+      // headings moved its tail onto a different path during every turn.
+      this.curve.points = fixedLengthSpine(this.curve.points, length).map(point => new THREE.Vector3(point.x, point.y, point.z));
     }
     const evenlySampled = this.redDragon && !reduced;
     if (!evenlySampled) this.curve.updateArcLengths();
@@ -247,6 +246,11 @@ export class RyuPose {
         const u = THREE.MathUtils.clamp((item.z - RYU.tail) / (RYU.neck - RYU.tail), 0, 1);
         const profile = turnProfile(profileStart, u);
         this.basis(u, evenlySampled, profile, true);
+        const prior = this.scrollFrames.get(item.bone)!;
+        routeDirection(prior.tangent, this.tangent, dt, reduced, this.facing);
+        this.transport.setFromUnitVectors(this.tangent, this.facing);
+        this.normal.applyQuaternion(this.transport).normalize();
+        this.tangent.copy(this.facing);
         if (evenlySampled) this.normal.applyAxisAngle(this.tangent, -Math.cos(swimPhase(swimClock, u)) * swimAmplitude(u) * .18 * (1 - profile * .55));
         if (!index && !reduced && dt > 0) {
           const previous = this.scrollFrames.get(item.bone)!;
