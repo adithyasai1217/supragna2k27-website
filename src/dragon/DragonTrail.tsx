@@ -54,7 +54,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
       if (cv.width !== Math.round(vw * dpr)) cv.width = Math.round(vw * dpr);
       if (cv.height !== Math.round(vh * dpr)) cv.height = Math.round(vh * dpr);
       W = vw <= 760 ? mobileBodyWidth(vw) : variant === 'about' ? aboutBodyWidth(vw) : Math.max(68, Math.min(144, vw * 0.105));
-      d3.resize(vw, vh, Math.min(window.devicePixelRatio || 1, vw <= 760 ? 1.5 : 1.75));
+      d3.resize(vw, vh, window.devicePixelRatio || 1);
       L = d3.lengthFor(W, true);
       const sy = window.scrollY;
       const els = [...document.querySelectorAll<HTMLElement>('[data-dragon]')]

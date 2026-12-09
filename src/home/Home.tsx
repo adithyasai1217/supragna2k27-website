@@ -2,7 +2,7 @@ import { phoneTransition, prepareMobileTransition } from '../transition/mobilePl
 import { canonicalUrl } from '../site/publicUrl';
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import PageMetadata from '../site/PageMetadata';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import bgMusic from '/sounds/bg-music2.mp3';
 import DragonTrail from '../dragon/LazyDragonTrail';
@@ -19,6 +19,7 @@ import Intro from '../intro/Intro';
 let introDone = false; // ponytail: once per page load; storage is banned by scripts/check.mjs
 
 export default function Home() {
+  useEffect(() => { void import('../dragon/dragon3d').then(({ preloadDragon }) => preloadDragon()).catch(() => {}); }, []);
   const go = useGo();
   const inApp = !!(useLocation().state as { startAnimation?: boolean } | null)?.startAnimation;
   const [intro, setIntro] = useState(!introDone && !inApp);

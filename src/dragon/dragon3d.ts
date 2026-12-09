@@ -1,4 +1,3 @@
-import assetManifest from '../../public/models/adaptive/manifest.json';
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -13,10 +12,7 @@ export type P3 = RigPoint;
 const instances = new WeakMap<HTMLCanvasElement, Dragon3D>();
 let model: Promise<GLTF> | undefined;
 let download: Promise<ArrayBuffer> | undefined;
-const modelFile = () => {
-  const tier = graphics().assetTier;
-  return tier === 'high' ? 'red-chinese-dragon.glb?v=face-6' : `adaptive/red-dragon-${tier}.glb?v=${assetManifest.tiers[tier].sha256.slice(0, 12)}`;
-};
+const modelFile = () => 'red-chinese-dragon.glb?v=face-6';
 /** Only the selected variant downloads. Prewarming bytes never creates a renderer or clone. */
 export function preloadDragon() {
   if (!graphicsAvailable()) return Promise.reject(new Error('WebGL2 unavailable'));
