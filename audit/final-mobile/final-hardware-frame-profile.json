@@ -1,0 +1,152 @@
+[
+  {
+    "name": "before-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "original",
+    "finalRenderTier": "legacy",
+    "ratio": 1,
+    "submittedDraws": 384,
+    "elapsedMs": 16512.80000000447,
+    "effectiveDrawFps": 23.25468727289715,
+    "visibleSampleFps": 29.847489459865216,
+    "drawFrameP50": 17.100000001490116,
+    "drawFrameP95": 33.599999994039536,
+    "uiFrameP50": 16.69999999999891,
+    "uiFrameP95": 16.799999999999272,
+    "submissionP95": 2,
+    "longTaskCount": 2,
+    "longTaskMs": 4937,
+    "model": [
+      {
+        "name": "red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "low-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "low",
+    "finalRenderTier": "low",
+    "ratio": 1,
+    "submittedDraws": 488,
+    "elapsedMs": 16512.10000000149,
+    "effectiveDrawFps": 29.55408458039595,
+    "visibleSampleFps": 29.51640372622402,
+    "drawFrameP50": 33.30000000447035,
+    "drawFrameP95": 42.899999998509884,
+    "uiFrameP50": 16.69999999999891,
+    "uiFrameP95": 16.700000000000728,
+    "submissionP95": 1,
+    "longTaskCount": 0,
+    "longTaskMs": 0,
+    "model": [
+      {
+        "name": "red-dragon-low.glb",
+        "bytes": 4201476
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "balanced-mobile",
+    "width": 390,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "balanced",
+    "finalRenderTier": "balanced",
+    "ratio": 1.25,
+    "submittedDraws": 718,
+    "elapsedMs": 16518.80000000447,
+    "effectiveDrawFps": 43.46562704311486,
+    "visibleSampleFps": 43.46034016657551,
+    "drawFrameP50": 16.899999998509884,
+    "drawFrameP95": 32.5,
+    "uiFrameP50": 16.69999999999891,
+    "uiFrameP95": 16.799999999999272,
+    "submissionP95": 1.0999999940395355,
+    "longTaskCount": 0,
+    "longTaskMs": 0,
+    "model": [
+      {
+        "name": "red-dragon-balanced.glb",
+        "bytes": 6928396
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "before-desktop",
+    "width": 1440,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "original",
+    "finalRenderTier": "legacy",
+    "ratio": 1.5,
+    "submittedDraws": 205,
+    "elapsedMs": 16512.5,
+    "effectiveDrawFps": 12.414837244511734,
+    "visibleSampleFps": 60.00529458489521,
+    "drawFrameP50": 16.600000001490116,
+    "drawFrameP95": 18.399999998509884,
+    "uiFrameP50": 16.69999999999709,
+    "uiFrameP95": 16.799999999999272,
+    "submissionP95": 0.9000000059604645,
+    "longTaskCount": 0,
+    "longTaskMs": 0,
+    "model": [
+      {
+        "name": "red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  },
+  {
+    "name": "high-desktop",
+    "width": 1440,
+    "simulation": "Headless Chromium on local Intel UHD D3D11 GPU, no CPU/network throttle; 2.625 mobile DPR / 1.5 desktop DPR; hints forced for tier comparison; not a physical phone",
+    "asset": "high",
+    "finalRenderTier": "high",
+    "ratio": 1.5,
+    "submittedDraws": 183,
+    "elapsedMs": 16505,
+    "effectiveDrawFps": 11.087549227506816,
+    "visibleSampleFps": 54.079752778296964,
+    "drawFrameP50": 17,
+    "drawFrameP95": 30.700000002980232,
+    "uiFrameP50": 16.69999999999891,
+    "uiFrameP95": 16.700000000000728,
+    "submissionP95": 1.3999999985098839,
+    "longTaskCount": 0,
+    "longTaskMs": 0,
+    "model": [
+      {
+        "name": "red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "gpu": {
+      "geometries": 5,
+      "textures": 10
+    },
+    "errors": []
+  }
+]

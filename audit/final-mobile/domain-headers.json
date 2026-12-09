@@ -1,0 +1,40 @@
+{
+  "domain": "supragna2k27.in",
+  "dns": {
+    "code": "ENOTFOUND"
+  },
+  "url": "https://adithyasai1217.github.io/supragna2k27-website/",
+  "status": 200,
+  "headers": {
+    "accept-ranges": "bytes",
+    "access-control-allow-origin": "*",
+    "age": "0",
+    "cache-control": "max-age=600",
+    "connection": "close",
+    "content-encoding": "gzip",
+    "content-length": "1245",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Tue, 08 Dec 2026 14:53:49 GMT",
+    "etag": "W/\"6b17db18-e7f\"",
+    "expires": "Tue, 08 Dec 2026 14:24:44 GMT",
+    "last-modified": "Tue, 08 Dec 2026 10:25:28 GMT",
+    "server": "GitHub.com",
+    "strict-transport-security": "max-age=31556952",
+    "vary": "Accept-Encoding",
+    "via": "1.1 varnish",
+    "x-cache": "HIT",
+    "x-cache-hits": "0",
+    "x-fastly-request-id": "d7acb2e97b891823cae7ee48a8ecb8eb55e4436e",
+    "x-github-edge-region": "centralindia",
+    "x-github-request-id": "576C:3E7D59:E8DA:10939:6B1810D2",
+    "x-proxy-cache": "MISS",
+    "x-served-by": "cache-bom-vanm7210061-BOM",
+    "x-timer": "S1796741629.159125,VS0,VE260"
+  },
+  "pages": {
+    "cname": null,
+    "https_enforced": true,
+    "build_type": "workflow"
+  },
+  "note": "Read-only inspection 2026-12-08. Pages fields from authenticated GitHub API; no credentials stored."
+}

@@ -1,0 +1,59 @@
+{
+  "source": "public/models/red-chinese-dragon.glb",
+  "sourceSha256": "cc6e72439d9a0bc48471de037b89e0a424d6464ce923f5e76f1a34763709547a",
+  "originalBytes": 11267536,
+  "tiers": {
+    "balanced": {
+      "filename": "red-dragon-balanced.glb",
+      "bytes": 14040184,
+      "images": [
+        {
+          "width": 2048,
+          "height": 2048,
+          "bytes": 4122604,
+          "rgbaBytes": 16777216
+        },
+        {
+          "width": 2048,
+          "height": 2048,
+          "bytes": 5970336,
+          "rgbaBytes": 16777216
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 806340,
+          "rgbaBytes": 4194304
+        }
+      ],
+      "decodedTextureBytes": 37748736,
+      "sha256": "92320b6f408302bc05328fd2eb02121f4ec453c6907156904aedc6e33f850f31"
+    },
+    "low": {
+      "filename": "red-dragon-low.glb",
+      "bytes": 6635196,
+      "images": [
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 922558,
+          "rgbaBytes": 4194304
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1765402,
+          "rgbaBytes": 4194304
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 806340,
+          "rgbaBytes": 4194304
+        }
+      ],
+      "decodedTextureBytes": 12582912,
+      "sha256": "7d863e4fc5c56c85d9c78494872e338a8d6bc03b33f58603905bfd041817bbdb"
+    }
+  }
+}

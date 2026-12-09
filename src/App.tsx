@@ -87,13 +87,15 @@ const pageList = [
 export default function App() {
 
   useCanonicalUrl();
-  useEffect(() => {
-    if (!phoneTransition()) return;
-    const timer = setTimeout(() => { void import('./transition/MobileTransition').catch(() => {}); void prepareMobileTransition().catch(() => {}); }, 1200);
-    return () => clearTimeout(timer);
-  }, []);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    // The initial Home intro has no navigation intent yet; Home prewarms on Enter.
+    if (!phoneTransition() || location.pathname === '/') return;
+    const timer = setTimeout(() => { void import('./transition/MobileTransition').catch(() => {}); void prepareMobileTransition().catch(() => {}); }, 1200);
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
 
   const rawPath = routeLocation(location.pathname).pathname.slice(1);
   const currentPage = rawPath === ""
@@ -162,7 +164,7 @@ export default function App() {
     nextRoute.current = target.href;
     active.current = { id, mobile, phase: 'closing', fallback: false, ready: false }; setTx(active.current);
     void preloadRoute(target.href).catch(() => {});
-    const assets = mobile ? prepareMobileTransition() : import('./dragon/dragon3d').then(({ loadDragon }) => loadDragon());
+    const assets = mobile ? prepareMobileTransition() : import('./dragon/dragon3d').then(({ prepareDragon }) => prepareDragon());
     decoration.current = bounded<unknown>(assets, 2500, request.signal).then(() => true, () => false);
   };
   useEffect(() => {

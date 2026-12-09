@@ -1,0 +1,32 @@
+[
+  {
+    "version": "before",
+    "initialUntilEnterButtonMs": 5843.60000000149,
+    "entryToRenderedMs": 101257.60000000149,
+    "modelRequest": [
+      {
+        "duration": 71117.70000000298,
+        "encodedBodySize": 11267536,
+        "transferSize": 11267836
+      }
+    ],
+    "dpr": 2.625,
+    "rendererRatio": 1.25,
+    "errors": []
+  },
+  {
+    "version": "after",
+    "initialUntilEnterButtonMs": 11933.89999999851,
+    "entryToRenderedMs": 58765.39999999851,
+    "modelRequest": [
+      {
+        "duration": 34900.40000000596,
+        "encodedBodySize": 4201476,
+        "transferSize": 4201776
+      }
+    ],
+    "dpr": 2.625,
+    "rendererRatio": 1,
+    "errors": []
+  }
+]

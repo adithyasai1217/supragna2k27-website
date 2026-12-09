@@ -1,0 +1,73 @@
+{
+  "source": "public/models/red-chinese-dragon.glb",
+  "sourceSha256": "cc6e72439d9a0bc48471de037b89e0a424d6464ce923f5e76f1a34763709547a",
+  "originalBytes": 11267536,
+  "tiers": {
+    "balanced": {
+      "filename": "red-dragon-balanced.glb",
+      "bytes": 8077452,
+      "images": [
+        {
+          "width": 2048,
+          "height": 2048,
+          "bytes": 3656192,
+          "levels": 12,
+          "rgbaBytes": 16777216,
+          "gpuBlockBytes": 5592405.333333333
+        },
+        {
+          "width": 2048,
+          "height": 2048,
+          "bytes": 1080639,
+          "levels": 12,
+          "rgbaBytes": 16777216,
+          "gpuBlockBytes": 5592405.333333333
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 199714,
+          "levels": 11,
+          "rgbaBytes": 4194304,
+          "gpuBlockBytes": 1398101.3333333333
+        }
+      ],
+      "decodedTextureBytes": 37748736,
+      "compressedGpuBytesWithMips": 12582914,
+      "sha256": "764c0a586e1a83edabcabcefd243085c1257e9feacb92578482e01a074149971"
+    },
+    "low": {
+      "filename": "red-dragon-low.glb",
+      "bytes": 4659916,
+      "images": [
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 986146,
+          "levels": 11,
+          "rgbaBytes": 4194304,
+          "gpuBlockBytes": 1398101.3333333333
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 333150,
+          "levels": 11,
+          "rgbaBytes": 4194304,
+          "gpuBlockBytes": 1398101.3333333333
+        },
+        {
+          "width": 1024,
+          "height": 1024,
+          "bytes": 199714,
+          "levels": 11,
+          "rgbaBytes": 4194304,
+          "gpuBlockBytes": 1398101.3333333333
+        }
+      ],
+      "decodedTextureBytes": 12582912,
+      "compressedGpuBytesWithMips": 4194306,
+      "sha256": "36c70e1f19f23548a7b87efe45dfbbcb518dcbc039695e0dc3c301a73afc2f13"
+    }
+  }
+}

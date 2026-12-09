@@ -229,7 +229,7 @@ export default function DragonTrail({ variant = 'default' }: { variant?: 'defaul
         const profileStart = aboutProfileDistance === undefined ? undefined : (aboutProfileDistance - (s - L)) / L;
         if (onStage && d3.ready) d3.setSpine(spine, W, profileStart, travelSpeed);
         else d3.visible = false;
-        d3.render();
+        d3.render(now);
         const mouth = d3.mouth(W);
         breath.update(dt, t, mouth, W, reduce || variant === 'about' ? 'off' : 'cycle', d3.jawOpen());
         breath.draw(ctx, mouth, W);

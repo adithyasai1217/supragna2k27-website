@@ -1,3 +1,4 @@
+import { phoneTransition, prepareMobileTransition } from '../transition/mobilePlayback';
 import { canonicalUrl } from '../site/publicUrl';
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
 import PageMetadata from '../site/PageMetadata';
@@ -43,8 +44,9 @@ export default function Home() {
           <Intro onEnter={() => {
             setEntering(true);
             introDone = true; toggleMusic(true);
+            if (phoneTransition()) void prepareMobileTransition().catch(() => {});
             // Begin loading during the gate exit, never animate a hidden dragon behind the intro.
-            void import('../dragon/dragon3d').then(({ loadDragon }) => loadDragon()).catch(() => {});
+            void import('../dragon/dragon3d').then(({ preloadDragon }) => preloadDragon()).catch(() => {});
           }} onDone={() => setIntro(false)} />
       )}
       <div inert={intro} style={intro && !entering ? { visibility: 'hidden' } : undefined}>

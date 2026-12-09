@@ -1,0 +1,10 @@
+import{chromium,firefox,webkit,devices}from'../../../tmp/qa-tools/node_modules/playwright/index.mjs';import{writeFile,mkdir}from'node:fs/promises';import assert from'node:assert/strict';
+const out=[];await mkdir('tmp/final-transitions',{recursive:true});
+for(const[name,engine,options]of[['chromium-android',chromium,devices['Pixel 7']],['firefox',firefox,{viewport:{width:1280,height:800}}],['webkit-iphone',webkit,devices['iPhone 13']]]){
+ const b=await engine.launch(name.startsWith('chromium')?{args:['--use-angle=d3d11','--use-gl=angle','--enable-gpu']}:{});const p=await b.newPage(options);const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(90000);
+ try{await p.goto('http://127.0.0.1:5190/events/');await p.locator('canvas[data-dragon-state]').waitFor({state:'attached'});await p.waitForFunction(()=>['ready','unavailable'].includes(document.querySelector('canvas[data-dragon-state]')?.dataset.dragonState));const states=[];
+ for(const size of[{width:390,height:844},{width:844,height:390}]){await p.setViewportSize(size);await p.evaluate(()=>scrollTo(0,document.body.scrollHeight*.5));await p.waitForTimeout(250);states.push(await p.locator('canvas[data-dragon-state]').evaluate(e=>({state:e.dataset.dragonState,asset:e.dataset.graphicsAsset,tier:e.dataset.graphicsTier})));}
+ const nav=[];for(const route of['Contact','Sponsors','About','Events','Contact','Events']){const start=Date.now();await p.getByRole('link',{name:route,exact:true}).first().click();await p.waitForFunction(()=>!document.querySelector('.tx,.transition-fallback'));nav.push({route,ms:Date.now()-start});}
+ assert.deepEqual(errors,[]);const resources=await p.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('.glb')).map(r=>({url:r.name,bytes:r.encodedBodySize})));assert.equal(resources.length,states[0].state==='ready'?1:0);out.push({name,states,nav,resources,canvases:await p.locator('canvas').count(),errors,status:'pass'});
+ }catch(e){out.push({name,status:'fail',error:e.message,errors})}finally{await b.close();await writeFile('tmp/final-browser-compat.json',JSON.stringify(out,null,2));console.log(out.at(-1))}
+}

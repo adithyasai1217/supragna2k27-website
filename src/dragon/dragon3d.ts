@@ -1,3 +1,4 @@
+import assetManifest from '../../public/models/adaptive/manifest.json';
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -5,18 +6,39 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RYU, RyuPose, usableSpine, type RigPoint } from './rigPose';
 import { scrollBodyLength } from './spineLength';
-import { FrameBudget } from './frameBudget';
+import { GRAPHICS, GraphicsCadence, graphics, graphicsAvailable } from './graphicsQuality';
 import type { Mouth } from './draw';
 
 export type P3 = RigPoint;
 const instances = new WeakMap<HTMLCanvasElement, Dragon3D>();
 let model: Promise<GLTF> | undefined;
-/** Red Chinese Dragon with its Blender skin and hair animation. */
+let download: Promise<ArrayBuffer> | undefined;
+const modelFile = () => {
+  const tier = graphics().assetTier;
+  return tier === 'high' ? 'red-chinese-dragon.glb?v=face-6' : `adaptive/red-dragon-${tier}.glb?v=${assetManifest.tiers[tier].sha256.slice(0, 12)}`;
+};
+/** Only the selected variant downloads. Prewarming bytes never creates a renderer or clone. */
+export function preloadDragon() {
+  if (!graphicsAvailable()) return Promise.reject(new Error('WebGL2 unavailable'));
+  return download ??= new THREE.FileLoader().setResponseType('arraybuffer')
+    .loadAsync(`${import.meta.env.BASE_URL}models/${modelFile()}`).then(value => value as ArrayBuffer)
+    .catch(error => { download = undefined; throw error; });
+}
 export function loadDragon() {
-  return model ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${import.meta.env.BASE_URL}models/red-chinese-dragon.glb?v=face-6`)
-    .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
-    .catch(error => { model = undefined; throw error; });
+  if (!model) {
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    model = preloadDragon().then(bytes => loader.parseAsync(bytes, `${import.meta.env.BASE_URL}models/`))
+      .then(gltf => { gltf.scene.updateMatrixWorld(true); return gltf; })
+      .catch(error => { model = undefined; throw error; });
+  }
+  return model;
+}
+/** Desktop flight waits for the renderer's shared parse, not only the downloaded bytes. */
+export function prepareDragon() {
+  return preloadDragon().then(() => {
+    if (!model) throw new Error('Dragon renderer not ready');
+    return model;
+  });
 }
 export const headReach = (width: number) => width * 3;
 
@@ -42,8 +64,7 @@ export class Dragon3D {
   private flight = false;
   private profileStart?: number;
   private travelSpeed?: number;
-  private budget = new FrameBudget();
-  private phone = false;
+  private budget = new GraphicsCadence();
   private requestedDpr = 1;
   private appliedDpr = 0;
   private vw = 1;
@@ -87,6 +108,7 @@ export class Dragon3D {
     key.position.set(-0.5, 1, 2); this.scene.add(key);
     const fill = new THREE.DirectionalLight(0xffffff, 0.7);
     fill.position.set(1, -0.3, 1); this.scene.add(fill);
+    canvas.dataset.graphicsAsset = graphics().assetTier;
     if (loadModel) void loadDragon().then(source => {
       if (this.disposed) return;
       this.actor = clone(source.scene);
@@ -104,9 +126,8 @@ export class Dragon3D {
   resize(width: number, height: number, dpr: number) {
     if (![width, height].every(value => Number.isFinite(value) && value > 0)) return;
     if (!Number.isFinite(dpr) || dpr <= 0) dpr = 1;
-    this.phone = width <= 760 || (window.matchMedia('(pointer: coarse)').matches && Math.min(width, height) <= 760);
     this.requestedDpr = dpr;
-    const ratio = this.phone ? Math.min(dpr, this.budget.ratio) : dpr;
+    const ratio = Math.min(dpr, GRAPHICS[graphics().tier].maxDpr);
     if (this.vw === width && this.vh === height && this.appliedDpr === ratio) return;
     this.vw = width; this.vh = height; this.appliedDpr = ratio;
     this.renderer.setPixelRatio(ratio); this.renderer.setSize(width, height, false);
@@ -143,7 +164,7 @@ export class Dragon3D {
     const x = (mouth.x + 1) * this.vw / 2, y = (1 - mouth.y) * this.vh / 2;
     return { x, y, dir: Math.atan2((1 - ahead.y) * this.vh / 2 - y, (ahead.x + 1) * this.vw / 2 - x), k: this.width * RYU.crimsonSize / 40 };
   }
-  render() {
+  render(frameTime = performance.now()) {
     if (this.disposed || this.contextLost || document.hidden) return;
     if (!this.ready || !this.visible || this.points.length < 2) {
       if (this.renderedVisible) this.renderer.clear();
@@ -151,14 +172,18 @@ export class Dragon3D {
       this.budget.reset();
       return;
     }
-    const now = performance.now();
-    if (this.renderedVisible && !this.budget.take(now, this.phone)) return;
-    if (this.phone && this.appliedDpr !== Math.min(this.requestedDpr, this.budget.ratio)) this.resize(this.vw, this.vh, this.requestedDpr);
-    const dt = Math.min(0.1, (now - this.lastFrame) / 1000);
+    const now = frameTime;
+    if (this.renderedVisible && !this.budget.take(now, GRAPHICS[graphics().tier].fps)) return;
+    if (this.appliedDpr !== Math.min(this.requestedDpr, GRAPHICS[graphics().tier].maxDpr)) this.resize(this.vw, this.vh, this.requestedDpr);
+    const interval = now - this.lastFrame;
+    const dt = Math.min(0.1, interval / 1000);
+    const started = performance.now();
     this.lastFrame = now;
     if (this.actor) this.actor.visible = this.visible && this.points.length > 1;
     if (this.visible && this.points.length > 1) this.pose?.update(this.points, this.width, dt, this.reduced, this.flight, this.profileStart, this.travelSpeed);
     this.renderer.render(this.scene, this.camera);
+    graphics().observe(interval, performance.now() - started, now);
+    this.renderer.domElement.dataset.graphicsTier = graphics().tier;
     this.renderedVisible = true;
   }
   release() {

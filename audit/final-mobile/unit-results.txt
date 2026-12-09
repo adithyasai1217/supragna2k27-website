@@ -1,0 +1,111 @@
+Full-size About flight, reversible scroll and committee-to-footer travel verified at five viewport widths.
+✔ scripts\about-flight.test.mjs (7724.9052ms)
+✔ device/GPU information selects one conservative asset tier without viewport width (37.5022ms)
+✔ cadence retains fractional phase at 30/60/90/120/144 Hz (3.4169ms)
+✔ sustained measured slow rendering reduces quality conservatively without changing asset tier (8.9264ms)
+✔ brief hitches, paused documents and transition gaps never cause a tier change (1.9329ms)
+✔ adaptive GLBs preserve every geometry/animation/bone/material byte and the original stays unchanged (852.3038ms)
+✔ neck and tail retain rigid spacing and bounded turns even on a hairpin route (153.837ms)
+✔ actual scroll joints transport their frames without pinching or abrupt roll between sections (4378.374ms)
+✔ opposing camera-facing normals rotate smoothly instead of collapsing the head frame (1483.098ms)
+✔ route sample spacing cannot make the body chase distant points or reverse its bend (2.1813ms)
+✔ a sudden scroll turn eases in while maintaining body length and trailing follow-through (276.0435ms)
+✔ a scroll jump across the About profile cannot instantly flip the head (571.4452ms)
+✔ neck-to-tail turning stiffness changes continuously instead of switching abruptly (1.7883ms)
+✔ one short kink cannot suddenly steer the skull or change the animal length (2.1465ms)
+{"bytes":9502960,"bones":60,"vertices":420527,"sampledMaxStretch":1.683620853451466,"motionDistance":0.07563256379288565}
+✔ scripts\crimson-dragon.test.mjs (13512.7078ms)
+{"flightBounds":[[34.23195315750791,-878.4745449024978,-160.446575613142],[822.7331922864237,-124.69691367238609,143.8662478763964]],"neckAnchored":true,"mouthFollowsHead":true}
+✔ scripts\crimson-flight.test.mjs (19897.0115ms)
+Visible elbow, wrist/paw and jaw movement verified across the complete cycle.
+Paired pupil refocusing, dilation and blink closure verified.
+Tongue stays recessed throughout the complete jaw cycle.
+✔ scripts\crimson-motion.test.mjs (8727.5313ms)
+✔ failed fire shaders/linking release allocated objects and return the CSS fallback signal (22.8798ms)
+✔ fire stops drawing on context loss and releases program/buffer on unmount (40.5094ms)
+✔ phone rendering retains 60 Hz cadence on high refresh screens (17.5104ms)
+✔ sustained slow phone frames lower backing resolution while desktop is unrestricted (0.6664ms)
+✔ brief hitches do not change resolution (26.906ms)
+✔ the lightweight intro retains the original sun, gate and exit projection at every viewport (25.577ms)
+✔ effort builds gradually, tail follows later and motion settles after stopping (5.7027ms)
+✔ locomotion timing is consistent across display rates and reduced motion freezes it (14.898ms)
+✔ the actual rig breathes and articulates while idle and increases activity during travel (6145.6168ms)
+✔ phone scroll lanes make broad reversible S turns with room for the head (166.1566ms)
+✔ phone crossing stays shallow, advances continuously and clears the complete tail (41.6196ms)
+✔ a first-frame stall cannot consume a phone crossing in one frame (9.4511ms)
+✔ phone crossing preserves original model provenance, full-tail exit and animated frames (4024.6112ms)
+✔ new-tab route URLs retain the deployment base and payment parameters (1.966ms)
+✔ root deployments, external assets and non-HTTP links remain intact (41.3795ms)
+✔ the public catalogue contains all 29 document events with valid registration context (3.3977ms)
+✔ all seven supplied documents are represented with complete event lists (2.415ms)
+✔ document-specific eligibility, timing and contest limits remain intact (20.7769ms)
+✔ official replacements retain departments and leave unrelated events unchanged (0.5302ms)
+✔ the actual public school and central exports use the supplied lists (0.5166ms)
+✔ Civil Engineering uses the latest supplied PDF venues and both-day timings (0.7116ms)
+✔ uses all 128 CSPRNG bits and preserves them in the reference (91.1898ms)
+✔ never falls back to predictable references if secure randomness fails (96.6962ms)
+✔ each summary receives an independent random reference (381.7045ms)
+✔ registration QR and app links carry the selected fee and unique reference (1276.0604ms)
+✔ invalid fees or reference formats do not produce a payment request (2.9358ms)
+✔ Home and Events central lineup matches the supplied six-event poster in order (16.346ms)
+✔ build exclusion preserves active and source models and rejects a newly referenced archive (1613.4909ms)
+✔ baked stage assets match their source revision and verified lossless output (281.7869ms)
+✔ scripts\red-dragon-flight.test.mjs (11817.3548ms)
+✔ phone validation permits Indian dialing formats but rejects embedded letters and extra plus signs (25.3853ms)
+✔ registration retains a real central or department event without accepting cross-school IDs (17.5359ms)
+✔ repaired derivative preserves original textures and the detailed surface (230.3164ms)
+✔ distal feet have solid claw weights and no triangles joining opposite legs (2085.3492ms)
+✔ the rebuilt mandible and tooth triangles remain rigid on their own joints (22.7999ms)
+✔ skin weights are normalized and the middle belly cannot follow a leg (137.538ms)
+✔ flight cycle articulates limbs; straight and curved skeleton poses stay bounded (4030.7115ms)
+✔ new whiskers and tail locks are closed solids with flexible, bounded chains (1853.1149ms)
+✔ turning rotates gradually, remains normalized and settles on the route tangent (199.0985ms)
+✔ scroll reversal follows a stable rotation and reduced motion resolves immediately (2.0168ms)
+✔ the actual rig keeps joint facing aligned with the safe body centreline (3824.417ms)
+✔ each public route has crawler metadata and retains prefixed production assets (2589.2599ms)
+✔ repository URL shells, schools, sitemap and noindex 404 agree (1406.3296ms)
+✔ route identity preserves search/hash and strips only the deployment prefix (105.524ms)
+✔ a stalled load times out and late results cannot resettle it (53.2453ms)
+✔ aborted and already-aborted transactions stop immediately (149.2229ms)
+✔ site configuration supports official, custom and repository URLs without double prefixes (29.3336ms)
+✔ guided head visits every real circle center in displayed order (297.8606ms)
+✔ About leaves the last circle outside the row before returning toward the committee (0.7391ms)
+✔ a long Events catalogue cannot fold the spline back at the first or final circle (74.2373ms)
+✔ blocks private credentials without including their values in diagnostics (5.77ms)
+✔ blocks secrets exposed as client environment variables (0.4462ms)
+✔ blocks private assets and source maps from published directories (2.4826ms)
+{
+  width: 44,
+  body: 699.32984,
+  min: 699.1047566073295,
+  max: 699.3298280727348
+}
+{
+  width: 100,
+  body: 1589.386,
+  min: 1587.88715952883,
+  max: 1589.385947364353
+}
+✔ scroll turns retain body length and head position instead of stretching (752.2736ms)
+✔ a contracted route extends the tail rather than shrinking the whole animal (12.9091ms)
+✔ tail extension stays finite with duplicate route samples (10.615ms)
+✔ the actual scroll rig keeps its length through changing bends and swimming phases (6271.5411ms)
+✔ CSP blocks executable inline code and inline stylesheet blocks, limiting the styling exception to attributes (31.4846ms)
+✔ Cloudflare and Apache use the same policy as the static HTML, with frame protection added as a header (74.0071ms)
+✔ the obsolete registration flow and false verification copy cannot return (4000.7391ms)
+✔ long unbroken names and college names wrap without clipping or dropping characters (17.1552ms)
+✔ the original reference GLB remains the exact supplied file, with self-contained textures (677.5396ms)
+✔ each marked point is reached exactly in order in both scroll directions (185.6374ms)
+✔ travel settles at each anchor without overshooting or drifting (0.7903ms)
+✔ 150 ms scroll response is consistent at 30/60/144 Hz and never overshoots (15.4541ms)
+✔ scroll easing respects reduced motion and does not jump on a zero-time frame (6.2909ms)
+✔ ordinary Home anchors carry continuous travel through long sections instead of holding (46.489ms)
+✔ only actual school waypoints settle and mixed sections never overshoot (36.258ms)
+ℹ tests 85
+ℹ suites 0
+ℹ pass 85
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20136.9946
