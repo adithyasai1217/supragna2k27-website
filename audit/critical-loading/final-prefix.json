@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "route": "events",
+      "status": 200,
+      "canonical": "https://supragna2k27.in/events",
+      "og": "https://supragna2k27.in/events"
+    },
+    {
+      "route": "aboutus",
+      "status": 200,
+      "canonical": "https://supragna2k27.in/aboutus",
+      "og": "https://supragna2k27.in/aboutus"
+    },
+    {
+      "route": "register",
+      "status": 200,
+      "canonical": "https://supragna2k27.in/register",
+      "og": "https://supragna2k27.in/register"
+    },
+    {
+      "route": "school-of-engineering",
+      "status": 200,
+      "canonical": "https://supragna2k27.in/school-of-engineering",
+      "og": "https://supragna2k27.in/school-of-engineering"
+    }
+  ],
+  "model": [
+    "http://127.0.0.1:5192/supragna2k27-website/models/red-chinese-dragon.glb?v=face-6"
+  ],
+  "errors": [],
+  "failed": [],
+  "robots": "User-agent: *\nAllow: /\nSitemap: https://supragna2k27.in/sitemap.xml\n",
+  "sitemap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://supragna2k27.in/</loc></url><url><loc>https://supragna2k27.in/schools</loc></url><url><loc>https://supragna2k27.in/events</loc></url><url><loc>https://supragna2k27.in/aboutus</loc></url><url><loc>https://supragna2k27.in/register</loc></url><url><loc>https://supragna2k27.in/contact</loc></url><url><loc>https://supragna2k27.in/sponsors</loc></url><url><loc>https://supragna2k27.in/mediaPartners</loc></url><url><loc>https://supragna2k27.in/brochure</loc></url><url><loc>https://supragna2k27.in/school-of-engineering</loc></url><url><loc>https://supragna2k27.in/school-of-science</loc></url><url><loc>https://supragna2k27.in/school-of-management</loc></url><url><loc>https://supragna2k27.in/school-of-arts-and-commerce</loc></url><url><loc>https://supragna2k27.in/school-of-law</loc></url></urlset>",
+  "notFound": 404
+}

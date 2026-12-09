@@ -1,0 +1,22 @@
+[
+  {
+    "version": "before",
+    "errors": [],
+    "asset": null
+  },
+  {
+    "version": "high",
+    "errors": [],
+    "asset": "high"
+  },
+  {
+    "version": "balanced",
+    "errors": [],
+    "asset": "high"
+  },
+  {
+    "version": "low",
+    "errors": [],
+    "asset": "high"
+  }
+]

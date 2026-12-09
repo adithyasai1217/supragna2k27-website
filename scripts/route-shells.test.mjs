@@ -8,7 +8,7 @@ import { ROUTE_TITLES, writeRouteShells } from './route-shells.mjs';
 test('each public route has crawler metadata and retains prefixed production assets', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'supragna-shell-'));
   try {
-    await writeFile(join(directory, 'index.html'), '<html><head><meta property="og:title" content="old"><meta property="og:url" content="old"></head><body><script src="/supragna2k27-website/assets/app.js"></script></body></html>');
+    await writeFile(join(directory, 'index.html'), '<html><head><link data-home-logo rel="preload" as="image" href="/logo.webp"><meta property="og:title" content="old"><meta property="og:url" content="old"></head><body><script src="/supragna2k27-website/assets/app.js"></script></body></html>');
     await writeRouteShells(directory);
     for (const route of Object.keys(ROUTE_TITLES)) {
       const html = await readFile(join(directory, route, 'index.html'), 'utf8');
@@ -17,6 +17,7 @@ test('each public route has crawler metadata and retains prefixed production ass
       assert(html.includes('/supragna2k27-website/assets/app.js'));
       assert(!html.includes('content="old"'));
       assert.equal(html.includes('rel="preload" as="image"'), route === '');
+      assert.equal(html.includes('data-home-logo'), route === '');
       if (!route) assert(html.includes('/supragna2k27-website/images/intro/torii.webp'));
     }
   } finally { await rm(directory, { recursive: true, force: true }); }

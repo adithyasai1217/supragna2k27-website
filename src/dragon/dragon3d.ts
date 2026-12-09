@@ -1,3 +1,4 @@
+import { preloadDragonBytes } from './modelBytes';
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -5,21 +6,14 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RYU, RyuPose, usableSpine, type RigPoint } from './rigPose';
 import { scrollBodyLength } from './spineLength';
-import { GRAPHICS, GraphicsCadence, graphics, graphicsAvailable } from './graphicsQuality';
+import { GRAPHICS, GraphicsCadence, graphics } from './graphicsQuality';
 import type { Mouth } from './draw';
 
 export type P3 = RigPoint;
 const instances = new WeakMap<HTMLCanvasElement, Dragon3D>();
 let model: Promise<GLTF> | undefined;
-let download: Promise<ArrayBuffer> | undefined;
-const modelFile = () => 'red-chinese-dragon.glb?v=face-6';
-/** Only the selected variant downloads. Prewarming bytes never creates a renderer or clone. */
-export function preloadDragon() {
-  if (!graphicsAvailable()) return Promise.reject(new Error('WebGL2 unavailable'));
-  return download ??= new THREE.FileLoader().setResponseType('arraybuffer')
-    .loadAsync(`${import.meta.env.BASE_URL}models/${modelFile()}`).then(value => value as ArrayBuffer)
-    .catch(error => { download = undefined; throw error; });
-}
+/** Shared static bytes can start before Three.js is downloaded or initialized. */
+export const preloadDragon = preloadDragonBytes;
 export function loadDragon() {
   if (!model) {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);

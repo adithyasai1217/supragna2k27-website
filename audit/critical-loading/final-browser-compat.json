@@ -1,0 +1,152 @@
+[
+  {
+    "name": "chromium-android",
+    "states": [
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      },
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      }
+    ],
+    "nav": [
+      {
+        "route": "Contact",
+        "ms": 2946
+      },
+      {
+        "route": "Sponsors",
+        "ms": 2528
+      },
+      {
+        "route": "About",
+        "ms": 2538
+      },
+      {
+        "route": "Events",
+        "ms": 2916
+      },
+      {
+        "route": "Contact",
+        "ms": 2569
+      },
+      {
+        "route": "Events",
+        "ms": 2279
+      }
+    ],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "canvases": 2,
+    "errors": [],
+    "status": "pass"
+  },
+  {
+    "name": "firefox",
+    "states": [
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      },
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      }
+    ],
+    "nav": [
+      {
+        "route": "Contact",
+        "ms": 2620
+      },
+      {
+        "route": "Sponsors",
+        "ms": 2245
+      },
+      {
+        "route": "About",
+        "ms": 2605
+      },
+      {
+        "route": "Events",
+        "ms": 3250
+      },
+      {
+        "route": "Contact",
+        "ms": 2908
+      },
+      {
+        "route": "Events",
+        "ms": 2595
+      }
+    ],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "canvases": 2,
+    "errors": [],
+    "status": "pass"
+  },
+  {
+    "name": "webkit-iphone",
+    "states": [
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      },
+      {
+        "state": "ready",
+        "asset": "high",
+        "tier": "high"
+      }
+    ],
+    "nav": [
+      {
+        "route": "Contact",
+        "ms": 3917
+      },
+      {
+        "route": "Sponsors",
+        "ms": 3050
+      },
+      {
+        "route": "About",
+        "ms": 3289
+      },
+      {
+        "route": "Events",
+        "ms": 4059
+      },
+      {
+        "route": "Contact",
+        "ms": 3961
+      },
+      {
+        "route": "Events",
+        "ms": 3177
+      }
+    ],
+    "resources": [
+      {
+        "url": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+        "bytes": 11267536
+      }
+    ],
+    "canvases": 2,
+    "errors": [],
+    "status": "pass"
+  }
+]

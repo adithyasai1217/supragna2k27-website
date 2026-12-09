@@ -1,0 +1,3086 @@
+{
+  "before-mobile": {
+    "mainthread-work-breakdown": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "groupLabel",
+          "valueType": "text",
+          "label": "Category"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Time Spent"
+        }
+      ],
+      "items": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 8779.45199999998
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1298.5199999999986
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 733.9439999999997
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 41.87599999999999
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 34.684
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 26.228000000000005
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 11.939999999999998
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ]
+    },
+    "bootup-time": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "total",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Total CPU Time"
+        },
+        {
+          "key": "scripting",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Evaluation"
+        },
+        {
+          "key": "scriptParseCompile",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Parse"
+        }
+      ],
+      "items": [
+        {
+          "url": "Unattributable",
+          "total": 8451.156000000025,
+          "scripting": 191.17600000000002,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:5193/",
+          "total": 1135.7679999999998,
+          "scripting": 112.41599999999998,
+          "scriptParseCompile": 4.016
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "total": 1100.0639999999983,
+          "scripting": 980.6399999999984,
+          "scriptParseCompile": 3.516
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Home-CsIEdQdh.js",
+          "total": 195.79600000000002,
+          "scripting": 9.436,
+          "scriptParseCompile": 0.364
+        }
+      ],
+      "summary": {
+        "wastedMs": 1301.5639999999983
+      },
+      "sortedBy": [
+        "total"
+      ]
+    },
+    "network-requests": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "protocol",
+          "valueType": "text",
+          "label": "Protocol"
+        },
+        {
+          "key": "networkRequestTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network Request Time"
+        },
+        {
+          "key": "networkEndTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network End Time"
+        },
+        {
+          "key": "transferSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Transfer Size"
+        },
+        {
+          "key": "resourceSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Resource Size"
+        },
+        {
+          "key": "statusCode",
+          "valueType": "text",
+          "label": "Status Code"
+        },
+        {
+          "key": "mimeType",
+          "valueType": "text",
+          "label": "MIME Type"
+        },
+        {
+          "key": "resourceType",
+          "valueType": "text",
+          "label": "Resource Type"
+        }
+      ],
+      "items": [
+        {
+          "url": "http://127.0.0.1:5193/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 2.621999999973923,
+          "networkEndTime": 10.658999999985099,
+          "finished": true,
+          "transferSize": 3815,
+          "resourceSize": 3647,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/fonts/Oswald-latin.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 41.74000000022352,
+          "networkRequestTime": 43.407000000122935,
+          "networkEndTime": 66.96199999982491,
+          "finished": true,
+          "transferSize": 12620,
+          "resourceSize": 12436,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/fonts/IbarraRealNova-Regular.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 42.75100000016391,
+          "networkRequestTime": 44.462999999988824,
+          "networkEndTime": 67.28600000031292,
+          "finished": true,
+          "transferSize": 21592,
+          "resourceSize": 21408,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 43.58499999996275,
+          "networkRequestTime": 64.97099999990314,
+          "networkEndTime": 75.7050000000745,
+          "finished": true,
+          "transferSize": 300957,
+          "resourceSize": 300746,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-C7MpiZ50.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 44.002000000327826,
+          "networkRequestTime": 68.30899999989197,
+          "networkEndTime": 74.8570000003092,
+          "finished": true,
+          "transferSize": 12354,
+          "resourceSize": 12186,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/images/intro/torii.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 44.42700000014156,
+          "networkRequestTime": 69.2770000002347,
+          "networkEndTime": 81.78099999995902,
+          "finished": true,
+          "transferSize": 161256,
+          "resourceSize": 161054,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Home-CsIEdQdh.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 167.90700000012293,
+          "networkRequestTime": 169.01800000015646,
+          "networkEndTime": 174.74399999994785,
+          "finished": true,
+          "transferSize": 15894,
+          "resourceSize": 15719,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Sections-DKx5dYNd.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 168.62300000013784,
+          "networkRequestTime": 170.08399999979883,
+          "networkEndTime": 174.4279999998398,
+          "finished": true,
+          "transferSize": 6271,
+          "resourceSize": 6096,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/SiteFooter-WMxUd-Bq.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 169.2039999999106,
+          "networkRequestTime": 170.96400000015274,
+          "networkEndTime": 177.60999999986961,
+          "finished": true,
+          "transferSize": 26518,
+          "resourceSize": 26343,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/SiteFooter-CgyXaMfe.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 169.69399999966845,
+          "networkRequestTime": 171.9079999998212,
+          "networkEndTime": 176.27400000020862,
+          "finished": true,
+          "transferSize": 2346,
+          "resourceSize": 2179,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/schoolsData-ByhCeogD.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 170.79400000022724,
+          "networkRequestTime": 172.59700000006706,
+          "networkEndTime": 181.47999999998137,
+          "finished": true,
+          "transferSize": 37235,
+          "resourceSize": 37060,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/schoolsData-BZalT-Io.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 171.30300000030547,
+          "networkRequestTime": 173.2839999999851,
+          "networkEndTime": 179.55899999989197,
+          "finished": true,
+          "transferSize": 5040,
+          "resourceSize": 4872,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Sections-D1Z2sXu6.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 172.160000000149,
+          "networkRequestTime": 178.46500000031665,
+          "networkEndTime": 181.90100000007078,
+          "finished": true,
+          "transferSize": 1059,
+          "resourceSize": 892,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/home-KkgarqnH.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 172.96799999987707,
+          "networkRequestTime": 179.89600000018254,
+          "networkEndTime": 183.73300000000745,
+          "finished": true,
+          "transferSize": 7899,
+          "resourceSize": 7731,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/graphicsQuality--l5uftWB.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 173.68500000005588,
+          "networkRequestTime": 180.41200000001118,
+          "networkEndTime": 184.59499999973923,
+          "finished": true,
+          "transferSize": 598,
+          "resourceSize": 424,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Home-CkILZGVI.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 173.9320000000298,
+          "networkRequestTime": 182.37099999981,
+          "networkEndTime": 189.63600000040606,
+          "finished": true,
+          "transferSize": 2811,
+          "resourceSize": 2644,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/favicon.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 215.0109999999404,
+          "networkRequestTime": 215.7770000002347,
+          "networkEndTime": 222.35999999986961,
+          "finished": true,
+          "transferSize": 5751,
+          "resourceSize": 5567,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/images/japanese-v2/logo.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 250.36899999994785,
+          "networkRequestTime": 251.39500000001863,
+          "networkEndTime": 263.0639999997802,
+          "finished": true,
+          "transferSize": 562416,
+          "resourceSize": 562160,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/images/intro/grain.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 511.3350000004284,
+          "networkRequestTime": 512.2160000000149,
+          "networkEndTime": 518.097000000067,
+          "finished": true,
+          "transferSize": 25424,
+          "resourceSize": 25240,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/dragon3d-YmIBMiEH.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 791.9739999999292,
+          "networkRequestTime": 793.1899999999441,
+          "networkEndTime": 805.902999999933,
+          "finished": true,
+          "transferSize": 692101,
+          "resourceSize": 691836,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/models/red-chinese-dragon.glb?v=face-6",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 900.2360000000335,
+          "networkRequestTime": 901.5049999998882,
+          "networkEndTime": 1044.1680000000633,
+          "finished": true,
+          "transferSize": 11269259,
+          "resourceSize": 11267536,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Fetch",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "networkStartTimeTs": 3573351599,
+        "initiators": [
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 19,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 26,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 56,
+            "columnNumber": 79
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 57,
+            "columnNumber": 73
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 58,
+            "columnNumber": 86
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/assets/Home-CkILZGVI.css"
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        ]
+      }
+    },
+    "long-tasks": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "startTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Start Time"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Duration"
+        }
+      ],
+      "items": [
+        {
+          "url": "Unattributable",
+          "duration": 7209,
+          "startTime": 1076.5890000000002
+        },
+        {
+          "url": "Unattributable",
+          "duration": 355,
+          "startTime": 8588.589
+        },
+        {
+          "url": "http://127.0.0.1:5193/",
+          "duration": 342.0000000000001,
+          "startTime": 734.589
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "duration": 227,
+          "startTime": 8996.178
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "duration": 208,
+          "startTime": 8335.589
+        },
+        {
+          "url": "http://127.0.0.1:5193/",
+          "duration": 200,
+          "startTime": 12825.767
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Home-CsIEdQdh.js",
+          "duration": 94,
+          "startTime": 9223.178
+        },
+        {
+          "url": "Unattributable",
+          "duration": 63,
+          "startTime": 602.589
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "duration": 50,
+          "startTime": 8285.589
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ],
+      "skipSumming": [
+        "startTime"
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "urls": [
+          "Unattributable",
+          "http://127.0.0.1:5193/",
+          "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "http://127.0.0.1:5193/assets/Home-CsIEdQdh.js"
+        ],
+        "tasks": [
+          {
+            "urlIndex": 0,
+            "startTime": 1076.6,
+            "duration": 7209,
+            "other": 7209
+          },
+          {
+            "urlIndex": 0,
+            "startTime": 8588.6,
+            "duration": 355,
+            "other": 355,
+            "scriptEvaluation": 0
+          },
+          {
+            "urlIndex": 1,
+            "startTime": 734.6,
+            "duration": 342,
+            "other": 342,
+            "paintCompositeRender": 0,
+            "styleLayout": 0
+          },
+          {
+            "urlIndex": 2,
+            "startTime": 8996.2,
+            "duration": 227,
+            "other": 227
+          },
+          {
+            "urlIndex": 2,
+            "startTime": 8335.6,
+            "duration": 208,
+            "other": 208
+          },
+          {
+            "urlIndex": 1,
+            "startTime": 12825.8,
+            "duration": 200,
+            "other": 200,
+            "scriptEvaluation": 0
+          },
+          {
+            "urlIndex": 3,
+            "startTime": 9223.2,
+            "duration": 94,
+            "other": 94,
+            "paintCompositeRender": 0,
+            "scriptEvaluation": 0,
+            "styleLayout": 0
+          },
+          {
+            "urlIndex": 0,
+            "startTime": 602.6,
+            "duration": 63,
+            "other": 63,
+            "scriptEvaluation": 0
+          },
+          {
+            "urlIndex": 2,
+            "startTime": 8285.6,
+            "duration": 50,
+            "other": 50,
+            "scriptEvaluation": 0,
+            "styleLayout": 0
+          }
+        ]
+      }
+    },
+    "lcp-breakdown-insight": null
+  },
+  "before-desktop": {
+    "mainthread-work-breakdown": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "groupLabel",
+          "valueType": "text",
+          "label": "Category"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Time Spent"
+        }
+      ],
+      "items": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 2344.9540000000125
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 369.3199999999993
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 247.37699999999995
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 48.456999999999645
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 8.359999999999996
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 6.9369999999999985
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 2.921
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ]
+    },
+    "bootup-time": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "total",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Total CPU Time"
+        },
+        {
+          "key": "scripting",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Evaluation"
+        },
+        {
+          "key": "scriptParseCompile",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Parse"
+        }
+      ],
+      "items": [
+        {
+          "url": "Unattributable",
+          "total": 2192.1490000000495,
+          "scripting": 42.157000000000004,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "total": 532.4469999999992,
+          "scripting": 295.6379999999992,
+          "scriptParseCompile": 0.696
+        },
+        {
+          "url": "http://127.0.0.1:5193/",
+          "total": 235.63799999999958,
+          "scripting": 26.892999999999986,
+          "scriptParseCompile": 1.0849999999999997
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Home-CsIEdQdh.js",
+          "total": 55.469,
+          "scripting": 3.9819999999999998,
+          "scriptParseCompile": 0.079
+        }
+      ],
+      "summary": {
+        "wastedMs": 370.5299999999992
+      },
+      "sortedBy": [
+        "total"
+      ]
+    },
+    "network-requests": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "protocol",
+          "valueType": "text",
+          "label": "Protocol"
+        },
+        {
+          "key": "networkRequestTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network Request Time"
+        },
+        {
+          "key": "networkEndTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network End Time"
+        },
+        {
+          "key": "transferSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Transfer Size"
+        },
+        {
+          "key": "resourceSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Resource Size"
+        },
+        {
+          "key": "statusCode",
+          "valueType": "text",
+          "label": "Status Code"
+        },
+        {
+          "key": "mimeType",
+          "valueType": "text",
+          "label": "MIME Type"
+        },
+        {
+          "key": "resourceType",
+          "valueType": "text",
+          "label": "Resource Type"
+        }
+      ],
+      "items": [
+        {
+          "url": "http://127.0.0.1:5193/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 2.8059999998658895,
+          "networkEndTime": 10.173999999649823,
+          "finished": true,
+          "transferSize": 3815,
+          "resourceSize": 3647,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/fonts/Oswald-latin.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 105.05099999997765,
+          "networkRequestTime": 106.98199999984354,
+          "networkEndTime": 129.9989999998361,
+          "finished": true,
+          "transferSize": 12620,
+          "resourceSize": 12436,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/fonts/IbarraRealNova-Regular.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 106.0289999996312,
+          "networkRequestTime": 107.44399999966845,
+          "networkEndTime": 130.86799999978393,
+          "finished": true,
+          "transferSize": 21592,
+          "resourceSize": 21408,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 106.80800000019372,
+          "networkRequestTime": 122.50400000018999,
+          "networkEndTime": 138.39999999990687,
+          "finished": true,
+          "transferSize": 300957,
+          "resourceSize": 300746,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-C7MpiZ50.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 107.19399999966845,
+          "networkRequestTime": 124.49299999978393,
+          "networkEndTime": 133.60900000017136,
+          "finished": true,
+          "transferSize": 12354,
+          "resourceSize": 12186,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/images/intro/torii.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 107.58699999982491,
+          "networkRequestTime": 125.01200000010431,
+          "networkEndTime": 137.98999999975786,
+          "finished": true,
+          "transferSize": 161256,
+          "resourceSize": 161054,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Home-CsIEdQdh.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 243.95099999988452,
+          "networkRequestTime": 245.3249999997206,
+          "networkEndTime": 254.85099999979138,
+          "finished": true,
+          "transferSize": 15894,
+          "resourceSize": 15719,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Sections-DKx5dYNd.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 244.88399999961257,
+          "networkRequestTime": 245.82799999974668,
+          "networkEndTime": 254.15099999960512,
+          "finished": true,
+          "transferSize": 6271,
+          "resourceSize": 6096,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/SiteFooter-WMxUd-Bq.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 245.2390000000596,
+          "networkRequestTime": 246.47599999979138,
+          "networkEndTime": 254.56099999975413,
+          "finished": true,
+          "transferSize": 26518,
+          "resourceSize": 26343,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/SiteFooter-CgyXaMfe.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 246.20200000004843,
+          "networkRequestTime": 248.19099999964237,
+          "networkEndTime": 256.1459999997169,
+          "finished": true,
+          "transferSize": 2346,
+          "resourceSize": 2179,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/schoolsData-ByhCeogD.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 247.26699999999255,
+          "networkRequestTime": 249.19599999999627,
+          "networkEndTime": 257.8329999996349,
+          "finished": true,
+          "transferSize": 37235,
+          "resourceSize": 37060,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/schoolsData-BZalT-Io.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 248.07099999999627,
+          "networkRequestTime": 249.78399999951944,
+          "networkEndTime": 261.5739999995567,
+          "finished": true,
+          "transferSize": 5040,
+          "resourceSize": 4872,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Sections-D1Z2sXu6.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 248.87099999981,
+          "networkRequestTime": 250.875,
+          "networkEndTime": 260.74399999994785,
+          "finished": true,
+          "transferSize": 1059,
+          "resourceSize": 892,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/home-KkgarqnH.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 249.5120000001043,
+          "networkRequestTime": 258.80099999997765,
+          "networkEndTime": 268.4839999997057,
+          "finished": true,
+          "transferSize": 7899,
+          "resourceSize": 7731,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/graphicsQuality--l5uftWB.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 250.44099999964237,
+          "networkRequestTime": 259.48199999984354,
+          "networkEndTime": 267.6110000000335,
+          "finished": true,
+          "transferSize": 598,
+          "resourceSize": 424,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/Home-CkILZGVI.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 250.9149999995716,
+          "networkRequestTime": 259.88100000005215,
+          "networkEndTime": 267.2909999997355,
+          "finished": true,
+          "transferSize": 2811,
+          "resourceSize": 2644,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/favicon.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 300.6009999997914,
+          "networkRequestTime": 301.456999999471,
+          "networkEndTime": 308.4409999996424,
+          "finished": true,
+          "transferSize": 5751,
+          "resourceSize": 5567,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/images/japanese-v2/logo-620.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 338.4119999995455,
+          "networkRequestTime": 339.43699999991804,
+          "networkEndTime": 347.8029999998398,
+          "finished": true,
+          "transferSize": 275524,
+          "resourceSize": 275304,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/images/intro/grain.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 586.910000000149,
+          "networkRequestTime": 588.0449999999255,
+          "networkEndTime": 595.4449999998324,
+          "finished": true,
+          "transferSize": 25424,
+          "resourceSize": 25240,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/dragon3d-YmIBMiEH.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 939.807999999728,
+          "networkRequestTime": 941.1739999996498,
+          "networkEndTime": 959.4569999999367,
+          "finished": true,
+          "transferSize": 692101,
+          "resourceSize": 691836,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5193/models/red-chinese-dragon.glb?v=face-6",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1057.7340000001714,
+          "networkRequestTime": 1059.0389999998733,
+          "networkEndTime": 3034.526000000071,
+          "finished": true,
+          "transferSize": 11269259,
+          "resourceSize": 11267536,
+          "statusCode": 200,
+          "mimeType": "application/octet-stream",
+          "resourceType": "Fetch",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "networkStartTimeTs": 3590655802,
+        "initiators": [
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 19,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 26,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 56,
+            "columnNumber": 79
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 57,
+            "columnNumber": 73
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/",
+            "lineNumber": 58,
+            "columnNumber": 86
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5193/assets/Home-CkILZGVI.css"
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        ]
+      }
+    },
+    "long-tasks": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "startTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Start Time"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Duration"
+        }
+      ],
+      "items": [
+        {
+          "url": "Unattributable",
+          "duration": 1840,
+          "startTime": 277.446
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "duration": 182,
+          "startTime": 2298.446
+        },
+        {
+          "url": "Unattributable",
+          "duration": 83,
+          "startTime": 2215.446
+        },
+        {
+          "url": "http://127.0.0.1:5193/assets/index-tQYZVQts.js",
+          "duration": 60,
+          "startTime": 2130.446
+        },
+        {
+          "url": "Unattributable",
+          "duration": 56,
+          "startTime": 176.446
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ],
+      "skipSumming": [
+        "startTime"
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "urls": [
+          "Unattributable",
+          "http://127.0.0.1:5193/assets/index-tQYZVQts.js"
+        ],
+        "tasks": [
+          {
+            "urlIndex": 0,
+            "startTime": 277.4,
+            "duration": 1840,
+            "other": 1840
+          },
+          {
+            "urlIndex": 1,
+            "startTime": 2298.4,
+            "duration": 182,
+            "other": 182
+          },
+          {
+            "urlIndex": 0,
+            "startTime": 2215.4,
+            "duration": 83,
+            "other": 83,
+            "scriptEvaluation": 0
+          },
+          {
+            "urlIndex": 1,
+            "startTime": 2130.4,
+            "duration": 60,
+            "other": 60
+          },
+          {
+            "urlIndex": 0,
+            "startTime": 176.4,
+            "duration": 56,
+            "other": 56
+          }
+        ]
+      }
+    },
+    "lcp-breakdown-insight": {
+      "type": "list",
+      "items": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 13.59
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 2908.086
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "1,HTML,1,BODY,2,DIV,1,DIV,1,P",
+          "selector": "body > div#root > div.in > p.in-vertical",
+          "boundingRect": {
+            "top": 322,
+            "bottom": 578,
+            "left": 72,
+            "right": 101,
+            "width": 29,
+            "height": 257
+          },
+          "snippet": "<p class=\"in-vertical kanji\" aria-hidden=\"true\">",
+          "nodeLabel": "\u00e3\u201a\u00b9\u00e3\u0192\u2014\u00e3\u0192\u00a9\u00e3\u201a\u00b0\u00e3\u0192\u0160 \u00e4\u00ba\u0152\u00e3\u20ac\u2021\u00e4\u00ba\u0152\u00e4\u00b8\u0192"
+        }
+      ]
+    }
+  },
+  "after-mobile": {
+    "mainthread-work-breakdown": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "groupLabel",
+          "valueType": "text",
+          "label": "Category"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Time Spent"
+        }
+      ],
+      "items": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 1079.8359999999957
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 839.0479999999978
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 374.07199999999995
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 76.2319999999995
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 9.311999999999994
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 8.616
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 4.432
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ]
+    },
+    "bootup-time": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "total",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Total CPU Time"
+        },
+        {
+          "key": "scripting",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Evaluation"
+        },
+        {
+          "key": "scriptParseCompile",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Parse"
+        }
+      ],
+      "items": [
+        {
+          "url": "http://127.0.0.1:5190/assets/Home-lv0mlS4t.js",
+          "total": 733.8479999999993,
+          "scripting": 171.35999999999987,
+          "scriptParseCompile": 0.116
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+          "total": 697.3799999999985,
+          "scripting": 634.8359999999985,
+          "scriptParseCompile": 2.032
+        },
+        {
+          "url": "Unattributable",
+          "total": 472.2879999999937,
+          "scripting": 3.7399999999999998,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:5190/",
+          "total": 349.78400000000005,
+          "scripting": 8.299999999999997,
+          "scriptParseCompile": 1.788
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/modelBytes-ZgOD5Xop.js",
+          "total": 124.516,
+          "scripting": 18.452,
+          "scriptParseCompile": 0.136
+        }
+      ],
+      "summary": {
+        "wastedMs": 840.7599999999984
+      },
+      "sortedBy": [
+        "total"
+      ]
+    },
+    "network-requests": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "protocol",
+          "valueType": "text",
+          "label": "Protocol"
+        },
+        {
+          "key": "networkRequestTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network Request Time"
+        },
+        {
+          "key": "networkEndTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network End Time"
+        },
+        {
+          "key": "transferSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Transfer Size"
+        },
+        {
+          "key": "resourceSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Resource Size"
+        },
+        {
+          "key": "statusCode",
+          "valueType": "text",
+          "label": "Status Code"
+        },
+        {
+          "key": "mimeType",
+          "valueType": "text",
+          "label": "MIME Type"
+        },
+        {
+          "key": "resourceType",
+          "valueType": "text",
+          "label": "Resource Type"
+        }
+      ],
+      "items": [
+        {
+          "url": "http://127.0.0.1:5190/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 0.8599999998696148,
+          "networkEndTime": 4.725999999791384,
+          "finished": true,
+          "transferSize": 4113,
+          "resourceSize": 3945,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/images/japanese-v2/logo.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 33.924999999813735,
+          "networkRequestTime": 34.609999999869615,
+          "networkEndTime": 43.85900000017136,
+          "finished": true,
+          "transferSize": 562402,
+          "resourceSize": 562160,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/fonts/Oswald-latin.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 34.30899999989197,
+          "networkRequestTime": 34.80200000014156,
+          "networkEndTime": 41.7679999996908,
+          "finished": true,
+          "transferSize": 12606,
+          "resourceSize": 12436,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/fonts/IbarraRealNova-Regular.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 34.38799999980256,
+          "networkRequestTime": 34.95199999958277,
+          "networkEndTime": 43.38400000007823,
+          "finished": true,
+          "transferSize": 21578,
+          "resourceSize": 21408,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 34.60399999981746,
+          "networkRequestTime": 38.751999999862164,
+          "networkEndTime": 43.6929999999702,
+          "finished": true,
+          "transferSize": 300999,
+          "resourceSize": 300788,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/index-C7MpiZ50.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 34.70800000010058,
+          "networkRequestTime": 39.39699999988079,
+          "networkEndTime": 42.37000000011176,
+          "finished": true,
+          "transferSize": 12354,
+          "resourceSize": 12186,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/images/intro/torii.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 34.77999999979511,
+          "networkRequestTime": 39.52100000018254,
+          "networkEndTime": 44.01200000010431,
+          "finished": true,
+          "transferSize": 161242,
+          "resourceSize": 161054,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Home-lv0mlS4t.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 74.6750000002794,
+          "networkRequestTime": 75.11100000003353,
+          "networkEndTime": 78.88200000021607,
+          "finished": true,
+          "transferSize": 15600,
+          "resourceSize": 15425,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/modelBytes-ZgOD5Xop.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 74.8859999999404,
+          "networkRequestTime": 75.33199999947101,
+          "networkEndTime": 78.67900000000373,
+          "finished": true,
+          "transferSize": 655,
+          "resourceSize": 481,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Sections-CTfe4mWf.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 74.98199999984354,
+          "networkRequestTime": 75.47599999979138,
+          "networkEndTime": 79.05500000016764,
+          "finished": true,
+          "transferSize": 6305,
+          "resourceSize": 6130,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/SiteFooter-C0tJvC-O.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 75.08699999982491,
+          "networkRequestTime": 75.62999999988824,
+          "networkEndTime": 79.42299999995157,
+          "finished": true,
+          "transferSize": 26518,
+          "resourceSize": 26343,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/SiteFooter-CgyXaMfe.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 75.17700000014156,
+          "networkRequestTime": 75.77999999979511,
+          "networkEndTime": 78.41899999976158,
+          "finished": true,
+          "transferSize": 2346,
+          "resourceSize": 2179,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/schoolsData-Du7WOLLf.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 75.4429999999702,
+          "networkRequestTime": 77.04700000025332,
+          "networkEndTime": 79.8589999997057,
+          "finished": true,
+          "transferSize": 37235,
+          "resourceSize": 37060,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/schoolsData-BZalT-Io.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 75.55499999970198,
+          "networkRequestTime": 77.29000000003725,
+          "networkEndTime": 80.88299999991432,
+          "finished": true,
+          "transferSize": 5040,
+          "resourceSize": 4872,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Sections-D1Z2sXu6.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 75.70699999993667,
+          "networkRequestTime": 77.4769999999553,
+          "networkEndTime": 81.62399999983609,
+          "finished": true,
+          "transferSize": 1059,
+          "resourceSize": 892,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/home-KkgarqnH.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 75.87600000016391,
+          "networkRequestTime": 77.69499999983236,
+          "networkEndTime": 81.2949999999255,
+          "finished": true,
+          "transferSize": 7899,
+          "resourceSize": 7731,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/graphicsQuality--l5uftWB.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 76.09899999992922,
+          "networkRequestTime": 79.59299999987707,
+          "networkEndTime": 82.4660000000149,
+          "finished": true,
+          "transferSize": 598,
+          "resourceSize": 424,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Home-CkILZGVI.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 76.20200000004843,
+          "networkRequestTime": 80.02000000001863,
+          "networkEndTime": 83.63700000010431,
+          "finished": true,
+          "transferSize": 2811,
+          "resourceSize": 2644,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/favicon.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 89.59099999954924,
+          "networkRequestTime": 89.84200000017881,
+          "networkEndTime": 92.35699999984354,
+          "finished": true,
+          "transferSize": 5736,
+          "resourceSize": 5567,
+          "statusCode": 200,
+          "mimeType": "image/png",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/images/intro/grain.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 388.85800000000745,
+          "networkRequestTime": 389.1619999995455,
+          "networkEndTime": 392.52499999990687,
+          "finished": true,
+          "transferSize": 25409,
+          "resourceSize": 25240,
+          "statusCode": 200,
+          "mimeType": "image/png",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 604.9199999999255,
+          "networkRequestTime": 605.402999999933,
+          "networkEndTime": 639.2450000001118,
+          "finished": true,
+          "transferSize": 11269252,
+          "resourceSize": 11267536,
+          "statusCode": 200,
+          "mimeType": "model/gltf-binary",
+          "resourceType": "XHR",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "networkStartTimeTs": 3602632205,
+        "initiators": [
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 6,
+            "columnNumber": 296
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 20,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 27,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 57,
+            "columnNumber": 79
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 58,
+            "columnNumber": 73
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 59,
+            "columnNumber": 86
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/assets/Home-CkILZGVI.css"
+          }
+        ]
+      }
+    },
+    "long-tasks": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "startTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Start Time"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Duration"
+        }
+      ],
+      "items": [
+        {
+          "url": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+          "duration": 238,
+          "startTime": 5853.449999999999
+        },
+        {
+          "url": "Unattributable",
+          "duration": 147,
+          "startTime": 763.69
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/modelBytes-ZgOD5Xop.js",
+          "duration": 121,
+          "startTime": 62704.14
+        },
+        {
+          "url": "http://127.0.0.1:5190/",
+          "duration": 92,
+          "startTime": 671.69
+        },
+        {
+          "url": "Unattributable",
+          "duration": 64,
+          "startTime": 600.69
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+          "duration": 64,
+          "startTime": 5102.07
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ],
+      "skipSumming": [
+        "startTime"
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "urls": [
+          "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+          "Unattributable",
+          "http://127.0.0.1:5190/assets/modelBytes-ZgOD5Xop.js",
+          "http://127.0.0.1:5190/"
+        ],
+        "tasks": [
+          {
+            "urlIndex": 0,
+            "startTime": 5853.4,
+            "duration": 238,
+            "other": 238
+          },
+          {
+            "urlIndex": 1,
+            "startTime": 763.7,
+            "duration": 147,
+            "other": 147
+          },
+          {
+            "urlIndex": 2,
+            "startTime": 62704.1,
+            "duration": 121,
+            "other": 121
+          },
+          {
+            "urlIndex": 3,
+            "startTime": 671.7,
+            "duration": 92,
+            "other": 92,
+            "paintCompositeRender": 0,
+            "styleLayout": 0
+          },
+          {
+            "urlIndex": 1,
+            "startTime": 600.7,
+            "duration": 64,
+            "other": 64
+          },
+          {
+            "urlIndex": 0,
+            "startTime": 5102.1,
+            "duration": 64,
+            "other": 64
+          }
+        ]
+      }
+    },
+    "lcp-breakdown-insight": {
+      "type": "list",
+      "items": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 5.401
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 338.064
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "after-desktop": {
+    "mainthread-work-breakdown": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "groupLabel",
+          "valueType": "text",
+          "label": "Category"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Time Spent"
+        }
+      ],
+      "items": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 301.44199999999995
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 97.08500000000038
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 94.32699999999987
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 17.523999999999884
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 2.369
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 2.267999999999998
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 1.09
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ]
+    },
+    "bootup-time": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "total",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Total CPU Time"
+        },
+        {
+          "key": "scripting",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Evaluation"
+        },
+        {
+          "key": "scriptParseCompile",
+          "granularity": 1,
+          "valueType": "ms",
+          "label": "Script Parse"
+        }
+      ],
+      "items": [
+        {
+          "url": "http://127.0.0.1:5190/assets/Home-lv0mlS4t.js",
+          "total": 173.02799999999988,
+          "scripting": 41.07600000000001,
+          "scriptParseCompile": 0.039
+        },
+        {
+          "url": "Unattributable",
+          "total": 168.63799999999884,
+          "scripting": 1.08,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:5190/",
+          "total": 76.59899999999999,
+          "scripting": 1.9819999999999993,
+          "scriptParseCompile": 0.42600000000000005
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+          "total": 62.07700000000003,
+          "scripting": 46.86700000000002,
+          "scriptParseCompile": 0.498
+        }
+      ],
+      "summary": {
+        "wastedMs": 91.96800000000002
+      },
+      "sortedBy": [
+        "total"
+      ]
+    },
+    "network-requests": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "protocol",
+          "valueType": "text",
+          "label": "Protocol"
+        },
+        {
+          "key": "networkRequestTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network Request Time"
+        },
+        {
+          "key": "networkEndTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Network End Time"
+        },
+        {
+          "key": "transferSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Transfer Size"
+        },
+        {
+          "key": "resourceSize",
+          "valueType": "bytes",
+          "displayUnit": "kb",
+          "granularity": 1,
+          "label": "Resource Size"
+        },
+        {
+          "key": "statusCode",
+          "valueType": "text",
+          "label": "Status Code"
+        },
+        {
+          "key": "mimeType",
+          "valueType": "text",
+          "label": "MIME Type"
+        },
+        {
+          "key": "resourceType",
+          "valueType": "text",
+          "label": "Resource Type"
+        }
+      ],
+      "items": [
+        {
+          "url": "http://127.0.0.1:5190/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 0.9380000005476177,
+          "networkEndTime": 4.831000000238419,
+          "finished": true,
+          "transferSize": 4113,
+          "resourceSize": 3945,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/images/japanese-v2/logo-620.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 15.609000000171363,
+          "networkRequestTime": 16.34400000050664,
+          "networkEndTime": 26.126000000629574,
+          "finished": true,
+          "transferSize": 275510,
+          "resourceSize": 275304,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/fonts/Oswald-latin.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 15.994000000413507,
+          "networkRequestTime": 16.575000000186265,
+          "networkEndTime": 24.78000000026077,
+          "finished": true,
+          "transferSize": 12606,
+          "resourceSize": 12436,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/fonts/IbarraRealNova-Regular.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 16.07800000021234,
+          "networkRequestTime": 16.704000000376254,
+          "networkEndTime": 26.039000000339,
+          "finished": true,
+          "transferSize": 21578,
+          "resourceSize": 21408,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 16.29600000055507,
+          "networkRequestTime": 20.431000000797212,
+          "networkEndTime": 26.565000000409782,
+          "finished": true,
+          "transferSize": 300999,
+          "resourceSize": 300788,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/index-C7MpiZ50.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 16.39600000018254,
+          "networkRequestTime": 21.119000000413507,
+          "networkEndTime": 24.375,
+          "finished": true,
+          "transferSize": 12354,
+          "resourceSize": 12186,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/images/intro/torii.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 16.463000000454485,
+          "networkRequestTime": 21.252000000327826,
+          "networkEndTime": 26.463000000454485,
+          "finished": true,
+          "transferSize": 161242,
+          "resourceSize": 161054,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Home-lv0mlS4t.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 57.85900000017136,
+          "networkRequestTime": 58.24900000030175,
+          "networkEndTime": 62.85400000028312,
+          "finished": true,
+          "transferSize": 15600,
+          "resourceSize": 15425,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/modelBytes-ZgOD5Xop.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 58.057000000495464,
+          "networkRequestTime": 58.385000000707805,
+          "networkEndTime": 62.60000000055879,
+          "finished": true,
+          "transferSize": 655,
+          "resourceSize": 481,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Sections-CTfe4mWf.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 58.153000000398606,
+          "networkRequestTime": 58.47200000053272,
+          "networkEndTime": 63.15900000045076,
+          "finished": true,
+          "transferSize": 6305,
+          "resourceSize": 6130,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/SiteFooter-C0tJvC-O.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 58.24900000030175,
+          "networkRequestTime": 58.55100000044331,
+          "networkEndTime": 62.98800000036135,
+          "finished": true,
+          "transferSize": 26518,
+          "resourceSize": 26343,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/SiteFooter-CgyXaMfe.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 58.33500000042841,
+          "networkRequestTime": 58.62600000016391,
+          "networkEndTime": 62.24900000030175,
+          "finished": true,
+          "transferSize": 2346,
+          "resourceSize": 2179,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/schoolsData-Du7WOLLf.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 58.57600000035018,
+          "networkRequestTime": 58.82600000035018,
+          "networkEndTime": 63.33400000073016,
+          "finished": true,
+          "transferSize": 37235,
+          "resourceSize": 37060,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/schoolsData-BZalT-Io.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 58.66700000036508,
+          "networkRequestTime": 59.60200000042096,
+          "networkEndTime": 65.4410000005737,
+          "finished": true,
+          "transferSize": 5040,
+          "resourceSize": 4872,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Sections-D1Z2sXu6.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 58.83000000054017,
+          "networkRequestTime": 59.77500000037253,
+          "networkEndTime": 66.20600000023842,
+          "finished": true,
+          "transferSize": 1059,
+          "resourceSize": 892,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/home-KkgarqnH.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 59.00000000046566,
+          "networkRequestTime": 59.86600000038743,
+          "networkEndTime": 66.01700000045821,
+          "finished": true,
+          "transferSize": 7899,
+          "resourceSize": 7731,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/graphicsQuality--l5uftWB.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 59.183000000659376,
+          "networkRequestTime": 59.959000000264496,
+          "networkEndTime": 66.41300000017509,
+          "finished": true,
+          "transferSize": 598,
+          "resourceSize": 424,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/assets/Home-CkILZGVI.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 59.27100000018254,
+          "networkRequestTime": 60.083000000566244,
+          "networkEndTime": 65.79300000052899,
+          "finished": true,
+          "transferSize": 2811,
+          "resourceSize": 2644,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/favicon.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 74.01300000073388,
+          "networkRequestTime": 74.27300000051036,
+          "networkEndTime": 77.59800000069663,
+          "finished": true,
+          "transferSize": 5736,
+          "resourceSize": 5567,
+          "statusCode": 200,
+          "mimeType": "image/png",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/images/intro/grain.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 371.80600000033155,
+          "networkRequestTime": 372.168000000529,
+          "networkEndTime": 374.79100000020117,
+          "finished": true,
+          "transferSize": 25409,
+          "resourceSize": 25240,
+          "statusCode": 200,
+          "mimeType": "image/png",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 452.7520000003278,
+          "networkRequestTime": 453.1450000004843,
+          "networkEndTime": 494.4850000003353,
+          "finished": true,
+          "transferSize": 11269252,
+          "resourceSize": 11267536,
+          "statusCode": 200,
+          "mimeType": "model/gltf-binary",
+          "resourceType": "XHR",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "networkStartTimeTs": 3611682167.9999995,
+        "initiators": [
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 6,
+            "columnNumber": 296
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 20,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 27,
+            "columnNumber": 6
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 57,
+            "columnNumber": 79
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 58,
+            "columnNumber": 73
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/",
+            "lineNumber": 59,
+            "columnNumber": 86
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "script",
+            "url": "about:client",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          {
+            "type": "parser",
+            "url": "http://127.0.0.1:5190/assets/Home-CkILZGVI.css"
+          }
+        ]
+      }
+    },
+    "long-tasks": {
+      "type": "table",
+      "headings": [
+        {
+          "key": "url",
+          "valueType": "url",
+          "label": "URL"
+        },
+        {
+          "key": "startTime",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Start Time"
+        },
+        {
+          "key": "duration",
+          "valueType": "ms",
+          "granularity": 1,
+          "label": "Duration"
+        }
+      ],
+      "items": [
+        {
+          "url": "Unattributable",
+          "duration": 103,
+          "startTime": 195.49225
+        }
+      ],
+      "sortedBy": [
+        "duration"
+      ],
+      "skipSumming": [
+        "startTime"
+      ],
+      "debugData": {
+        "type": "debugdata",
+        "urls": [
+          "Unattributable"
+        ],
+        "tasks": [
+          {
+            "urlIndex": 0,
+            "startTime": 195.5,
+            "duration": 103,
+            "other": 103
+          }
+        ]
+      }
+    },
+    "lcp-breakdown-insight": {
+      "type": "list",
+      "items": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 5.637
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 856.006
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "1,HTML,1,BODY,2,DIV,1,DIV,1,P",
+          "selector": "body > div#root > div.in > p.in-vertical",
+          "boundingRect": {
+            "top": 322,
+            "bottom": 578,
+            "left": 72,
+            "right": 101,
+            "width": 29,
+            "height": 257
+          },
+          "snippet": "<p class=\"in-vertical kanji\" aria-hidden=\"true\">",
+          "nodeLabel": "\u00e3\u201a\u00b9\u00e3\u0192\u2014\u00e3\u0192\u00a9\u00e3\u201a\u00b0\u00e3\u0192\u0160 \u00e4\u00ba\u0152\u00e3\u20ac\u2021\u00e4\u00ba\u0152\u00e4\u00b8\u0192"
+        }
+      ]
+    }
+  }
+}

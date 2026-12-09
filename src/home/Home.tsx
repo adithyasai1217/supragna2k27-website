@@ -1,3 +1,4 @@
+import { preloadDragonBytes } from '../dragon/modelBytes';
 import { phoneTransition, prepareMobileTransition } from '../transition/mobilePlayback';
 import { canonicalUrl } from '../site/publicUrl';
 import { POSTER_CENTRAL_EVENTS } from '../data/posterCentralEvents';
@@ -19,7 +20,15 @@ import Intro from '../intro/Intro';
 let introDone = false; // ponytail: once per page load; storage is banned by scripts/check.mjs
 
 export default function Home() {
-  useEffect(() => { void import('../dragon/dragon3d').then(({ preloadDragon }) => preloadDragon()).catch(() => {}); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    const logo = document.querySelector<HTMLImageElement>('.h-crest img');
+    // Critical branding wins the connection; heavy static bytes never gate React or Enter.
+    void (logo?.decode().catch(() => {}) ?? Promise.resolve()).then(() => {
+      if (!cancelled) void preloadDragonBytes().catch(() => {});
+    });
+    return () => { cancelled = true; };
+  }, []);
   const go = useGo();
   const inApp = !!(useLocation().state as { startAnimation?: boolean } | null)?.startAnimation;
   const [intro, setIntro] = useState(!introDone && !inApp);
@@ -47,7 +56,7 @@ export default function Home() {
             introDone = true; toggleMusic(true);
             if (phoneTransition()) void prepareMobileTransition().catch(() => {});
             // Begin loading during the gate exit, never animate a hidden dragon behind the intro.
-            void import('../dragon/dragon3d').then(({ preloadDragon }) => preloadDragon()).catch(() => {});
+            void preloadDragonBytes().catch(() => {});
           }} onDone={() => setIntro(false)} />
       )}
       <div inert={intro} style={intro && !entering ? { visibility: 'hidden' } : undefined}>
@@ -74,7 +83,7 @@ export default function Home() {
               <img src="/images/japanese-v2/logo.webp"
                 srcSet={`${siteHref('/images/japanese-v2/logo-620.webp')} 620w, ${siteHref('/images/japanese-v2/logo.webp')} 1774w`}
                 sizes="(max-width: 760px) min(620px, calc(100vw - 40px)), (max-width: 1265px) 49vw, 620px"
-                width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority={intro && !entering ? 'low' : 'high'} />
+                width={1774} height={887} alt="SUPRAGNA 2K27" fetchPriority="high" />
             </h1>
             <div className="h-date">
               <span>19<sup>th</sup> &amp; 20<sup>th</sup> February 2027</span>

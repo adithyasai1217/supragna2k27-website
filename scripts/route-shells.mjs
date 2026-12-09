@@ -19,7 +19,8 @@ export async function writeRouteShells(directory = 'dist', website = siteUrl(pro
     const url = publicUrl(route, website);
     const preload = route ? '' : `<link rel="preload" as="image" href="${assetBase}images/intro/torii.webp" fetchpriority="high">`;
     const head = `${preload}<title data-static-metadata>${escape(title)}</title><meta data-static-metadata name="description" content="${escape(description)}"><link rel="canonical" href="${url}">`;
-    const html = template.replace('</head>', `${head}</head>`)
+    const routeTemplate = route ? template.replace(/<link\b[^>]*data-home-logo[^>]*>/g, '') : template;
+    const html = routeTemplate.replace('</head>', `${head}</head>`)
       .replace(/(<meta property="og:title" content=")[^"]*/, `$1${escape(title)}`)
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
       .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${escape(title)}`)
@@ -28,7 +29,7 @@ export async function writeRouteShells(directory = 'dist', website = siteUrl(pro
     await mkdir(folder, { recursive: true });
     await writeFile(`${folder}/index.html`, html);
   }
-  const notFound = template.replace('</head>', '<title data-static-metadata>Not found | SUPRAGNA 2K27</title><meta data-static-metadata name="robots" content="noindex"></head>');
+  const notFound = template.replace(/<link\b[^>]*data-home-logo[^>]*>/g, '').replace('</head>', '<title data-static-metadata>Not found | SUPRAGNA 2K27</title><meta data-static-metadata name="robots" content="noindex"></head>');
   await writeFile(`${directory}/404.html`, notFound);
   const urls = Object.keys(ROUTE_TITLES).map(route => `<url><loc>${escape(publicUrl(route, website))}</loc></url>`).join('');
   await writeFile(`${directory}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);

@@ -1,0 +1,1 @@
+import{chromium as original,firefox,webkit,devices}from'../../../tmp/qa-tools/node_modules/playwright/index.mjs';export{firefox,webkit,devices};export const chromium={...original,launch:options=>original.launch({...options,args:[...(options?.args||[]),'--use-angle=d3d11','--use-gl=angle','--enable-gpu']})};

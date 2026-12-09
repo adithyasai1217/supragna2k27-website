@@ -1,3 +1,7 @@
+# Critical loading fix — 9 December 2026
+
+Current implementation/evidence: [critical loading report](audit/critical-loading/REPORT.md). Previous sections describe historical releases and measurements.
+
 # Full-quality restoration — 9 December 2026
 
 Pending owner approval; not merged/deployed. The zero-compromise requirement supersedes adaptive fidelity reductions documented below. See [restoration report](audit/full-quality-restoration/REPORT.md).

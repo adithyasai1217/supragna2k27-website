@@ -1,0 +1,388 @@
+[
+  {
+    "mobile": false,
+    "enterResponsive": 776.4000000003725,
+    "navigationUsable": 3138.9000000003725,
+    "logoVisible": 3163.100000000093,
+    "dragonFrame": 4945.9000000003725,
+    "dpr": 1,
+    "paint": [
+      {
+        "name": "first-paint",
+        "start": 208
+      },
+      {
+        "name": "first-contentful-paint",
+        "start": 400
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:5190/images/japanese-v2/logo-620.webp",
+        "start": 148.5,
+        "duration": 180,
+        "bytes": 275304
+      },
+      {
+        "name": "http://127.0.0.1:5190/fonts/IbarraRealNova-Regular.woff2",
+        "start": 148.8000000002794,
+        "duration": 40.39999999990687,
+        "bytes": 21408
+      },
+      {
+        "name": "http://127.0.0.1:5190/fonts/Oswald-latin.woff2",
+        "start": 148.8000000002794,
+        "duration": 40.1999999997206,
+        "bytes": 12436
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+        "start": 149,
+        "duration": 194.70000000018626,
+        "bytes": 300788
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/index-C7MpiZ50.css",
+        "start": 149.10000000009313,
+        "duration": 55,
+        "bytes": 12186
+      },
+      {
+        "name": "http://127.0.0.1:5190/images/intro/torii.webp",
+        "start": 149.20000000018626,
+        "duration": 148.10000000009313,
+        "bytes": 161054
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Home-lv0mlS4t.js",
+        "start": 370.10000000009313,
+        "duration": 37.89999999990687,
+        "bytes": 15425
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/modelBytes-ZgOD5Xop.js",
+        "start": 370.3000000002794,
+        "duration": 37.1999999997206,
+        "bytes": 481
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Sections-CTfe4mWf.js",
+        "start": 370.40000000037253,
+        "duration": 51.39999999990687,
+        "bytes": 6130
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/SiteFooter-C0tJvC-O.js",
+        "start": 370.40000000037253,
+        "duration": 53,
+        "bytes": 26343
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/SiteFooter-CgyXaMfe.css",
+        "start": 370.60000000009313,
+        "duration": 38.10000000009313,
+        "bytes": 2179
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/schoolsData-Du7WOLLf.js",
+        "start": 370.60000000009313,
+        "duration": 67.5,
+        "bytes": 37060
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/schoolsData-BZalT-Io.css",
+        "start": 370.70000000018626,
+        "duration": 82.5,
+        "bytes": 4872
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Sections-D1Z2sXu6.css",
+        "start": 370.8000000002794,
+        "duration": 67.6999999997206,
+        "bytes": 892
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/home-KkgarqnH.css",
+        "start": 371,
+        "duration": 82.5,
+        "bytes": 7731
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/graphicsQuality--l5uftWB.js",
+        "start": 371,
+        "duration": 82.70000000018626,
+        "bytes": 424
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Home-CkILZGVI.css",
+        "start": 371.10000000009313,
+        "duration": 82.89999999990687,
+        "bytes": 2644
+      },
+      {
+        "name": "http://127.0.0.1:5190/images/intro/grain.png",
+        "start": 690.9000000003725,
+        "duration": 43.6999999997206,
+        "bytes": 25240
+      },
+      {
+        "name": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+        "start": 774,
+        "duration": 3209.100000000093,
+        "bytes": 11267536
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/DragonTrail-Cw9WiLBh.js",
+        "start": 2438.7000000001863,
+        "duration": 45.700000000186265,
+        "bytes": 10049
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/dragon3d-BFAxLFDa.js",
+        "start": 2438.9000000003725,
+        "duration": 323.6999999997206,
+        "bytes": 691708
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/mobileFlight-7M4T6nzn.js",
+        "start": 2439,
+        "duration": 45.200000000186265,
+        "bytes": 1679
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/breath-CmIrwe4O.js",
+        "start": 2439.100000000093,
+        "duration": 45.10000000009313,
+        "bytes": 2529
+      }
+    ],
+    "tasks": [
+      {
+        "start": 2772.600000000093,
+        "duration": 352
+      },
+      {
+        "start": 3984.4000000003725,
+        "duration": 57
+      },
+      {
+        "start": 4517,
+        "duration": 416
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "enterResponsive": 2088.2999999998137,
+    "navigationUsable": 4257.899999999907,
+    "logoVisible": 4320.5,
+    "dragonFrame": 19845.100000000093,
+    "dpr": 2,
+    "paint": [
+      {
+        "name": "first-paint",
+        "start": 432
+      },
+      {
+        "name": "first-contentful-paint",
+        "start": 1364
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:5190/images/japanese-v2/logo.webp",
+        "start": 171.70000000018626,
+        "duration": 1215.0999999996275,
+        "bytes": 562160
+      },
+      {
+        "name": "http://127.0.0.1:5190/fonts/Oswald-latin.woff2",
+        "start": 173.39999999990687,
+        "duration": 189.8000000002794,
+        "bytes": 12436
+      },
+      {
+        "name": "http://127.0.0.1:5190/fonts/IbarraRealNova-Regular.woff2",
+        "start": 173.89999999990687,
+        "duration": 235.3000000002794,
+        "bytes": 21408
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/index-DhE6-jBX.js",
+        "start": 175.79999999981374,
+        "duration": 944.8000000002794,
+        "bytes": 300788
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/index-C7MpiZ50.css",
+        "start": 177.20000000018626,
+        "duration": 185.79999999981374,
+        "bytes": 12186
+      },
+      {
+        "name": "http://127.0.0.1:5190/images/intro/torii.webp",
+        "start": 177.70000000018626,
+        "duration": 648.8999999999069,
+        "bytes": 161054
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Home-lv0mlS4t.js",
+        "start": 1279.1000000000931,
+        "duration": 154.79999999981374,
+        "bytes": 15425
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/modelBytes-ZgOD5Xop.js",
+        "start": 1281,
+        "duration": 122,
+        "bytes": 481
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Sections-CTfe4mWf.js",
+        "start": 1281.7999999998137,
+        "duration": 136.70000000018626,
+        "bytes": 6130
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/SiteFooter-C0tJvC-O.js",
+        "start": 1282.3999999999069,
+        "duration": 167.10000000009313,
+        "bytes": 26343
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/SiteFooter-CgyXaMfe.css",
+        "start": 1283.3999999999069,
+        "duration": 119.8000000002794,
+        "bytes": 2179
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/schoolsData-Du7WOLLf.js",
+        "start": 1284.3999999999069,
+        "duration": 303.5,
+        "bytes": 37060
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/schoolsData-BZalT-Io.css",
+        "start": 1285.6000000000931,
+        "duration": 224.79999999981374,
+        "bytes": 4872
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Sections-D1Z2sXu6.css",
+        "start": 1286.7000000001863,
+        "duration": 239.89999999990687,
+        "bytes": 892
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/home-KkgarqnH.css",
+        "start": 1287.7000000001863,
+        "duration": 254.1999999997206,
+        "bytes": 7731
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/graphicsQuality--l5uftWB.js",
+        "start": 1288.3999999999069,
+        "duration": 284.10000000009313,
+        "bytes": 424
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/Home-CkILZGVI.css",
+        "start": 1289.1000000000931,
+        "duration": 253,
+        "bytes": 2644
+      },
+      {
+        "name": "http://127.0.0.1:5190/images/intro/grain.png",
+        "start": 1679.5,
+        "duration": 140.39999999990687,
+        "bytes": 25240
+      },
+      {
+        "name": "http://127.0.0.1:5190/models/red-chinese-dragon.glb?v=face-6",
+        "start": 2077.2999999998137,
+        "duration": 16030.30000000028,
+        "bytes": 11267536
+      },
+      {
+        "name": "http://127.0.0.1:5190/images/transition/portrait.webp",
+        "start": 2199.100000000093,
+        "duration": 890.1000000000931,
+        "bytes": 212122
+      },
+      {
+        "name": "http://127.0.0.1:5190/images/transition/portrait-fire.webp",
+        "start": 2199.399999999907,
+        "duration": 690.7000000001863,
+        "bytes": 145436
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/DragonTrail-Cw9WiLBh.js",
+        "start": 3751.600000000093,
+        "duration": 161.1999999997206,
+        "bytes": 10049
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/dragon3d-BFAxLFDa.js",
+        "start": 3752.7000000001863,
+        "duration": 2232.899999999907,
+        "bytes": 691708
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/mobileFlight-7M4T6nzn.js",
+        "start": 3754,
+        "duration": 127.70000000018626,
+        "bytes": 1679
+      },
+      {
+        "name": "http://127.0.0.1:5190/assets/breath-CmIrwe4O.js",
+        "start": 3754.899999999907,
+        "duration": 126.8000000002794,
+        "bytes": 2529
+      }
+    ],
+    "tasks": [
+      {
+        "start": 1129.3999999999069,
+        "duration": 104
+      },
+      {
+        "start": 1239.3999999999069,
+        "duration": 66
+      },
+      {
+        "start": 2001.8999999999069,
+        "duration": 66
+      },
+      {
+        "start": 2147.100000000093,
+        "duration": 55
+      },
+      {
+        "start": 3138.2000000001863,
+        "duration": 575
+      },
+      {
+        "start": 6042.600000000093,
+        "duration": 253
+      },
+      {
+        "start": 18109.100000000093,
+        "duration": 308
+      },
+      {
+        "start": 18758.200000000186,
+        "duration": 74
+      },
+      {
+        "start": 18883.299999999814,
+        "duration": 152
+      },
+      {
+        "start": 19036.200000000186,
+        "duration": 734
+      }
+    ],
+    "errors": []
+  }
+]
