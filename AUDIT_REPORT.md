@@ -1,3 +1,7 @@
+# Full-quality restoration — 9 December 2026
+
+Pending owner approval; not merged/deployed. The zero-compromise requirement supersedes adaptive fidelity reductions documented below. See [restoration report](audit/full-quality-restoration/REPORT.md).
+
 # Final targeted mobile optimization — 8 December 2026
 
 Current work: `codex/final-mobile-optimization`, based on fetched main `ac3285879735ab8a642577b3c12d81f1c6fe9c7d` (merged/deployed PR #21). This branch is **not merged or deployed**. Fresh owner approval is required before either action. DNS and hosting settings were inspected only.

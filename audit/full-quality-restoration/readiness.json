@@ -1,0 +1,17 @@
+[
+  {
+    "version": "after",
+    "initialUntilEnterButtonMs": 4416.5,
+    "entryToRenderedMs": 87337.8999999999,
+    "modelRequest": [
+      {
+        "duration": 71029.3999999999,
+        "encodedBodySize": 11267536,
+        "transferSize": 11267836
+      }
+    ],
+    "dpr": 2.625,
+    "rendererRatio": 2.625,
+    "errors": []
+  }
+]

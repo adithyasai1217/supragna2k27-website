@@ -51,7 +51,7 @@ export default function FireDragonTransition({ phase, onClosed, onOpened, onFail
       vw = width; vh = height; dpr = ratio;
       fc.width = Math.max(1, Math.round(vw * 0.5)); fc.height = Math.max(1, Math.round(vh * 0.5));
       dc.width = Math.round(vw * dpr); dc.height = Math.round(vh * dpr);
-      d3?.resize(vw, vh, Math.min(dpr, 1.5));
+      d3?.resize(vw, vh, dpr);
       W = vw <= 760 ? mobileTransitionWidth(vw) : Math.max(66, Math.min(144, vw * 0.095));
       body = d3?.lengthFor(W) ?? W * 16;
       flight = transitionFlight(vw, vh, body, W * 3);
